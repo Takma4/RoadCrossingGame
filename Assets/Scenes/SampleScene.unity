@@ -1497,6 +1497,9 @@ MonoBehaviour:
   sprintSpeed: 5.7
   speedChangeRate: 10
   rotationSpeed: 0.2
+  hitOffset: {x: 0, y: 8, z: -1.5}
+  hitAnimationDuration: 0.5
+  hitAnimationEase: 9
 --- !u!1001 &162703766
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2908,7 +2911,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 316396120}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.13859577, y: -0.017676296, z: 0.0024741357, w: 0.9901882}
+  m_LocalRotation: {x: 0.13859582, y: -0.01767634, z: 0.0024741436, w: 0.99018824}
   m_LocalPosition: {x: -12, y: 3, z: -7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3334,7 +3337,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.13859577, y: -0.017676296, z: 0.0024741355, w: 0.9901882}
+  m_LocalRotation: {x: 0.13859583, y: -0.01767634, z: 0.002474143, w: 0.9901882}
   m_LocalPosition: {x: -12, y: 3, z: -7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -25601,7 +25604,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1dbe95fe28f35b47b80752653444272, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.CameraController
-  camera: {fileID: 316396121}
+  camera: {fileID: 316396122}
   player: {fileID: 159194790}
   startPoint: {fileID: 752779798}
   endPoint: {fileID: 1573972839}

@@ -1,3 +1,4 @@
+using Events;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Splines;
@@ -11,10 +12,43 @@ namespace Player
     public class CameraController : MonoBehaviour
     {
         [Header("References")]
-        [SerializeField] private CinemachineSplineDolly camera;
+        [SerializeField] private CinemachineCamera camera;
         [SerializeField] private Transform player;
         [SerializeField] private Transform startPoint;
         [SerializeField] private Transform endPoint;
+
+        private CinemachineSplineDolly spline;
+        private CinemachineComponentBase aimComponent;
+
+        private void Awake()
+        {
+            // Grab the Cinemachine Components.
+            spline = camera.GetCinemachineComponent(CinemachineCore.Stage.Body) as CinemachineSplineDolly;
+            aimComponent = camera.GetCinemachineComponent(CinemachineCore.Stage.Aim);
+        }
+
+        private void OnEnable()
+        {
+            EventBus.Subscribe<GameStateEvent>(OnGameStateChanged);
+        }
+
+        private void OnDisable()
+        {
+            EventBus.Unsubscribe<GameStateEvent>(OnGameStateChanged);
+        }
+
+        /// <summary>
+        /// Callback for when the game state changes.
+        /// </summary>
+        /// <param name="e">The event arguments.</param>
+        private void OnGameStateChanged(GameStateEvent e)
+        {
+            // Stop looking at the player when they get hit.
+            if (e.CurrentState == Managers.GameManager.GameState.PlayerHit)
+            {
+                aimComponent.enabled = false;
+            }
+        }
 
         /// <summary>
         /// Camera updates should happen on LateUpdate().
@@ -45,9 +79,9 @@ namespace Player
 
             // Make sure the spline position is always normalized.
             splinePosition = Mathf.Clamp01(splinePosition);
-            
+
             // Apply the position to the camera.
-            camera.CameraPosition = splinePosition;
+            spline.CameraPosition = splinePosition;
         }
     }
 }

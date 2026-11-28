@@ -1,5 +1,6 @@
 using Events;
 using Managers;
+using PrimeTween;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -22,6 +23,10 @@ namespace Player
         [SerializeField, Min(0.5f)] private float sprintSpeed = 5.7f;
         [SerializeField] private float speedChangeRate = 1f;
         [SerializeField, Range(0f, 1f)] private float rotationSpeed = 1f;
+        [Tooltip("The offset used to send the player upwards when they get hit by a traffic vehicle.")]
+        [SerializeField] private Vector3 hitOffset = new(0f, 8f, -0.5f);
+        [SerializeField] private float hitAnimationDuration = 2f;
+        [SerializeField] private Ease hitAnimationEase;
 
         private Animator animator;
 
@@ -61,19 +66,19 @@ namespace Player
 
         private void Reset()
         {
-            // Grab the reference automatically.
+            // Grab the references automatically.
             controller = GetComponent<CharacterController>();
         }
 
         private void OnEnable()
         {
-            // Listen to GameStateEvents when enabled.
+            // Listen to events when enabled.
             EventBus.Subscribe<GameStateEvent>(OnGameStateChanged);
         }
 
         private void OnDisable()
         {
-            // Stop listening to GameStateEvents when disabled.
+            // Stop listening to events when disabled.
             EventBus.Unsubscribe<GameStateEvent>(OnGameStateChanged);
         }
 
@@ -118,6 +123,23 @@ namespace Player
         {
             // Pause movement when we're not playing.
             movementPaused = stateEvent.CurrentState != GameManager.GameState.Playing;
+
+            // If the player just got hit, then send them in the air using their Rigidbody.
+            if (stateEvent.CurrentState == GameManager.GameState.PlayerHit)
+            {
+                // Animate the player's position to what it is right now plus an upwards offset.
+                Tween.Position(transform, transform.position + hitOffset, hitAnimationDuration, hitAnimationEase).OnComplete(() =>
+                {
+                    // Re-enable the controller on complete to get out of potentially unwanted positions (clipping into a vehicle for eaxmple).
+                    controller.enabled = true;
+                });
+
+                // Disable the character controller.
+                controller.enabled = false;
+
+                // Also reset the animator speed to 0.
+                if (animator != null) animator.SetFloat(moveId, 0f);
+            }
         }
 
         /// <summary>
@@ -126,6 +148,10 @@ namespace Player
         /// <param name="moveInput">The move input vector.</param>
         private void Move(Vector3 moveInput)
         {
+            // Attempting to move a disabled CharacterController will throw an error.
+            // We avoid that by just checking if the controller is enabled first.
+            if (!controller.enabled) return;
+
             float speed = GetDesiredSpeed();
 
             // Calculate the movment vector using the speed and the move input.
