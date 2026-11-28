@@ -2819,6 +2819,7 @@ GameObject:
   - component: {fileID: 316396122}
   - component: {fileID: 316396121}
   - component: {fileID: 316396124}
+  - component: {fileID: 316396125}
   m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
@@ -2947,6 +2948,23 @@ MonoBehaviour:
     Time: 0
     Smoothing: 0
     IgnoreY: 0
+--- !u!114 &316396125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 316396120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68bb026fafb42b14791938953eaace77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBasicMultiChannelPerlin
+  NoiseProfile: {fileID: 11400000, guid: 69ce8388f6785dd4c8c39915efece2f4, type: 2}
+  PivotOffset: {x: 0, y: 0, z: 0}
+  AmplitudeGain: 1
+  FrequencyGain: 1
+  m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1001 &317158971
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25608,6 +25626,9 @@ MonoBehaviour:
   player: {fileID: 159194790}
   startPoint: {fileID: 752779798}
   endPoint: {fileID: 1573972839}
+  normalNoise: {fileID: 11400000, guid: 34a7adae44026b741aef4a10c5c0913a, type: 2}
+  crashNoise: {fileID: 11400000, guid: e9ce97b7a206dc64d90931ea044e0c72, type: 2}
+  crashShakeDuration: 1
 --- !u!1001 &1986634984
 PrefabInstance:
   m_ObjectHideFlags: 0

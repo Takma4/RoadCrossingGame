@@ -1,4 +1,5 @@
 using Events;
+using PrimeTween;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Splines;
@@ -17,14 +18,24 @@ namespace Player
         [SerializeField] private Transform startPoint;
         [SerializeField] private Transform endPoint;
 
+        [Header("Noise")]
+        [SerializeField] private NoiseSettings normalNoise;
+        [SerializeField] private NoiseSettings crashNoise;
+        [SerializeField] private float crashShakeDuration = 1f;
+
         private CinemachineSplineDolly spline;
         private CinemachineComponentBase aimComponent;
+        private CinemachineBasicMultiChannelPerlin noise;
 
         private void Awake()
         {
             // Grab the Cinemachine Components.
             spline = camera.GetCinemachineComponent(CinemachineCore.Stage.Body) as CinemachineSplineDolly;
             aimComponent = camera.GetCinemachineComponent(CinemachineCore.Stage.Aim);
+            noise = camera.GetCinemachineComponent(CinemachineCore.Stage.Noise) as CinemachineBasicMultiChannelPerlin;
+
+            // Apply the normal noise used for gameplay.
+            noise.NoiseProfile = normalNoise;
         }
 
         private void OnEnable()
@@ -43,10 +54,19 @@ namespace Player
         /// <param name="e">The event arguments.</param>
         private void OnGameStateChanged(GameStateEvent e)
         {
-            // Stop looking at the player when they get hit.
             if (e.CurrentState == Managers.GameManager.GameState.PlayerHit)
             {
+                // Stop looking at the player when they get hit.
                 aimComponent.enabled = false;
+
+                // Apply the crash noise.
+                noise.NoiseProfile = crashNoise;
+
+                // Wait crashShakeDuration seconds and restore the shake profile.
+                Tween.Delay(crashShakeDuration, () =>
+                {
+                    noise.NoiseProfile = normalNoise;
+                });
             }
         }
 
