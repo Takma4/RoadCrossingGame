@@ -7461,24 +7461,24 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0, g: 0, b: 0, a: 0}
-        key1: {r: 0.2830189, g: 0.18254937, b: 0.14684941, a: 1}
-        key2: {r: 0.81886786, g: 0.734155, b: 0.66590947, a: 1}
+        key0: {r: 0.6981132, g: 0.6981132, b: 0.6981132, a: 0}
+        key1: {r: 1, g: 1, b: 1, a: 1}
+        key2: {r: 1, g: 1, b: 1, a: 1}
         key3: {r: 1, g: 1, b: 1, a: 0}
-        key4: {r: 0, g: 0, b: 0, a: 0}
+        key4: {r: 1, g: 1, b: 1, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 15189
-        ctime2: 41249
+        ctime1: 65535
+        ctime2: 65535
         ctime3: 65535
-        ctime4: 0
+        ctime4: 65535
         ctime5: 0
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 4549
+        atime1: 9021
         atime2: 59444
         atime3: 65535
         atime4: 0
@@ -7487,7 +7487,7 @@ ParticleSystem:
         atime7: 0
         m_Mode: 0
         m_ColorSpace: 0
-        m_NumColorKeys: 4
+        m_NumColorKeys: 2
         m_NumAlphaKeys: 4
       minGradient:
         serializedVersion: 2
@@ -9086,8 +9086,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1744865735}
   - {fileID: 2027994101}
+  - {fileID: 1744865735}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &575096205
@@ -20549,7 +20549,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7ffbda028530dc141b2dd890486d479f, type: 2}
+  - {fileID: 2100000, guid: b4ab59bb431a6174896053604bfccde0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26140,7 +26140,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b4ab59bb431a6174896053604bfccde0, type: 2}
+  - {fileID: 2100000, guid: 8911ed6c330bfea44bca638b5664dde0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26202,7 +26202,7 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2027994098}
   serializedVersion: 8
-  lengthInSec: 2
+  lengthInSec: 1
   simulationSpeed: 1
   stopAction: 0
   cullingMode: 0
@@ -26241,7 +26241,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 2
+      scalar: 1
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -26441,7 +26441,7 @@ ParticleSystem:
         m_RotationOrder: 4
     randomizeRotationDirection: 0
     gravitySource: 0
-    maxNumParticles: 1
+    maxNumParticles: 10
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 0
     rotation3D: 0
@@ -26516,7 +26516,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 0.0001
+      value: 0.74
       mode: 0
       spread: 0
       speed:
@@ -26625,8 +26625,8 @@ ParticleSystem:
           inWeight: 0.2970421
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 1
-          value: 0
+          time: 0.57928467
+          value: 0.11077118
           inSlope: -1.5801538
           outSlope: -1.5801538
           tangentMode: 0
@@ -26794,8 +26794,8 @@ ParticleSystem:
         ctime7: 0
         atime0: 0
         atime1: 9329
-        atime2: 54972
-        atime3: 65535
+        atime2: 39090
+        atime3: 50501
         atime4: 0
         atime5: 0
         atime6: 0

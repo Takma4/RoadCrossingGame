@@ -27,5 +27,11 @@
 ## Kenney Nature Kit
 
 - Author: Kenney
-- Source [Kenney's website](https://kenney.nl/assets/nature-kit)
+- Source: [Kenney's website](https://kenney.nl/assets/nature-kit)
+- License: CC0
+
+## Kenney Particle Pack
+
+- Author: Kenney
+- Source: [Kenney's website](https://kenney.nl/assets/particle-pack)
 - License: CC0
