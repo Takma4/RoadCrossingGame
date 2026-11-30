@@ -75,6 +75,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 55a39fbe11eef8e41963c440443be201, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3972614815395547191}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 55a39fbe11eef8e41963c440443be201, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1618222238931509184}
   m_SourcePrefab: {fileID: 100100000, guid: 55a39fbe11eef8e41963c440443be201, type: 3}
 --- !u!1 &5894488252973876084 stripped
 GameObject:
@@ -103,3 +106,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-1618222238931509184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5894488252973876084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2aee0a8e10662848bee0495cc474dc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCharacter

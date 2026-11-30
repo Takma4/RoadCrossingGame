@@ -17,6 +17,8 @@ namespace Player
         [SerializeField] private Transform movePlane;
         [SerializeField] private Transform characterSpawnLocation;
         [SerializeField] private PlayerCharacterSO characterPreset;
+        [SerializeField] private ParticleSystem stepParticle;
+        [SerializeField] private Transform stepParticleReferencePoint;
 
         [Header("Settings")]
         [SerializeField, Min(0.5f)] private float moveSpeed = 2f;
@@ -243,6 +245,25 @@ namespace Player
         private void AssignAnimatorIDs()
         {
             moveId = Animator.StringToHash(MOVE_SPEED_NAME);
+        }
+
+        /// <summary>
+        /// Call by the <see cref="PlayerCharacter"/> instances. Essentially transfers the <see cref="AnimationEvent"/>
+        /// from the child to the parent object.
+        /// </summary>
+        /// <param name="animationEvent">The event arguments.</param>
+        public void OnFootstep(AnimationEvent animationEvent)
+        {
+            // Don't do anything if there is not a particle system or a reference point transform.
+            // Or if we have paused the movement.
+            if (!stepParticle || !stepParticleReferencePoint || movementPaused) return;
+
+            // Only play if the weight is larger than 0.3 to prevent slightly blended animations from triggering this event.
+            if (animationEvent.animatorClipInfo.weight > 0.3f)
+            {
+                stepParticle.transform.position = stepParticleReferencePoint.position;
+                stepParticle.Play();
+            }
         }
 
         private void OnTriggerEnter(Collider other)
