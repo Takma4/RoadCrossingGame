@@ -43,6 +43,7 @@ namespace Managers
 
         [Header("Audio")]
         [SerializeField] private AudioSource crashSoundEffect;
+        [SerializeField] private AudioSource honkSoundEffect;
 
         /// <summary>
         /// Since this is a singleton and there is some destruction logic that should be happening,
@@ -293,19 +294,30 @@ namespace Managers
         /// <param name="collision">The collision object.</param>
         private void OnTrafficCollision(TrafficCollisionEvent collision)
         {
-            // Play the particle if there is one and if we're not already in the hit state.
-            if (collisionParticle && state != GameState.PlayerHit)
+            // Avoid playing effects if we're already in the Hit state.
+            if (state != GameState.PlayerHit)
             {
-                collisionParticle.transform.position = collision.Position;
-                collisionParticle.Play();
-            }
+                // Play the particle if there is one.
+                if (collisionParticle)
+                {
+                    collisionParticle.transform.position = collision.Position;
+                    collisionParticle.Play();
+                }
 
-            // If a crash sound effect exists and we're not already in the hit state.
-            if (crashSoundEffect && state != GameState.PlayerHit)
-            {
-                // Play the sound effect at the collision position.
-                crashSoundEffect.transform.position = collision.Position;
-                crashSoundEffect.Play();
+                // Play a crash sound effect if one exists.
+                if (crashSoundEffect)
+                {
+                    // Play the sound effect at the collision position.
+                    crashSoundEffect.transform.position = collision.Position;
+                    crashSoundEffect.Play();
+                }
+
+                // Play a honk sound effect at the collision position if one exists.
+                if (honkSoundEffect)
+                {
+                    honkSoundEffect.transform.position = collision.Position;
+                    honkSoundEffect.Play();
+                }
             }
 
             ChangeStateTo(GameState.PlayerHit);
