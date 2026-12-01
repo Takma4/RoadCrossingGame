@@ -53,3 +53,9 @@
 - Author: Independent.nu
 - Source: [OpenGameArt](https://opengameart.org/content/37-hitspunches)
 - License: CC0
+
+## Racing Car Engine Sound Loops
+
+- Author: domasx2
+- Source [OpenGameArt](https://opengameart.org/content/racing-car-engine-sound-loops)
+- License: CC0
