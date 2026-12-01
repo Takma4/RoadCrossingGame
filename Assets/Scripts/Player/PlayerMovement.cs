@@ -248,7 +248,7 @@ namespace Player
         }
 
         /// <summary>
-        /// Call by the <see cref="PlayerCharacter"/> instances. Essentially transfers the <see cref="AnimationEvent"/>
+        /// Called by the <see cref="PlayerCharacter"/> instances. Essentially transfers the <see cref="AnimationEvent"/>
         /// from the child to the parent object.
         /// </summary>
         /// <param name="animationEvent">The event arguments.</param>
