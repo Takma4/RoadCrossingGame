@@ -1503,6 +1503,15 @@ MonoBehaviour:
   hitOffset: {x: 0, y: 8, z: -1.5}
   hitAnimationDuration: 0.5
   hitAnimationEase: 9
+  footstepSounds:
+  - {fileID: 8300000, guid: 0d6ef2185ae367547aefae947d4a75ba, type: 3}
+  - {fileID: 8300000, guid: 059cd79ec419e1644b3fa262688cdca9, type: 3}
+  - {fileID: 8300000, guid: 0cefdd4a4a6638d4093a0c9d796d615d, type: 3}
+  - {fileID: 8300000, guid: 6fbe459842198cb4cab690d96537eb14, type: 3}
+  - {fileID: 8300000, guid: f169aae085683504386e8370e2f14431, type: 3}
+  - {fileID: 8300000, guid: 439d460178e8d2744b2657cbcce024d3, type: 3}
+  foostepVolume: 0.3
+  footstepPitch: 1.53
 --- !u!1001 &162703766
 PrefabInstance:
   m_ObjectHideFlags: 0

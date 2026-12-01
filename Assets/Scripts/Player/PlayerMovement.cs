@@ -1,8 +1,10 @@
 using Events;
 using Managers;
 using PrimeTween;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Utilities;
 
 namespace Player
 {
@@ -29,6 +31,11 @@ namespace Player
         [SerializeField] private Vector3 hitOffset = new(0f, 8f, -0.5f);
         [SerializeField] private float hitAnimationDuration = 2f;
         [SerializeField] private Ease hitAnimationEase;
+
+        [Header("Audio")]
+        [SerializeField] private List<AudioClip> footstepSounds = new();
+        [SerializeField, Range(0f, 1f)] private float foostepVolume = 0.3f;
+        [SerializeField] private float footstepPitch = 1f;
 
         private Animator animator;
 
@@ -263,7 +270,30 @@ namespace Player
             {
                 stepParticle.transform.position = stepParticleReferencePoint.position;
                 stepParticle.Play();
+
+                // Grab a random footstep sound.
+                AudioClip clip = GetRandomFromList(footstepSounds);
+
+                // Play the random footstep sound if there is one.
+                if (clip) AudioUtils.PlayClipAtPoint(clip, transform.position, foostepVolume, footstepPitch);
             }
+        }
+
+        /// <summary>
+        /// Gets a random <see cref="AudioClip"/> from a given list.
+        /// </summary>
+        /// <param name="list">The list to grab a random from.</param>
+        /// <returns>A random <see cref="AudioClip"/> from inside <paramref name="list"/> or null if the list is empty.</returns>
+        private AudioClip GetRandomFromList(List<AudioClip> list)
+        {
+            // Return null if the list is empty.
+            if (list.Count <= 0) return null;
+
+            // Generate a random within the bounds of the list.
+            int rand = Random.Range(0, list.Count);
+
+            // Return the element at the random's index.
+            return list[rand];
         }
 
         private void OnTriggerEnter(Collider other)

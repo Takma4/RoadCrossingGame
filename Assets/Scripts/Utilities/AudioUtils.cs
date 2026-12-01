@@ -1,0 +1,34 @@
+using UnityEngine;
+
+namespace Utilities
+{
+    public class AudioUtils
+    {
+        /// <summary>
+        /// Creates a new <see cref="GameObject"/>, attaches an <see cref="AudioSource"/> and plays the clip with the options provided.
+        /// Builds on top of Unity's built-in solution (see: <seealso cref="AudioSource.PlayClipAtPoint(AudioClip, Vector3, float)"/>).
+        /// </summary>
+        /// <param name="clip">The clip to play.</param>
+        /// <param name="position">The world coordinates of the sound.</param>
+        /// <param name="volume">The volume of the sound [0, 1]</param>
+        /// <param name="pitch">The pitch of the sound [-3, 3]</param>
+        /// <param name="spatialBlend">How much the audio will be affected by 3D spatialization calculations. 0 makes the audio full 2D, 1 makes it full 3D</param>
+        /// <returns>The <see cref="AudioSource"/> component of the newly created <see cref="GameObject"/>.</returns>
+        public static AudioSource PlayClipAtPoint(AudioClip clip, Vector3 position, float volume = 1f, float pitch = 1f, float spatialBlend = 1f)
+        {
+            GameObject newGameObject = new("One shot audio");
+            newGameObject.transform.position = position;
+            
+            AudioSource newAudioSource = (AudioSource)newGameObject.AddComponent(typeof(AudioSource));
+            newAudioSource.clip = clip;
+            newAudioSource.spatialBlend = spatialBlend;
+            newAudioSource.volume = volume;
+            newAudioSource.pitch = pitch;
+            newAudioSource.Play();
+
+            Object.Destroy(newGameObject, clip.length * ((Time.timeScale < 0.01f) ? 0.01f : Time.timeScale));
+
+            return newAudioSource;
+        }
+    }
+}
