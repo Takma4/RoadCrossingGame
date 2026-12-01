@@ -41,6 +41,9 @@ namespace Managers
         [Tooltip("The time interval before the score is decreased. Set to a negative number to bypass.")]
         [SerializeField] private float scoreReductionInterval = 3f;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource crashSoundEffect;
+
         /// <summary>
         /// Since this is a singleton and there is some destruction logic that should be happening,
         /// we keep track of whether or not this instance of <see cref="GameManager"/> is the static <see cref="Instance"/>.
@@ -295,6 +298,14 @@ namespace Managers
             {
                 collisionParticle.transform.position = collision.Position;
                 collisionParticle.Play();
+            }
+
+            // If a crash sound effect exists and we're not already in the hit state.
+            if (crashSoundEffect && state != GameState.PlayerHit)
+            {
+                // Play the sound effect at the collision position.
+                crashSoundEffect.transform.position = collision.Position;
+                crashSoundEffect.Play();
             }
 
             ChangeStateTo(GameState.PlayerHit);
