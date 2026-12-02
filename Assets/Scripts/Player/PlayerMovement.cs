@@ -1,4 +1,5 @@
 using Events;
+using Globals;
 using Managers;
 using PrimeTween;
 using System.Collections.Generic;
@@ -26,6 +27,8 @@ namespace Player
         [SerializeField, Min(0.5f)] private float moveSpeed = 2f;
         [SerializeField, Min(0.5f)] private float sprintSpeed = 5.7f;
         [SerializeField] private float speedChangeRate = 1f;
+        [SerializeField] private GlobalFloat staminaCapacity;
+        [SerializeField] private float staminaPerMeter = 1f;
         [SerializeField, Range(0f, 1f)] private float rotationSpeed = 1f;
         [Tooltip("The offset used to send the player upwards when they get hit by a traffic vehicle.")]
         [SerializeField] private Vector3 hitOffset = new(0f, 8f, -0.5f);
@@ -37,10 +40,16 @@ namespace Player
         [SerializeField, Range(0f, 1f)] private float foostepVolume = 0.3f;
         [SerializeField] private float footstepPitch = 1f;
 
+        [Header("Global Variables - Write")]
+        [SerializeField] private GlobalFloat currentStaminaVar;
+
         private Animator animator;
 
         private float rotationVelocity;
         private bool movementPaused = true;
+        private bool useStamina = false;
+        private float stamina = 0f;
+        private bool isSprinting = false;
 
         /// <summary>
         /// The id for the move animator float parameter.
@@ -71,6 +80,12 @@ namespace Player
 
             SpawnPlayerCharacter();
             AssignAnimatorIDs();
+
+            // Use stamina if we're playing in hard mode.
+            useStamina = GameManager.Instance.IsHardMode;
+
+            // Initialize stamina.
+            stamina = staminaCapacity.value;
         }
 
         private void Reset()
@@ -93,6 +108,9 @@ namespace Player
 
         private void Update()
         {
+            // Get the input from the user.
+            GetInput();
+
             Vector2 moveInput = GetMoveVectorFromInput();
             
             // Rotate the player towards the input direction.
@@ -100,6 +118,17 @@ namespace Player
 
             // Move the player using the input.
             Move(moveInput);
+
+            // Update the global variable.
+            currentStaminaVar.value = stamina;
+        }
+
+        /// <summary>
+        /// Gets the required input from the user.
+        /// </summary>
+        private void GetInput()
+        {
+            isSprinting = Keyboard.current.shiftKey.isPressed;
         }
 
         /// <summary>
@@ -155,7 +184,7 @@ namespace Player
         /// Moves the <see cref="controller"/> given the input vector.
         /// </summary>
         /// <param name="moveInput">The move input vector.</param>
-        private void Move(Vector3 moveInput)
+        private void Move(Vector2 moveInput)
         {
             // Attempting to move a disabled CharacterController will throw an error.
             // We avoid that by just checking if the controller is enabled first.
@@ -171,6 +200,30 @@ namespace Player
 
             // Make sure the movement is frame-rate independent by multiplying by Time.deltaTime.
             nextMovement *= Time.deltaTime;
+
+            // Vector2 equality operators use approximation.
+            if (moveInput != Vector2.zero)
+            {
+                // Check if we're sprinting.
+                if (isSprinting)
+                {
+                    // Reduce the current stamina over time.
+                    stamina -= Time.deltaTime * staminaPerMeter;
+                }
+                else
+                {
+                    // Increase the current stamina over time at 70% of the speed it reduces if we're moving but not sprinting.
+                    stamina += Time.deltaTime * (staminaPerMeter * 0.7f);
+                }
+            }
+            else
+            {
+                // Increase the stamina if we're not moving in 90% of the speed it reduces.
+                stamina += Time.deltaTime * (staminaPerMeter * 0.9f);
+            }
+
+            // Clamp the stamina.
+            stamina = Mathf.Clamp(stamina, 0f, staminaCapacity.value);
 
             // Update the animator.
             if (animator != null) animator.SetFloat(moveId, speed);
@@ -210,7 +263,7 @@ namespace Player
             // Get the desired speed.
             // The input handling is to be replaced.
             float targetSpeed;
-            if (Keyboard.current.shiftKey.isPressed) targetSpeed = sprintSpeed;
+            if (isSprinting && CanSprint()) targetSpeed = sprintSpeed;
             else targetSpeed = moveSpeed;
 
             // If we're moving faster or slower than the desired speed, smoothly reach that value.
@@ -242,6 +295,18 @@ namespace Player
 
             // Only rotate on the Y axis.
             transform.rotation = Quaternion.Euler(0f, rotation, 0f);
+        }
+
+        /// <summary>
+        /// Checks if the player can sprint at this frame.
+        /// </summary>
+        /// <returns>true if not in hard mode or the current stamina is greater than 0. false otherwise.</returns>
+        private bool CanSprint()
+        {
+            // We can always sprint if we're not in hard mode.
+            if (!useStamina) return true;
+
+            return stamina > 0f;
         }
 
         /// <summary>

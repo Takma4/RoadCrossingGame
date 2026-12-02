@@ -30,6 +30,8 @@ namespace Managers
         [SerializeField, Min(0)] private int overpopulationThreshold = 3;
 
         [Header("Settings")]
+        [Tooltip("Hard mode uses player stamina.")]
+        [SerializeField] private bool hardMode = false;
         [SerializeField] private float timeToStart = 3f;
         [SerializeField] private int scorePerLane = 10;
         [Tooltip("If the player crosses lanes fast, the score reward will be multiplied by the amount of " +
@@ -65,6 +67,7 @@ namespace Managers
 
         public IReadOnlyList<TrafficLane> Lanes => trafficLanes;
         public int Score => currentScore;
+        public bool IsHardMode => hardMode;
 
         private void Awake()
         {

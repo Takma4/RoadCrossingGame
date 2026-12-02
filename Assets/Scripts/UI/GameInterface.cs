@@ -6,6 +6,7 @@ using Managers;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
+using Globals;
 
 namespace UI
 {
@@ -23,6 +24,13 @@ namespace UI
 
         [Header("Player Crossed")]
         [SerializeField] private TextMeshProUGUI playerCrossedText;
+
+        [Header("Player Stamina")]
+        [Tooltip("Read-only.")]
+        [SerializeField] private GlobalFloat maxStamina;
+        [Tooltip("Read-only.")]
+        [SerializeField] private GlobalFloat currentStamina;
+        [SerializeField] private Slider staminaSlider;
 
         [Header("Controls")]
         [SerializeField] private CanvasGroup controlsGroup;
@@ -64,6 +72,12 @@ namespace UI
             EventBus.Unsubscribe<CountdownStartedEvent>(OnCountdownStarted);
             EventBus.Unsubscribe<GameStateEvent>(OnGameStateChanged);
             EventBus.Unsubscribe<ScoreChangedEvent>(OnScoreChanged);
+        }
+
+        private void Update()
+        {
+            // Update the slider value every frame.
+            staminaSlider.value = currentStamina.value / maxStamina.value;
         }
 
         /// <summary>
