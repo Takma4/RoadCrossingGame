@@ -97,6 +97,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7963058403919633056, guid: 7e898fb81c4d0ee4c803191cf701ce5d, type: 3}
   m_PrefabInstance: {fileID: 2313089433772740424}
   m_PrefabAsset: {fileID: 0}
+--- !u!82 &7125374876722788525 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 4826684691290929125, guid: 7e898fb81c4d0ee4c803191cf701ce5d, type: 3}
+  m_PrefabInstance: {fileID: 2313089433772740424}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7908405304123060179
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -376,6 +381,7 @@ MonoBehaviour:
   rigidbody: {fileID: 7651833053527215861}
   avoidanceOrigin: {fileID: 6731001865960161296}
   configuration: {fileID: 11400000, guid: 1c48b02012d0ad547ac56515ad4feb74, type: 2}
+  engineSound: {fileID: 7125374876722788525}
 --- !u!4 &7659204339577948216 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 01934a214f0a02f4b9f17ee60116973c, type: 3}

@@ -92,6 +92,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7e898fb81c4d0ee4c803191cf701ce5d, type: 3}
+--- !u!82 &610604746396958238 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 4826684691290929125, guid: 7e898fb81c4d0ee4c803191cf701ce5d, type: 3}
+  m_PrefabInstance: {fileID: 5369022959637645819}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2594335631225115483 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7963058403919633056, guid: 7e898fb81c4d0ee4c803191cf701ce5d, type: 3}
@@ -354,6 +359,7 @@ MonoBehaviour:
   rigidbody: {fileID: 8721122374212970200}
   avoidanceOrigin: {fileID: 3828611995325571922}
   configuration: {fileID: 11400000, guid: 64c00d71ded344b48b3dc8cb182238d3, type: 2}
+  engineSound: {fileID: 610604746396958238}
 --- !u!4 &6917155503380477770 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 157c9e183f84cda4da15fa9166d14b33, type: 3}

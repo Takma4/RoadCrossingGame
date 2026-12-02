@@ -6,6 +6,7 @@ TagManager:
   tags:
   - DestructionZone
   - WinZone
+  - VolumeFadeZone
   layers:
   - Default
   - TransparentFX

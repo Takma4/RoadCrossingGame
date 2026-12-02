@@ -2,6 +2,7 @@ using Enemies.Data;
 using Events;
 using Helpers;
 using Managers;
+using PrimeTween;
 using UnityEngine;
 
 namespace Enemies
@@ -18,6 +19,7 @@ namespace Enemies
         [Tooltip("Raycast searches for other vehicles will originate from this transform. Defaults to this transform if empty.")]
         [SerializeField] private Transform avoidanceOrigin;
         [SerializeField] private VehicleConfigurationSO configuration;
+        [SerializeField] private AudioSource engineSound;
 
         private bool isDriving = true;
         private bool isGameOver = false;
@@ -37,6 +39,8 @@ namespace Enemies
         /// </summary>
         private TrafficLane lane;
 
+        private Tween volumeFadeTween;
+
         /// <summary>
         /// The speed value used in the last physics update.
         /// </summary>
@@ -44,6 +48,7 @@ namespace Enemies
 
         private const string PLAYER_TAG = "Player";
         private const string DESTRUCTION_ZONE_TAG = "DestructionZone";
+        private const string VOLUME_FADE_ZONE_TAG = "VolumeFadeZone";
 
         private void Start()
         {
@@ -64,6 +69,9 @@ namespace Enemies
         private void OnDisable()
         {
             EventBus.Unsubscribe<GameStateEvent>(OnGameStateChanged);
+            
+            // Stop the tween if neccessary.
+            volumeFadeTween.Stop();
         }
 
         private void FixedUpdate()
@@ -210,6 +218,13 @@ namespace Enemies
 
                 // Destroy this vehicle.
                 Destroy(gameObject);
+            }
+
+            // Fade out the engine audio in 0.2 seconds if we hit a volume fade trigger.
+            if (other.CompareTag(VOLUME_FADE_ZONE_TAG))
+            {
+                // Also, store the tween so we can kill it if this object gets destroyed (or disabled) before this Tween completes.
+                volumeFadeTween = Tween.AudioVolume(engineSound, 0f, 0.2f);
             }
         }
     }
