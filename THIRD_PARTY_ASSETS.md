@@ -65,3 +65,15 @@
 - Author: [Universfield](https://pixabay.com/users/universfield-28281460/)
 - Source: [Pixabay](https://pixabay.com/sound-effects/city-car-horn-02-153260/)
 - License: [Pixabay License](https://pixabay.com/service/license-summary/)
+
+## DynaPuff Font
+
+- Authors: [Toshi Omagari](https://fonts.google.com/?query=Toshi+Omagari), [Jennifer Daniel](https://fonts.google.com/?query=Jennifer+Daniel)
+- Source: [Google Fonts](https://fonts.google.com/specimen/DynaPuff?categoryFilters=Appearance:%2FTheme%2FShaded&preview.script=Latn)
+- License: [OFL 1.1](https://openfontlicense.org/)
+
+## Nabla Font
+
+- Authors: [Arthur Reinders Folmer](https://fonts.google.com/?query=Arthur+Reinders+Folmer), [Just van Rossum](https://fonts.google.com/?query=Just+van+Rossum)
+- Source: [Google Fonts](https://fonts.google.com/specimen/Nabla?categoryFilters=Appearance:%2FTheme%2FShaded&preview.script=Latn)
+- License: [OFL 1.1](https://openfontlicense.org/)
