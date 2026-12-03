@@ -125,8 +125,8 @@ namespace Managers
             // Don't accidentally deduct points if we're not playing.
             if (state != GameState.Playing) return;
 
-            // Don't do anything if we want to bypass idle score reduction.
-            if (scoreReductionInterval < 0 || scoreReduction < 0) return;
+            // Don't do anything if we want to bypass idle score reduction or the score is 0.
+            if (scoreReductionInterval < 0 || scoreReduction < 0 || currentScore == 0) return;
 
             // Tick the timer.
             idleTimer += Time.deltaTime;
