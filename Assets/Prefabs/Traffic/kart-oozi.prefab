@@ -216,7 +216,7 @@ PrefabInstance:
       addedObject: {fileID: 6678248891102395604}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e902b833d36f9348964b798127ec1ce, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8396182436704472717}
+      addedObject: {fileID: -8752776602153812907}
     - targetCorrespondingSourceObject: {fileID: 6302609228562482870, guid: 6e902b833d36f9348964b798127ec1ce, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1235778182427066363}
@@ -359,8 +359,8 @@ MonoBehaviour:
   avoidanceOrigin: {fileID: 2554507544726932258}
   configuration: {fileID: 11400000, guid: 2a653efd53e340545a3444d1df3ba535, type: 2}
   engineSound: {fileID: 7896403350161701155}
---- !u!65 &8396182436704472717
-BoxCollider:
+--- !u!64 &-8752776602153812907
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -377,9 +377,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.9323437, y: 0.5918519, z: 1.4277546}
-  m_Center: {x: 0, y: 0.37722793, z: 0.11200109}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5789624589016545078, guid: 6e902b833d36f9348964b798127ec1ce, type: 3}
 --- !u!4 &5245755003037807535 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6e902b833d36f9348964b798127ec1ce, type: 3}

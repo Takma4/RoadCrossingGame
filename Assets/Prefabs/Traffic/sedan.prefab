@@ -216,7 +216,7 @@ PrefabInstance:
       addedObject: {fileID: 2385516643383764653}
     - targetCorrespondingSourceObject: {fileID: -4819223349682164798, guid: ecd4c23e230672940af9eb4760488283, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9213133627482896235}
+      addedObject: {fileID: 7768867847454091773}
     - targetCorrespondingSourceObject: {fileID: 2397621468118695034, guid: ecd4c23e230672940af9eb4760488283, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2569124439563827759}
@@ -287,8 +287,8 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: -4819223349682164798, guid: ecd4c23e230672940af9eb4760488283, type: 3}
   m_PrefabInstance: {fileID: 8500443216004440526}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &9213133627482896235
-BoxCollider:
+--- !u!64 &7768867847454091773
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -305,9 +305,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.3, y: 1.15, z: 2.55}
-  m_Center: {x: 0, y: 0.575, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8545447256379345787, guid: ecd4c23e230672940af9eb4760488283, type: 3}
 --- !u!1 &6102856972254731700 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2397621468118695034, guid: ecd4c23e230672940af9eb4760488283, type: 3}
