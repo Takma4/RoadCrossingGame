@@ -15023,7 +15023,7 @@ MonoBehaviour:
   scorePerLane: 10
   streakResetTime: 1
   scoreReduction: 3
-  scoreReductionInterval: 3
+  scoreReductionInterval: 6
   crashSoundEffect: {fileID: 76771463}
   honkSoundEffect: {fileID: 1917621488}
 --- !u!1001 &834657582
