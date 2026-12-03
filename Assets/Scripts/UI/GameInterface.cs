@@ -39,6 +39,7 @@ namespace UI
 
         [Header("Score")]
         [SerializeField] private TextMeshProUGUI scoreText;
+        [SerializeField] private ShakeSettings scoreShakeSettings;
 
         private void Awake()
         {
@@ -272,6 +273,9 @@ namespace UI
         {
             // Update the score text.
             scoreText.SetText("{0}", e.Score);
+
+            // Visual polish - Shake the score text.
+            Tween.PunchScale(scoreText.transform, scoreShakeSettings);
         }
     }
 }
