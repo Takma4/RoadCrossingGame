@@ -87,11 +87,11 @@ namespace Effects
             text.alpha = 0f;
             text.transform.localScale = Vector3.zero;
 
-            // Fade to full alpha in 10% of the animation duration.
-            Tween.Alpha(text, 1f, animationDuration * 0.1f);
+            // Fade to full alpha in 5% of the animation duration.
+            Tween.Alpha(text, 1f, animationDuration * 0.05f);
 
-            // Scale to 1 (normal scale) in 10% of the animation duration.
-            Tween.Scale(text.transform, 1f, animationDuration * 0.1f, scaleEase);
+            // Scale to 1 (normal scale) in 30% of the animation duration.
+            Tween.Scale(text.transform, 1f, animationDuration * 0.3f, scaleEase);
 
             // Generate offset.
             float xOffset = Random.Range(-positionHorizontalVariance, positionHorizontalVariance);

@@ -199,5 +199,5 @@ MonoBehaviour:
   positionHorizontalVariance: 1
   positionVerticalVariance: 0.6
   animationDuration: 1.2
-  scaleEase: 31
+  scaleEase: 4
   positionEase: 7

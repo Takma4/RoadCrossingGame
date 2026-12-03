@@ -374,7 +374,7 @@ namespace Managers
             Vector3 spawnPosition = new(lanePosition.x, lanePosition.y + 1f, 0f);
             
             // Spawn a floating text.
-            FloatingTextManager.Instance.SpawnText(spawnPosition, scoreToAdd.ToString(), Color.white);
+            FloatingTextManager.Instance.SpawnText(spawnPosition, scoreToAdd.ToString(), Color.green);
         }
 
         /// <summary>
