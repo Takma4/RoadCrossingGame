@@ -77,3 +77,9 @@
 - Authors: [Arthur Reinders Folmer](https://fonts.google.com/?query=Arthur+Reinders+Folmer), [Just van Rossum](https://fonts.google.com/?query=Just+van+Rossum)
 - Source: [Google Fonts](https://fonts.google.com/specimen/Nabla?categoryFilters=Appearance:%2FTheme%2FShaded&preview.script=Latn)
 - License: [OFL 1.1](https://openfontlicense.org/)
+
+## Kenney UI Pack
+
+- Author: Kenney
+- Source: [Kenney's website](https://kenney.nl/assets/ui-pack)
+- License: CC0
