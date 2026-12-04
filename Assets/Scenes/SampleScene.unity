@@ -21055,6 +21055,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 486bf38564d3a0a44bf3fb772e47de8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.GameInterface
+  delayBeforeTextAnimation: 0.5
   countdownTimerText: {fileID: 1052865736}
   playerHitHeaderText: {fileID: 1951259309}
   playerHitBodyText: {fileID: 968556363}
@@ -21086,6 +21087,9 @@ MonoBehaviour:
     useUnscaledTime: 0
     _useFixedUpdate: 0
     _updateType: 0
+  slapSoundEffect: {fileID: 8300000, guid: e76297d4fdb8df743b59410e1f95bf28, type: 3}
+  slapVolume: 0.092
+  slapDelay: 0.1
   playerHitDarkeningEffect: {fileID: 254086681}
   playerCrossedDarkeningEffect: {fileID: 241227953}
   timeToFullAlpha: 1

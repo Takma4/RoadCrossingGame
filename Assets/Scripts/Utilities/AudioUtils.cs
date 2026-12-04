@@ -1,3 +1,4 @@
+using PrimeTween;
 using UnityEngine;
 
 namespace Utilities
@@ -29,6 +30,31 @@ namespace Utilities
             Object.Destroy(newGameObject, clip.length * ((Time.timeScale < 0.01f) ? 0.01f : Time.timeScale));
 
             return newAudioSource;
+        }
+
+        /// <summary>
+        /// Similar to <see cref="PlayClipAtPoint(AudioClip, Vector3, float, float, float)"/>, but it also waits 
+        /// for <paramref name="delay"/> seconds before playing. Note that if <paramref name="delay"/> is negative (or zero),
+        /// the clip will be played immediately.
+        /// </summary>
+        /// <param name="clip">The clip to play.</param>
+        /// <param name="position">The world coordinates of the sound.</param>
+        /// <param name="delay">The amount of seconds to wait before playing the clip.</param>
+        /// <param name="volume">The volume of the sound [0, 1]</param>
+        /// <param name="pitch">The pitch of the sound [-3, 3]</param>
+        /// <param name="spatialBlend">How much the audio will be affected by 3D spatialization calculations. 0 makes the audio full 2D, 1 makes it full 3D</param>
+        public static void PlayClipAtPointDelayed(AudioClip clip, Vector3 position, float delay, float volume = 1f, 
+            float pitch = 1f, float spatialBlend = 1f)
+        {
+            // Play the clip immediately if the delay is invalid.
+            if (delay <= 0f) PlayClipAtPoint(clip, position, volume, pitch, spatialBlend);
+
+            // Delay for the requested amount of seconds.
+            Tween.Delay(delay, () =>
+            {
+                // Play the clip normally.
+                PlayClipAtPoint(clip, position, volume, pitch, spatialBlend);
+            });
         }
     }
 }

@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
 using Globals;
+using Utilities;
 
 namespace UI
 {
@@ -15,6 +16,9 @@ namespace UI
     /// </summary>
     public class GameInterface : MonoBehaviour
     {
+        [Header("Animation Settings")]
+        [SerializeField] private float delayBeforeTextAnimation = 0.5f;
+
         [Header("Countdown")]
         [SerializeField] private TextMeshProUGUI countdownTimerText;
 
@@ -40,6 +44,11 @@ namespace UI
         [Header("Score")]
         [SerializeField] private TextMeshProUGUI scoreText;
         [SerializeField] private ShakeSettings scoreShakeSettings;
+
+        [Header("Audio")]
+        [SerializeField] private AudioClip slapSoundEffect;
+        [SerializeField, Range(0f, 1f)] private float slapVolume = 0.5f;
+        [SerializeField] private float slapDelay = 0.1f;
 
         [Header("Darkening Effects")]
         [SerializeField] private CanvasGroup playerHitDarkeningEffect;
@@ -154,11 +163,19 @@ namespace UI
             playerCrossedText.transform.localScale = new(1.5f, 1.5f, 1.5f);
             playerCrossedText.alpha = 0f;
 
-            // Play the animation for the text.
-            // 0.3 duration for the scale.
-            // 0.133 duration for the alpha.
-            Tween.Scale(playerCrossedText.transform, 1f, 0.3f, Ease.InOutBounce);
-            Tween.Alpha(playerCrossedText, 1f, 0.133f);
+            // Delay the animation start.
+            Tween.Delay(delayBeforeTextAnimation, () =>
+            {
+                // Play a slap sound.
+                AudioUtils.PlayClipAtPointDelayed(slapSoundEffect, transform.position, slapDelay, slapVolume, 1f, 0f);
+            
+                // Play the animation for the text.
+                // 0.3 duration for the scale.
+                // 0.133 duration for the alpha.
+                Tween.Scale(playerCrossedText.transform, 1f, 0.3f, Ease.InOutBounce);
+                Tween.Alpha(playerCrossedText, 1f, 0.133f);
+            });
+
 
             // Fade the crossed darkening effect to full alpha.
             Tween.Alpha(playerCrossedDarkeningEffect, 1f, timeToFullAlpha);
@@ -180,20 +197,30 @@ namespace UI
             playerHitBodyText.transform.localScale = new(1.5f, 1.5f, 1.5f);
             playerHitBodyText.alpha = 0f;
 
-            // Play the animation for the header text.
-            // 0.3 duration for the scale.
-            // 0.133 duration for the alpha.
-            Tween.Scale(playerHitHeaderText.transform, 1f, 0.3f, Ease.InOutBounce);
-            Tween.Alpha(playerHitHeaderText, 1f, 0.133f);
-
-            // Wait 0.4 seconds before playing body animation.
-            Tween.Delay(0.4f, () =>
+            // Delay the animations start.
+            Tween.Delay(delayBeforeTextAnimation, () =>
             {
-                // Play the animation for the body text.
+                // Play the animation for the header text.
                 // 0.3 duration for the scale.
                 // 0.133 duration for the alpha.
-                Tween.Scale(playerHitBodyText.transform, 1f, 0.3f, Ease.InOutBounce);
-                Tween.Alpha(playerHitBodyText, 1f, 0.133f);
+                Tween.Scale(playerHitHeaderText.transform, 1f, 0.3f, Ease.InOutBounce);
+                Tween.Alpha(playerHitHeaderText, 1f, 0.133f);
+
+                // Play a slap sound.
+                AudioUtils.PlayClipAtPointDelayed(slapSoundEffect, transform.position, slapDelay, slapVolume, 1f, 0f);
+
+                // Wait 0.4 seconds before playing body animation.
+                Tween.Delay(0.4f, () =>
+                {
+                    // Play the animation for the body text.
+                    // 0.3 duration for the scale.
+                    // 0.133 duration for the alpha.
+                    Tween.Scale(playerHitBodyText.transform, 1f, 0.3f, Ease.InOutBounce);
+                    Tween.Alpha(playerHitBodyText, 1f, 0.133f);
+
+                    // Play a slap sound.
+                    AudioUtils.PlayClipAtPointDelayed(slapSoundEffect, transform.position, slapDelay, slapVolume, 1f, 0f);
+                });
             });
 
             // Fade the hit darkening effect to full alpha.
