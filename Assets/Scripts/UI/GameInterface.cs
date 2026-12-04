@@ -41,6 +41,12 @@ namespace UI
         [SerializeField] private TextMeshProUGUI scoreText;
         [SerializeField] private ShakeSettings scoreShakeSettings;
 
+        [Header("Darkening Effects")]
+        [SerializeField] private CanvasGroup playerHitDarkeningEffect;
+        [SerializeField] private CanvasGroup playerCrossedDarkeningEffect;
+        [Tooltip("The time it takes for a darkening effect to reach full alpha in seconds.")]
+        [SerializeField] private float timeToFullAlpha = 1f;
+
         private void Awake()
         {
             // Subscribe to events.
@@ -55,6 +61,10 @@ namespace UI
 
             // Hide the controls by default.
             controlsGroup.alpha = 0f;
+
+            // Hide the darkening effects at start.
+            playerHitDarkeningEffect.alpha = 0f;
+            playerCrossedDarkeningEffect.alpha = 0f;
 
             // Add the listeners to the buttons' onClick events.
             restartButton.onClick.AddListener(OnRestartButtonPressed);
@@ -149,6 +159,9 @@ namespace UI
             // 0.133 duration for the alpha.
             Tween.Scale(playerCrossedText.transform, 1f, 0.3f, Ease.InOutBounce);
             Tween.Alpha(playerCrossedText, 1f, 0.133f);
+
+            // Fade the crossed darkening effect to full alpha.
+            Tween.Alpha(playerCrossedDarkeningEffect, 1f, timeToFullAlpha);
         }
 
         /// <summary>
@@ -182,6 +195,9 @@ namespace UI
                 Tween.Scale(playerHitBodyText.transform, 1f, 0.3f, Ease.InOutBounce);
                 Tween.Alpha(playerHitBodyText, 1f, 0.133f);
             });
+
+            // Fade the hit darkening effect to full alpha.
+            Tween.Alpha(playerHitDarkeningEffect, 1f, timeToFullAlpha);
         }
 
         /// <summary>
