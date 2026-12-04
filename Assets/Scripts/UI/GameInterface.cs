@@ -21,6 +21,8 @@ namespace UI
 
         [Header("Countdown")]
         [SerializeField] private TextMeshProUGUI countdownTimerText;
+        [SerializeField] private AudioClip countdownSoundEffect;
+        [SerializeField, Range(0f, 1f)] private float countdownSoundEffectVolume = 0.2f;
 
         [Header("Player Hit")]
         [SerializeField] private TextMeshProUGUI playerHitHeaderText;
@@ -285,7 +287,9 @@ namespace UI
                 countdownTimerText.gameObject.SetActive(false);
                 return;
             }
-            
+
+            AudioUtils.PlayClipAtPoint(countdownSoundEffect, transform.position, countdownSoundEffectVolume, 1f, 0f);
+
             // Wait one second then update the text, play a bounce animation and wait for the next second.
             Tween.Delay(1f, () =>
             {

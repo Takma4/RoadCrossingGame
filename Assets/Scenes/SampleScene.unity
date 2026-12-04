@@ -21057,6 +21057,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI.GameInterface
   delayBeforeTextAnimation: 0.5
   countdownTimerText: {fileID: 1052865736}
+  countdownSoundEffect: {fileID: 8300000, guid: ef5eea49a023cda4bb2313c9738129b2, type: 3}
+  countdownSoundEffectVolume: 0.1
   playerHitHeaderText: {fileID: 1951259309}
   playerHitBodyText: {fileID: 968556363}
   playerCrossedText: {fileID: 789167847}
