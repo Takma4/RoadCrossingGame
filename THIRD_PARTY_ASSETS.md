@@ -83,3 +83,9 @@
 - Author: Kenney
 - Source: [Kenney's website](https://kenney.nl/assets/ui-pack)
 - License: CC0
+
+## Kenney Input Prompts
+
+- Author: Kenney
+- Source: [Kenney's website](https://kenney.nl/assets/input-prompts)
+- License: CC0
