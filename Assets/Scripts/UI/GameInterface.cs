@@ -8,6 +8,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
 using Globals;
 using Utilities;
+using System.Collections.Generic;
 
 namespace UI
 {
@@ -58,6 +59,11 @@ namespace UI
         [Tooltip("The time it takes for a darkening effect to reach full alpha in seconds.")]
         [SerializeField] private float timeToFullAlpha = 1f;
 
+        /// <summary>
+        /// Used to restrict the user in the UI selection of the final screen.
+        /// </summary>
+        private RestrictInterfaceSelection restrictor;
+
         private void Awake()
         {
             // Subscribe to events.
@@ -86,6 +92,9 @@ namespace UI
 
             // Mark the buttons as non-interactable.
             SetButtonsInteractable(false);
+
+            // Create a new instance of a RestrictInterfaceSelection object.
+            restrictor = new();
         }
 
         private void OnDestroy()
@@ -100,6 +109,9 @@ namespace UI
         {
             // Update the slider value every frame.
             staminaSlider.value = currentStamina.value / maxStamina.value;
+
+            // Enforce the constraint. Safe to call event when not active.
+            restrictor.CheckConstraint();
         }
 
         /// <summary>
@@ -234,6 +246,10 @@ namespace UI
         /// </summary>
         private void DisplayEndScreen()
         {
+            // Restrict the UI selection so the player cannot select anything other than the two buttons.
+            restrictor.StartRestricting(new List<GameObject>() { restartButton.gameObject, exitButton.gameObject }, 
+                restartButton.gameObject);
+
             // Set the buttons interactable.
             SetButtonsInteractable(true);
 
