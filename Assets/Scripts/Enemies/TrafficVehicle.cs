@@ -79,7 +79,8 @@ namespace Enemies
             EventBus.Unsubscribe<GameStateEvent>(OnGameStateChanged);
             
             // Stop the tween if neccessary.
-            volumeFadeTween.Stop();
+            // Complete() makes sure the tween reaches its final state.
+            volumeFadeTween.Complete();
         }
 
         private void FixedUpdate()
@@ -243,10 +244,10 @@ namespace Enemies
 
         private void OnTriggerEnter(Collider other)
         {
-            // Destroy this gameObject if we collide with a destruction zone trigger.
+            // Return this TrafficVehicle to its pool if we collide with a destruction zone trigger.
             if (other.CompareTag(DESTRUCTION_ZONE_TAG))
             {
-                // Publish the event before destroying.
+                // Publish the event before returning to pool.
                 EventBus.Publish(new VehicleDestroyedEvent(lane, this));
 
                 // Return this vehicle to its pool.
