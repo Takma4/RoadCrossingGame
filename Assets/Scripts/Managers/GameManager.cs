@@ -2,7 +2,7 @@ using Enemies;
 using Events;
 using Helpers;
 using System.Collections.Generic;
-using UI;
+using Pools;
 using UnityEngine;
 
 namespace Managers
@@ -21,7 +21,7 @@ namespace Managers
 
         [Header("References")]
         [SerializeField] private Transform player;
-        [SerializeField] private List<TrafficVehicle> vehiclePrefabs = new();
+        [SerializeField] private List<TrafficVehiclePool> vehiclePools = new();
         [SerializeField] private ParticleSystem collisionParticle;
 
         [Header("Spawning")]
@@ -219,27 +219,31 @@ namespace Managers
             // Grab a traffic lane at random.
             TrafficLane randomLane = GetRandomLane();
 
-            // Grab a random vehicle from the prefabs available.
-            TrafficVehicle vehicle = PickVehiclePrefab();
-
-            // Instantiate a vehicle prefab and initialize it.
-            TrafficVehicle newVehicle = Instantiate(vehicle);
-            newVehicle.Initialize(randomLane);
+            // Create a new vehicle on the road.
+            InitializeVehicle(randomLane);
 
             // Count one vehicle on the lane.
             lanePopulations[randomLane]++;
         }
 
         /// <summary>
-        /// Grabs a random entry from the <see cref="vehiclePrefabs"/>.
+        /// Grabs a random pool from the <see cref="vehiclePools"/> and gets a <see cref="TrafficVehicle"/> from it.
+        /// Then it initializes it in the given <paramref name="lane"/>.
         /// </summary>
-        /// <returns>A random <see cref="TrafficVehicle"/> prefab or null if there are no elements inside <see cref="vehiclePrefabs"/>.</returns>
-        private TrafficVehicle PickVehiclePrefab()
+        private void InitializeVehicle(TrafficLane lane)
         {
-            if (vehiclePrefabs.Count <= 0) return null;
+            // Don't do anything if we have no pools.
+            if (vehiclePools.Count <= 0) return;
 
-            int rand = Random.Range(0, vehiclePrefabs.Count);
-            return vehiclePrefabs[rand];
+            // Grab a random pool.
+            int rand = Random.Range(0, vehiclePools.Count);
+            TrafficVehiclePool pool = vehiclePools[rand];
+
+            // Get a vehicle from the random pool.
+            TrafficVehicle vehicle = pool.Get();
+
+            // Initialize the vehicle.
+            vehicle.Initialize(lane, pool);
         }
 
         /// <summary>

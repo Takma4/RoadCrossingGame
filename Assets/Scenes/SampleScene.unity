@@ -332,6 +332,53 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &26392279
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 26392280}
+  - component: {fileID: 26392281}
+  m_Layer: 0
+  m_Name: Truck Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &26392280
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26392279}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &26392281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26392279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 988032343460845931, guid: abe553bc1b75927408a538cf5cf8c6c6, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1 &33308128
 GameObject:
   m_ObjectHideFlags: 0
@@ -2012,6 +2059,62 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 162703766}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &176514284
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 176514285}
+  m_Layer: 0
+  m_Name: Pools
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &176514285
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 176514284}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1162747278}
+  - {fileID: 486771696}
+  - {fileID: 1386396297}
+  - {fileID: 661462334}
+  - {fileID: 1687654467}
+  - {fileID: 1623586167}
+  - {fileID: 1370788290}
+  - {fileID: 523993158}
+  - {fileID: 1978545924}
+  - {fileID: 1064425008}
+  - {fileID: 744248241}
+  - {fileID: 768143102}
+  - {fileID: 520797170}
+  - {fileID: 1817181755}
+  - {fileID: 2050975066}
+  - {fileID: 620953164}
+  - {fileID: 1875087021}
+  - {fileID: 821346903}
+  - {fileID: 457737552}
+  - {fileID: 259567226}
+  - {fileID: 192582215}
+  - {fileID: 2110442404}
+  - {fileID: 26392280}
+  - {fileID: 1864196972}
+  - {fileID: 1900081357}
+  m_Father: {fileID: 833238917}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &180119567
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2210,6 +2313,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 188816118}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &192582214
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 192582215}
+  - component: {fileID: 192582216}
+  m_Layer: 0
+  m_Name: Tractor Police Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &192582215
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 192582214}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &192582216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 192582214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 1477867751969267393, guid: 2eacead6bcc41d5419994bc344f400d6, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1 &200636941
 GameObject:
   m_ObjectHideFlags: 0
@@ -2987,6 +3137,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 255001508}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &259567225
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 259567226}
+  - component: {fileID: 259567227}
+  m_Layer: 0
+  m_Name: Tractor Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &259567226
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 259567225}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &259567227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 259567225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 8850881841738263735, guid: c29393e0db2333841949be58cc63fb85, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1001 &272202387
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8232,6 +8429,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 454074645}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &457737551
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 457737552}
+  - component: {fileID: 457737553}
+  m_Layer: 0
+  m_Name: Taxi Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &457737552
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 457737551}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &457737553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 457737551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 8481432908582593340, guid: 120fe68b13cbb4440907616f58f73573, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1001 &458942657
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8925,6 +9169,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 475126024}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &486771695
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 486771696}
+  - component: {fileID: 486771697}
+  m_Layer: 0
+  m_Name: Delivery Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &486771696
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 486771695}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &486771697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 486771695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 9087415678587531920, guid: eb3a135f2db4fd649a5458ea1ebeea5e, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1001 &493628413
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9345,6 +9636,100 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 506732853}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &520797169
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 520797170}
+  - component: {fileID: 520797171}
+  m_Layer: 0
+  m_Name: Race Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &520797170
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 520797169}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &520797171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 520797169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 105601259588648536, guid: 2dbfe51f651463047aa1915aa8b9efb6, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
+--- !u!1 &523993157
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 523993158}
+  - component: {fileID: 523993159}
+  m_Layer: 0
+  m_Name: Kart Oodi Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &523993158
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 523993157}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &523993159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 523993157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 3477551246363243180, guid: ed2484bb91a306c40b3c8dcf2ec410cc, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1001 &524710626
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12741,6 +13126,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0d8565a56ca8e9b4d985a00992250b06, type: 3}
   m_PrefabInstance: {fileID: 611506357}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &620953163
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 620953164}
+  - component: {fileID: 620953165}
+  m_Layer: 0
+  m_Name: Sedan Sports Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &620953164
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 620953163}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &620953165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 620953163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 8421133563893770498, guid: 19f19e62d047d6448a2063a058bab120, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1001 &625447992
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13267,6 +13699,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 657841082}
   m_CullTransparentMesh: 1
+--- !u!1 &661462333
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 661462334}
+  - component: {fileID: 661462335}
+  m_Layer: 0
+  m_Name: Firetruck Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &661462334
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661462333}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &661462335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661462333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 785371667981592117, guid: a1a2edf750ac988418b7687eee952817, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1 &670002863
 GameObject:
   m_ObjectHideFlags: 0
@@ -14101,6 +14580,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0d8565a56ca8e9b4d985a00992250b06, type: 3}
   m_PrefabInstance: {fileID: 734821724}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &744248240
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 744248241}
+  - component: {fileID: 744248242}
+  m_Layer: 0
+  m_Name: Kart Oozi Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &744248241
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 744248240}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &744248242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 744248240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 6678248891102395604, guid: d96269ef06fd08747b5f8cd773b5712f, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1001 &750792395
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14607,6 +15133,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 763375853}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &768143101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 768143102}
+  - component: {fileID: 768143103}
+  m_Layer: 0
+  m_Name: Police Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &768143102
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768143101}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &768143103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768143101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 5707061095070480797, guid: d2e41a60208cbc3458f8e680874a6298, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1 &772330549
 GameObject:
   m_ObjectHideFlags: 0
@@ -15332,6 +15905,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 820530652}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &821346902
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 821346903}
+  - component: {fileID: 821346904}
+  m_Layer: 0
+  m_Name: SUV Luxury Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &821346903
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821346902}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &821346904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821346902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 3545290646764480548, guid: a5f37c08ad94ed3448bb0301ed922546, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1001 &822835569
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15576,6 +16196,7 @@ Transform:
   m_Children:
   - {fileID: 76771462}
   - {fileID: 1917621487}
+  - {fileID: 176514285}
   m_Father: {fileID: 1575991239}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &833238918
@@ -15591,32 +16212,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Managers.GameManager
   player: {fileID: 159194790}
-  vehiclePrefabs:
-  - {fileID: 3999255096316029440, guid: fa5b107c68f175a4cab02f102ed753eb, type: 3}
-  - {fileID: 9087415678587531920, guid: eb3a135f2db4fd649a5458ea1ebeea5e, type: 3}
-  - {fileID: 5046910819991345084, guid: 37336cbcdd1eac342b4c649955d4f224, type: 3}
-  - {fileID: 785371667981592117, guid: a1a2edf750ac988418b7687eee952817, type: 3}
-  - {fileID: 6929024807269590672, guid: d60249b66c59ba3488a71e345afee241, type: 3}
-  - {fileID: 5168772235602882256, guid: b285b8555e747044fa5f691584c453b4, type: 3}
-  - {fileID: 6571464292510690827, guid: bf8c43d4d58c3be47ba4f12ecf82f593, type: 3}
-  - {fileID: 3477551246363243180, guid: ed2484bb91a306c40b3c8dcf2ec410cc, type: 3}
-  - {fileID: 4361873902244000706, guid: 5e29b95b0bcbe2a40a574820da30c7fd, type: 3}
-  - {fileID: 5971938758817633565, guid: 8de57a70bb4439c418ab4e0ae72a3e17, type: 3}
-  - {fileID: 6678248891102395604, guid: d96269ef06fd08747b5f8cd773b5712f, type: 3}
-  - {fileID: 5707061095070480797, guid: d2e41a60208cbc3458f8e680874a6298, type: 3}
-  - {fileID: 105601259588648536, guid: 2dbfe51f651463047aa1915aa8b9efb6, type: 3}
-  - {fileID: 5660096445928127628, guid: 34d29a4aa70e7194f9e9ef21f0f1ddd6, type: 3}
-  - {fileID: 2385516643383764653, guid: 41dc5e680da284040ba29d6fcf596e8d, type: 3}
-  - {fileID: 8421133563893770498, guid: 19f19e62d047d6448a2063a058bab120, type: 3}
-  - {fileID: 3144338182693288142, guid: 199069ecc780e7e4dbc7ea86630baf42, type: 3}
-  - {fileID: 3545290646764480548, guid: a5f37c08ad94ed3448bb0301ed922546, type: 3}
-  - {fileID: 8481432908582593340, guid: 120fe68b13cbb4440907616f58f73573, type: 3}
-  - {fileID: 8850881841738263735, guid: c29393e0db2333841949be58cc63fb85, type: 3}
-  - {fileID: 1477867751969267393, guid: 2eacead6bcc41d5419994bc344f400d6, type: 3}
-  - {fileID: 5459425874018193660, guid: 07a0741cc68283f4c85c454d9bb7f864, type: 3}
-  - {fileID: 988032343460845931, guid: abe553bc1b75927408a538cf5cf8c6c6, type: 3}
-  - {fileID: 6360261867702697737, guid: 4e26e180450ef9f428d10c53fd2fd70b, type: 3}
-  - {fileID: 1345838492170062775, guid: 0accbb451e7c9314f9d5d30eb721fdcb, type: 3}
+  vehiclePools:
+  - {fileID: 1162747279}
+  - {fileID: 486771697}
+  - {fileID: 1386396298}
+  - {fileID: 661462335}
+  - {fileID: 1687654468}
+  - {fileID: 1623586168}
+  - {fileID: 1370788291}
+  - {fileID: 523993159}
+  - {fileID: 1978545925}
+  - {fileID: 1064425009}
+  - {fileID: 744248242}
+  - {fileID: 768143103}
+  - {fileID: 520797171}
+  - {fileID: 1817181756}
+  - {fileID: 2050975067}
+  - {fileID: 620953165}
+  - {fileID: 1875087022}
+  - {fileID: 821346904}
+  - {fileID: 457737553}
+  - {fileID: 259567227}
+  - {fileID: 192582216}
+  - {fileID: 2110442405}
+  - {fileID: 26392281}
+  - {fileID: 1864196973}
+  - {fileID: 1900081358}
   collisionParticle: {fileID: 572666642}
   trafficLanes:
   - referencePoint: {fileID: 471298348}
@@ -18184,6 +18805,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 1055281913}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1064425007
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1064425008}
+  - component: {fileID: 1064425009}
+  m_Layer: 0
+  m_Name: Kart Oopi Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1064425008
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064425007}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1064425009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064425007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 5971938758817633565, guid: 8de57a70bb4439c418ab4e0ae72a3e17, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1 &1067338135
 GameObject:
   m_ObjectHideFlags: 0
@@ -19031,6 +19699,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 1141327823}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1162747277
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1162747278}
+  - component: {fileID: 1162747279}
+  m_Layer: 0
+  m_Name: Ambulance Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1162747278
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162747277}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1162747279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162747277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 3999255096316029440, guid: fa5b107c68f175a4cab02f102ed753eb, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1001 &1164334355
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21548,6 +22263,53 @@ MonoBehaviour:
   playerHitDarkeningEffect: {fileID: 254086681}
   playerCrossedDarkeningEffect: {fileID: 241227953}
   timeToFullAlpha: 1
+--- !u!1 &1370788289
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1370788290}
+  - component: {fileID: 1370788291}
+  m_Layer: 0
+  m_Name: Kart Oobi Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1370788290
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370788289}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1370788291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370788289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 6571464292510690827, guid: bf8c43d4d58c3be47ba4f12ecf82f593, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1 &1376100062
 GameObject:
   m_ObjectHideFlags: 0
@@ -21660,6 +22422,53 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1376100062}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1386396296
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1386396297}
+  - component: {fileID: 1386396298}
+  m_Layer: 0
+  m_Name: Delivery Flat Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1386396297
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386396296}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1386396298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386396296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 5046910819991345084, guid: 37336cbcdd1eac342b4c649955d4f224, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1 &1390996602
 GameObject:
   m_ObjectHideFlags: 0
@@ -23450,6 +24259,53 @@ RectTransform:
   m_AnchoredPosition: {x: 2.499977, y: 0}
   m_SizeDelta: {x: -4.999949, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1623586166
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1623586167}
+  - component: {fileID: 1623586168}
+  m_Layer: 0
+  m_Name: Hatchback Sports Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1623586167
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623586166}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1623586168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623586166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 5168772235602882256, guid: b285b8555e747044fa5f691584c453b4, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1 &1632769897
 GameObject:
   m_ObjectHideFlags: 0
@@ -24183,6 +25039,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 1686437890}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1687654466
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1687654467}
+  - component: {fileID: 1687654468}
+  m_Layer: 0
+  m_Name: Garbage Truck Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1687654467
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1687654466}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1687654468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1687654466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 6929024807269590672, guid: d60249b66c59ba3488a71e345afee241, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1 &1689747777
 GameObject:
   m_ObjectHideFlags: 0
@@ -27924,6 +28827,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 1814720554}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1817181754
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1817181755}
+  - component: {fileID: 1817181756}
+  m_Layer: 0
+  m_Name: Race Future Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1817181755
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817181754}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1817181756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817181754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 5660096445928127628, guid: 34d29a4aa70e7194f9e9ef21f0f1ddd6, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1001 &1825370693
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28616,6 +29566,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 1860985356}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1864196971
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1864196972}
+  - component: {fileID: 1864196973}
+  m_Layer: 0
+  m_Name: Truck Flat Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1864196972
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1864196971}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1864196973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1864196971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 6360261867702697737, guid: 4e26e180450ef9f428d10c53fd2fd70b, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1001 &1867742625
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28728,6 +29725,53 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerLaneTracker
   player: {fileID: 159194790}
   log: 
+--- !u!1 &1875087020
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1875087021}
+  - component: {fileID: 1875087022}
+  m_Layer: 0
+  m_Name: SUV Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1875087021
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875087020}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1875087022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875087020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 3144338182693288142, guid: 199069ecc780e7e4dbc7ea86630baf42, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1 &1883722419
 GameObject:
   m_ObjectHideFlags: 0
@@ -28841,6 +29885,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e6a575ea3d42cb748b15e7cb133c0a25, type: 3}
   m_PrefabInstance: {fileID: 1896373133}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1900081356
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1900081357}
+  - component: {fileID: 1900081358}
+  m_Layer: 0
+  m_Name: Van Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1900081357
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900081356}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1900081358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900081356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 1345838492170062775, guid: 0accbb451e7c9314f9d5d30eb721fdcb, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1001 &1907273127
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29889,6 +30980,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 1977285957}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1978545923
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1978545924}
+  - component: {fileID: 1978545925}
+  m_Layer: 0
+  m_Name: Kart Ooli Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1978545924
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1978545923}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1978545925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1978545923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 4361873902244000706, guid: 5e29b95b0bcbe2a40a574820da30c7fd, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1 &1978737370
 GameObject:
   m_ObjectHideFlags: 0
@@ -33521,6 +34659,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8652401510667899162, guid: bd2970699e2d7ba4490ed29418eb50ed, type: 3}
   m_PrefabInstance: {fileID: 2050695184}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2050975065
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2050975066}
+  - component: {fileID: 2050975067}
+  m_Layer: 0
+  m_Name: Sedan Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2050975066
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2050975065}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2050975067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2050975065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 2385516643383764653, guid: 41dc5e680da284040ba29d6fcf596e8d, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1001 &2057556426
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33980,6 +35165,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e45f6f02393b1e742b74248887c118b3, type: 3}
   m_PrefabInstance: {fileID: 2109323807}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2110442403
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2110442404}
+  - component: {fileID: 2110442405}
+  m_Layer: 0
+  m_Name: Tractor Shovel Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2110442404
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110442403}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 176514285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2110442405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110442403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ead20649af71944b0c418c9257c2f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pools.TrafficVehiclePool
+  prefab: {fileID: 5459425874018193660, guid: 07a0741cc68283f4c85c454d9bb7f864, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 5
 --- !u!1 &2111150920
 GameObject:
   m_ObjectHideFlags: 0

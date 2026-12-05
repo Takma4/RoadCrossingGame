@@ -2,6 +2,7 @@ using Enemies.Data;
 using Events;
 using Helpers;
 using Managers;
+using Pools;
 using PrimeTween;
 using UnityEngine;
 
@@ -41,6 +42,10 @@ namespace Enemies
 
         private Tween volumeFadeTween;
 
+        private TrafficVehiclePool pool;
+
+        private float initialEngineVolume;
+
         /// <summary>
         /// The speed value used in the last physics update.
         /// </summary>
@@ -54,6 +59,9 @@ namespace Enemies
         {
             // Default to this object's transform if null.
             if (avoidanceOrigin == null) avoidanceOrigin = transform;
+
+            // Grab the engine sound at the beginning of this object's lifetime.
+            if (engineSound) initialEngineVolume = engineSound.volume;
         }
 
         private void Reset()
@@ -99,7 +107,8 @@ namespace Enemies
         /// Sets the position and rotation to match the given <paramref name="lane"/> using the vehicle's Rigidbody.
         /// </summary>
         /// <param name="lane">The lane to place in.</param>
-        public void Initialize(TrafficLane lane)
+        /// <param name="pool">The pool this vehicle belongs to. Will be used when we hit a destruction zone.</param>
+        public void Initialize(TrafficLane lane, TrafficVehiclePool pool)
         {
             rigidbody.position = lane.referencePoint.position;
             rigidbody.rotation = lane.referencePoint.rotation;
@@ -108,8 +117,10 @@ namespace Enemies
             isGameOver = false;
 
             this.lane = lane;
+            this.pool = pool;
 
             PickDesiredMoveSpeed();
+            RestoreEngineVolume();
         }
 
         /// <summary>
@@ -118,7 +129,8 @@ namespace Enemies
         /// <param name="worldPos">The world coordinate.</param>
         /// <param name="rotation">The rotation Quaternion.</param>
         /// <param name="lane">The lane this vehicle will belong to.</param>
-        public void Initialize(Vector3 worldPos, Quaternion rotation, TrafficLane lane)
+        /// <param name="pool">The pool this vehicle belongs to. Will be used when we hit a destruction zone.</param>
+        public void Initialize(Vector3 worldPos, Quaternion rotation, TrafficLane lane, TrafficVehiclePool pool)
         {
             rigidbody.position = worldPos;
             rigidbody.rotation = rotation;
@@ -127,8 +139,10 @@ namespace Enemies
             isGameOver = false;
 
             this.lane = lane;
+            this.pool = pool;
 
             PickDesiredMoveSpeed();
+            RestoreEngineVolume();
         }
 
         /// <summary>
@@ -152,6 +166,25 @@ namespace Enemies
             float speed = configuration.RandomMoveSpeed;
 
             SetDesiredSpeed(speed);
+        }
+
+        /// <summary>
+        /// Restores the engine volume back to what it was on Start().
+        /// </summary>
+        private void RestoreEngineVolume()
+        {
+            // Depends on startup logic.
+            if (!didStart) Start();
+            
+            // Only do this if we have an engine sound.
+            if (engineSound)
+            {
+                // Make sure the tween is complete.
+                volumeFadeTween.Complete();
+
+                // Then reset the volume.
+                engineSound.volume = initialEngineVolume;
+            }
         }
 
         /// <summary>
@@ -216,8 +249,8 @@ namespace Enemies
                 // Publish the event before destroying.
                 EventBus.Publish(new VehicleDestroyedEvent(lane, this));
 
-                // Destroy this vehicle.
-                Destroy(gameObject);
+                // Return this vehicle to its pool.
+                pool.Release(this);
             }
 
             // Fade out the engine audio in 0.2 seconds if we hit a volume fade trigger.
