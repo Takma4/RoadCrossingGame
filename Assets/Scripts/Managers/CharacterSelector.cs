@@ -25,24 +25,31 @@ namespace Managers
 
         private void Awake()
         {
+            // Log an error if there are no available characters.
             if (availableCharacters.Count <= 0)
             {
                 Debug.LogError("There are no characters to select from. Please add at least one.");
                 return;
             }
 
+            // Initialize the character and spawn it.
             currentCharacterIndex = 0;
             SpawnCharacter(currentCharacterIndex);
         }
 
         private void Update()
         {
+            // Skip update if the character selector is not enabled.
             if (!isEnabled) return;
 
             if (Keyboard.current.aKey.wasPressedThisFrame) SelectPrevious();
             if (Keyboard.current.dKey.wasPressedThisFrame) SelectNext();
         }
 
+        /// <summary>
+        /// Increases <see cref="currentCharacterIndex"/> by one and loops around if needed. Then, it spawns the corresponding
+        /// character at the new index.
+        /// </summary>
         private void SelectNext()
         {
             currentCharacterIndex++;
@@ -55,6 +62,10 @@ namespace Managers
             SpawnCharacter(currentCharacterIndex);
         }
 
+        /// <summary>
+        /// Decreases <see cref="currentCharacterIndex"/> by one and loops around if needed. Then, it spawns the corresponding
+        /// character at the new index.
+        /// </summary>
         private void SelectPrevious()
         {
             currentCharacterIndex--;
@@ -67,22 +78,36 @@ namespace Managers
             SpawnCharacter(currentCharacterIndex);
         }
 
+        /// <summary>
+        /// Destroys the previously spawned character (if there is one) and spawns one from the
+        /// <see cref="availableCharacters"/> list at the provided <paramref name="index"/>.
+        /// </summary>
+        /// <param name="index">The index of the character inside of <see cref="availableCharacters"/>.</param>
         private void SpawnCharacter(int index)
         {
             // Destroy previous character, if there is one.
             if (currentCharacter) Destroy(currentCharacter);
 
+            // Create a new character from the ScriptableObject, parent it under the spawn point
+            // and reset its transform.
             currentCharacter = Instantiate(availableCharacters[index].Prefab, characterSpawnPoint);
             currentCharacter.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
 
+            // Set the selected character text to the new character's name.
             selectedCharacterNameText.text = availableCharacters[index].CharacterName;
         }
 
+        /// <summary>
+        /// Enables the character selector. Allows the user to browse and select a character.
+        /// </summary>
         public void Enable()
         {
             isEnabled = true;
         }
 
+        /// <summary>
+        /// Disables the character selector. Prevents the user from browsing and selecting a character.
+        /// </summary>
         public void Disable()
         {
             isEnabled = false;
