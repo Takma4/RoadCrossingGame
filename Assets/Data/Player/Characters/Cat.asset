@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aeb7a74cbd1f3442b143049e355f4fd, type: 3}
   m_Name: Cat
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCharacterSO
+  characterName: Cat
   prefab: {fileID: 134881453760004936, guid: 6bb06997ab41b2b45915fa028e889c4d, type: 3}
   spawnOffset: {x: 0, y: -1, z: 0}

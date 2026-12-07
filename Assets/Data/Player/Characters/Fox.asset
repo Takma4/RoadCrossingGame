@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aeb7a74cbd1f3442b143049e355f4fd, type: 3}
   m_Name: Fox
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCharacterSO
+  characterName: Fox
   prefab: {fileID: 2145920102679969898, guid: 61be39be13145524d9ac9f6994f0a0f7, type: 3}
   spawnOffset: {x: 0, y: -1, z: 0}

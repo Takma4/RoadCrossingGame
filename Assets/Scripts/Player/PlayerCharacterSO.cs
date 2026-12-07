@@ -8,9 +8,11 @@ namespace Player
     [CreateAssetMenu(fileName = "Player Character Preset", menuName = "Player/Character")]
     public class PlayerCharacterSO : ScriptableObject
     {
+        [SerializeField] private string characterName;
         [SerializeField] private GameObject prefab;
         [SerializeField] private Vector3 spawnOffset = new(0f, -1f, 0f);
 
+        public string CharacterName => characterName;
         public GameObject Prefab => prefab;
         public Vector3 SpawnOffset => spawnOffset;
     }

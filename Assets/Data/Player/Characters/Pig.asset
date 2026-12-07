@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aeb7a74cbd1f3442b143049e355f4fd, type: 3}
   m_Name: Pig
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCharacterSO
+  characterName: Pig
   prefab: {fileID: 242625296766813580, guid: 30d24fb70672ee84db52bce53f570437, type: 3}
   spawnOffset: {x: 0, y: -1, z: 0}

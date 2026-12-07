@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aeb7a74cbd1f3442b143049e355f4fd, type: 3}
   m_Name: Lion
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCharacterSO
+  characterName: Lion
   prefab: {fileID: 612479238132910868, guid: fdc6f4992d40f9f4d90787100b64b2d9, type: 3}
   spawnOffset: {x: 0, y: -1, z: 0}

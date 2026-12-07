@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aeb7a74cbd1f3442b143049e355f4fd, type: 3}
   m_Name: Crab
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCharacterSO
+  characterName: Crab
   prefab: {fileID: 4850426305000671958, guid: 5d1c047af3219414cac8100c0d1c3192, type: 3}
   spawnOffset: {x: 0, y: -1, z: 0}

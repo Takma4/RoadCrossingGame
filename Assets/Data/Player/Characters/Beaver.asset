@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aeb7a74cbd1f3442b143049e355f4fd, type: 3}
   m_Name: Beaver
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCharacterSO
+  characterName: Beaver
   prefab: {fileID: 8510437485136804686, guid: 9b758f17c5c3c3243a01b2820aa35f15, type: 3}
   spawnOffset: {x: 0, y: -1, z: 0}

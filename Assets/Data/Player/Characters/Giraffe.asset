@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aeb7a74cbd1f3442b143049e355f4fd, type: 3}
   m_Name: Giraffe
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCharacterSO
+  characterName: Giraffe
   prefab: {fileID: 2515199227433650482, guid: 616685ab4b66e3749a4960c6823800af, type: 3}
   spawnOffset: {x: 0, y: -1, z: 0}

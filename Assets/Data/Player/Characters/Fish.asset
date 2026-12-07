@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aeb7a74cbd1f3442b143049e355f4fd, type: 3}
   m_Name: Fish
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCharacterSO
+  characterName: Fish
   prefab: {fileID: 3396093568191224331, guid: 260c4d1e9aaf5bb40aefdcd12e7cb5a9, type: 3}
   spawnOffset: {x: 0, y: -1, z: 0}

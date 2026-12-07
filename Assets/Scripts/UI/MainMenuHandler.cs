@@ -1,3 +1,4 @@
+using Managers;
 using PrimeTween;
 using System.Collections.Generic;
 using UnityEngine;
@@ -20,6 +21,7 @@ namespace UI
         [Header("References")]
         [SerializeField] private GameObject mainCamera;
         [SerializeField] private GameObject characterSelectionCamera;
+        [SerializeField] private CharacterSelector characterSelector;
 
         [SerializeField] private CanvasGroup mainMenuSection;
         [SerializeField] private CanvasGroup characterSelectionSection;
@@ -87,6 +89,8 @@ namespace UI
                     DisplayMainMenu();
                     SetCamera(true);
 
+                    characterSelector.Disable();
+
                     state = MenuState.MainMenu;
                 }
                 else if (state == MenuState.ConfirmExit)
@@ -151,6 +155,8 @@ namespace UI
 
                 // Make section interactable.
                 characterSelectionSection.interactable = true;
+
+                characterSelector.Enable();
             });
         }
 

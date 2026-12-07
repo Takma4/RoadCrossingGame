@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aeb7a74cbd1f3442b143049e355f4fd, type: 3}
   m_Name: Penguin
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCharacterSO
+  characterName: Penguin
   prefab: {fileID: 381370550004431182, guid: 8196a81594ca70144b2a93d49bfcddcd, type: 3}
   spawnOffset: {x: 0, y: -1, z: 0}
