@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace Managers
 {
@@ -45,6 +46,7 @@ namespace Managers
 
             if (Keyboard.current.aKey.wasPressedThisFrame) SelectPrevious();
             if (Keyboard.current.dKey.wasPressedThisFrame) SelectNext();
+            if (Keyboard.current.enterKey.wasPressedThisFrame) ConfirmCharacter();
         }
 
         /// <summary>
@@ -77,6 +79,18 @@ namespace Managers
             }
 
             SpawnCharacter(currentCharacterIndex);
+        }
+
+        /// <summary>
+        /// Confirms the currently selected character and moves to the gameplay scene.
+        /// </summary>
+        private void ConfirmCharacter()
+        {
+            // Store the selected character.
+            characterSelection.character = availableCharacters[currentCharacterIndex];
+
+            // Load the gameplay scene.
+            SceneManager.LoadScene("Gameplay");
         }
 
         /// <summary>
