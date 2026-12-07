@@ -19,7 +19,9 @@ namespace Player
         [Tooltip("Will rotate based on the forward axis (the blue arrow) of this transform. Will use the main camera if empty.")]
         [SerializeField] private Transform movePlane;
         [SerializeField] private Transform characterSpawnLocation;
-        [SerializeField] private PlayerCharacterSO characterPreset;
+        [SerializeField] private CharacterSelectionSO characterPreset;
+        [Tooltip("The character to be used if character preset is null.")]
+        [SerializeField] private PlayerCharacterSO defaultCharacter;
         [SerializeField] private ParticleSystem stepParticle;
         [SerializeField] private Transform stepParticleReferencePoint;
 
@@ -132,17 +134,27 @@ namespace Player
         }
 
         /// <summary>
-        /// Spawns the player character as defined in <see cref="characterPreset"/> and attempts to grab its
-        /// animator.
+        /// Spawns the player character as defined in <see cref="characterPreset"/> 
+        /// (or <see cref="defaultCharacter"/> - in that order - if empty), initializes it and attempts to grab its animator.
         /// </summary>
         private void SpawnPlayerCharacter()
         {
-            // Do nothing if there is no character preset.
-            if (characterPreset == null) return;
+            // Grab the selected character from the main menu.
+            // If one doesn't exist, try to grab the default character.
+            // If that doesn't exist either, do nothing.
+            PlayerCharacterSO character;
+
+            if (!characterPreset || !characterPreset.character)
+            {
+                if (defaultCharacter) character = defaultCharacter;
+                // Cannot resolve to a character - return.
+                else return;
+            }
+            else character = characterPreset.character;
 
             // Get the prefab and the offset from the character preset.
-            GameObject prefab = characterPreset.Prefab;
-            Vector3 offset = characterPreset.SpawnOffset;
+            GameObject prefab = character.Prefab;
+            Vector3 offset = character.SpawnOffset;
 
             // Instantiate a new GameObject and set the local position to the spawn offset
             // and reset its rotation.

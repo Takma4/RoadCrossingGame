@@ -1662,6 +1662,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Managers.CharacterSelector
   characterSpawnPoint: {fileID: 1159702269}
   selectedCharacterNameText: {fileID: 1241177937}
+  characterSelection: {fileID: 11400000, guid: 8c3aa5e9c5ed311419252683646f135f, type: 2}
   availableCharacters:
   - {fileID: 11400000, guid: 3889c3dd21f9341458b2975dcd32564f, type: 2}
   - {fileID: 11400000, guid: 945ef63623c575646902063ac06a73ae, type: 2}
@@ -10417,7 +10418,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 928466104}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.040988833, y: 0.34169456, z: 0.014918711, w: 0.93879825}
+  m_LocalRotation: {x: 0, y: -0.7366344, z: 0, w: 0.6762912}
   m_LocalPosition: {x: -15, y: 0.4, z: -2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0

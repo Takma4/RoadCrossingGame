@@ -15,6 +15,7 @@ namespace Managers
         [Header("References")]
         [SerializeField] private Transform characterSpawnPoint;
         [SerializeField] private TextMeshProUGUI selectedCharacterNameText;
+        [SerializeField] private CharacterSelectionSO characterSelection;
 
         [Header("Characters")]
         [SerializeField] private List<PlayerCharacterSO> availableCharacters = new();

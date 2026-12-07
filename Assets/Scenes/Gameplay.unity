@@ -1963,7 +1963,8 @@ MonoBehaviour:
   controller: {fileID: 159194794}
   movePlane: {fileID: 1093913058}
   characterSpawnLocation: {fileID: 159194790}
-  characterPreset: {fileID: 11400000, guid: a3762255c9560534084fc26bc7fced5c, type: 2}
+  characterPreset: {fileID: 11400000, guid: 8c3aa5e9c5ed311419252683646f135f, type: 2}
+  defaultCharacter: {fileID: 11400000, guid: a3762255c9560534084fc26bc7fced5c, type: 2}
   stepParticle: {fileID: 422636740}
   stepParticleReferencePoint: {fileID: 229134192}
   moveSpeed: 2
