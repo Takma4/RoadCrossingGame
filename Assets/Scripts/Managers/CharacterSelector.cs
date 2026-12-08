@@ -63,6 +63,9 @@ namespace Managers
             }
 
             SpawnCharacter(currentCharacterIndex);
+
+            // Play UI sound.
+            InterfaceSoundEffectsManager.Instance.PlayNavigateSound();
         }
 
         /// <summary>
@@ -79,6 +82,9 @@ namespace Managers
             }
 
             SpawnCharacter(currentCharacterIndex);
+
+            // Play UI sound.
+            InterfaceSoundEffectsManager.Instance.PlayNavigateSound();
         }
 
         /// <summary>
