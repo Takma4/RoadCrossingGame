@@ -80,6 +80,7 @@ namespace UI
                 {
                     HideSection(mainMenuSection);
                     DisplayExitConfirmationSection();
+                    InterfaceSoundEffectsManager.Instance.PlayCancelSound();
 
                     state = MenuState.ConfirmExit;
                 }
@@ -88,6 +89,7 @@ namespace UI
                     HideSection(characterSelectionSection);
                     DisplayMainMenu();
                     SetCamera(true);
+                    InterfaceSoundEffectsManager.Instance.PlayCancelSound();
 
                     characterSelector.Disable();
 
@@ -96,6 +98,7 @@ namespace UI
                 else if (state == MenuState.ConfirmExit)
                 {
                     CancelExitGame();
+                    InterfaceSoundEffectsManager.Instance.PlayCancelSound();
 
                     state = MenuState.MainMenu;
                 }
