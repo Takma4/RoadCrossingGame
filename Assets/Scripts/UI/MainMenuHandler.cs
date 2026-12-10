@@ -63,6 +63,10 @@ namespace UI
             characterSelectionSection.interactable = false;
             confirmationMenu.interactable = false;
 
+            mainMenuSection.blocksRaycasts = false;
+            characterSelectionSection.blocksRaycasts = false;
+            confirmationMenu.blocksRaycasts = false;
+
             // Initialize the state.
             state = MenuState.MainMenu;
 
@@ -118,8 +122,9 @@ namespace UI
                     { startGameButton.gameObject, settingsButton.gameObject, exitGameButton.gameObject },
                     startGameButton.gameObject);
 
-                // Also make the section interactable.
+                // Also make the section interactable and able to block raycasts.
                 mainMenuSection.interactable = true;
+                mainMenuSection.blocksRaycasts = true;
             });
         }
 
@@ -135,6 +140,9 @@ namespace UI
 
             // Make section non-interactable.
             section.interactable = false;
+
+            // Stop blocking raycasts.
+            section.blocksRaycasts = false;
 
             // Clear any selection.
             EventSystem.current.SetSelectedGameObject(null);
@@ -156,9 +164,11 @@ namespace UI
                 // Clear any selection.
                 EventSystem.current.SetSelectedGameObject(null);
 
-                // Make section interactable.
+                // Make section interactable and able to block raycasts.
                 characterSelectionSection.interactable = true;
+                characterSelectionSection.blocksRaycasts = true;
 
+                // Enable the character selector.
                 characterSelector.Enable();
             });
         }
@@ -171,8 +181,9 @@ namespace UI
                 restrictor.StartRestricting(new List<GameObject>() { acceptButton.gameObject, cancelButton.gameObject }, 
                     acceptButton.gameObject);
 
-                // Make section interactable.
+                // Make section interactable and able to block raycasts.
                 confirmationMenu.interactable = true;
+                confirmationMenu.blocksRaycasts = true;
             });
         }
 
