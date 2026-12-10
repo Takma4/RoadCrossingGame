@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace Events
 {
     /// <summary>
-    /// This component uses an <see cref="EventTrigger"/> to hook onto the Move and Submit events of a <see cref="Selectable"/>.
+    /// This component uses an <see cref="EventTrigger"/> to hook onto the Move, Submit and Pointer Click events of a <see cref="Selectable"/>.
     /// It automatically plays the sound effects assosciated with these actions.
     /// </summary>
     [RequireComponent(typeof(EventTrigger))]
@@ -20,10 +20,12 @@ namespace Events
             // Grab the entries with the events we're interested in.
             EventTrigger.Entry moveEntry = GetEntry(EventTriggerType.Move);
             EventTrigger.Entry submitEntry = GetEntry(EventTriggerType.Submit);
+            EventTrigger.Entry clickEntry = GetEntry(EventTriggerType.PointerClick);
 
             // Add the listeners to them.
             moveEntry.callback.AddListener(OnNavigate);
             submitEntry.callback.AddListener(OnConfirm);
+            clickEntry.callback.AddListener(OnConfirm);
         }
 
         private void Reset()
