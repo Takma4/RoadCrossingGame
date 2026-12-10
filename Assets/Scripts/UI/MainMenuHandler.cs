@@ -103,8 +103,6 @@ namespace UI
                 {
                     CancelExitGame();
                     InterfaceSoundEffectsManager.Instance.PlayCancelSound();
-
-                    state = MenuState.MainMenu;
                 }
             }
         }
@@ -258,6 +256,8 @@ namespace UI
         {
             HideSection(confirmationMenu);
             DisplayMainMenu();
+
+            state = MenuState.MainMenu;
         }
     }
 }
