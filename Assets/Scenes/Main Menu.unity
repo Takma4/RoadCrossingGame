@@ -1801,6 +1801,7 @@ MonoBehaviour:
   selectedCharacterNameText: {fileID: 1241177937}
   gameDifficultyText: {fileID: 421611469}
   characterSelection: {fileID: 11400000, guid: 8c3aa5e9c5ed311419252683646f135f, type: 2}
+  hardModeConfig: {fileID: 11400000, guid: 9bbe0de6410ea104d92b94ff79397209, type: 2}
   availableCharacters:
   - {fileID: 11400000, guid: 3889c3dd21f9341458b2975dcd32564f, type: 2}
   - {fileID: 11400000, guid: 945ef63623c575646902063ac06a73ae, type: 2}
@@ -24497,7 +24498,7 @@ MonoBehaviour:
     laneLength: -100
   spawnInterval: 0.7
   overpopulationThreshold: 3
-  hardMode: 0
+  hardMode: {fileID: 0}
   timeToStart: 1
   scorePerLane: 10
   streakResetTime: 1

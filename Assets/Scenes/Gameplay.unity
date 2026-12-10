@@ -16270,7 +16270,7 @@ MonoBehaviour:
     laneLength: -50
   spawnInterval: 0.4
   overpopulationThreshold: 2
-  hardMode: 1
+  hardMode: {fileID: 11400000, guid: 9bbe0de6410ea104d92b94ff79397209, type: 2}
   timeToStart: 3
   scorePerLane: 10
   streakResetTime: 1

@@ -97,6 +97,12 @@ namespace UI
             restrictor = new();
         }
 
+        private void Start()
+        {
+            // Don't show the stamina slider if we're playing in normal mode.
+            staminaSlider.gameObject.SetActive(GameManager.Instance.IsHardMode);
+        }
+
         private void OnDestroy()
         {
             // Unsubscribe from events to cleanup.

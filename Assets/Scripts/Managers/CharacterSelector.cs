@@ -1,3 +1,4 @@
+using Globals;
 using Player;
 using System.Collections.Generic;
 using TMPro;
@@ -18,6 +19,8 @@ namespace Managers
         [SerializeField] private TextMeshProUGUI selectedCharacterNameText;
         [SerializeField] private TextMeshProUGUI gameDifficultyText;
         [SerializeField] private CharacterSelectionSO characterSelection;
+        [Tooltip("Write-Only")]
+        [SerializeField] private GlobalBool hardModeConfig;
 
         [Header("Characters")]
         [SerializeField] private List<PlayerCharacterSO> availableCharacters = new();
@@ -104,6 +107,9 @@ namespace Managers
         {
             // Store the selected character.
             characterSelection.character = availableCharacters[currentCharacterIndex];
+
+            // Store whether or not the user wishes to play in hard mode.
+            hardModeConfig.value = isHardMode;
 
             // Load the gameplay scene.
             SceneManager.LoadScene("Gameplay");

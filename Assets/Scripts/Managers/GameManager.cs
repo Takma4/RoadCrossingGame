@@ -4,6 +4,7 @@ using Helpers;
 using System.Collections.Generic;
 using Pools;
 using UnityEngine;
+using Globals;
 
 namespace Managers
 {
@@ -31,8 +32,8 @@ namespace Managers
         [SerializeField, Min(0)] private int overpopulationThreshold = 3;
 
         [Header("Settings")]
-        [Tooltip("Hard mode uses player stamina.")]
-        [SerializeField] private bool hardMode = false;
+        [Tooltip("Hard mode uses player stamina. Read-Only.")]
+        [SerializeField] private GlobalBool hardMode;
         [SerializeField] private float timeToStart = 3f;
         [SerializeField] private int scorePerLane = 10;
         [Tooltip("If the player crosses lanes fast, the score reward will be multiplied by the amount of " +
@@ -68,7 +69,7 @@ namespace Managers
 
         public IReadOnlyList<TrafficLane> Lanes => trafficLanes;
         public int Score => currentScore;
-        public bool IsHardMode => hardMode;
+        public bool IsHardMode => hardMode.value;
 
         private void Awake()
         {
