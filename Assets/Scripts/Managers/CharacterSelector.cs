@@ -16,14 +16,20 @@ namespace Managers
         [Header("References")]
         [SerializeField] private Transform characterSpawnPoint;
         [SerializeField] private TextMeshProUGUI selectedCharacterNameText;
+        [SerializeField] private TextMeshProUGUI gameDifficultyText;
         [SerializeField] private CharacterSelectionSO characterSelection;
 
         [Header("Characters")]
         [SerializeField] private List<PlayerCharacterSO> availableCharacters = new();
 
+        [Header("Game Difficulty")]
+        [SerializeField] private Color normalDifficultyTextColor = Color.green;
+        [SerializeField] private Color hardDifficultyTextColor = Color.red;
+
         private GameObject currentCharacter;
         private int currentCharacterIndex;
         private bool isEnabled = false;
+        private bool isHardMode = false;
 
         private void Awake()
         {
@@ -37,6 +43,9 @@ namespace Managers
             // Initialize the character and spawn it.
             currentCharacterIndex = 0;
             SpawnCharacter(currentCharacterIndex);
+
+            // Set the initial state of the game difficulty text.
+            UpdateGameDifficultyUI();
         }
 
         private void Update()
@@ -47,6 +56,7 @@ namespace Managers
             if (Keyboard.current.aKey.wasPressedThisFrame) SelectPrevious();
             if (Keyboard.current.dKey.wasPressedThisFrame) SelectNext();
             if (Keyboard.current.enterKey.wasPressedThisFrame) ConfirmCharacter();
+            if (Keyboard.current.spaceKey.wasPressedThisFrame) ToggleHardMode();
         }
 
         /// <summary>
@@ -97,6 +107,32 @@ namespace Managers
 
             // Load the gameplay scene.
             SceneManager.LoadScene("Gameplay");
+        }
+
+        /// <summary>
+        /// Toggles the <see cref="isHardMode"/> boolean and updates the UI.
+        /// </summary>
+        private void ToggleHardMode()
+        {
+            // Toggle the boolean.
+            isHardMode = !isHardMode;
+
+            UpdateGameDifficultyUI();
+            InterfaceSoundEffectsManager.Instance.PlayConfirmSound();
+        }
+
+        /// <summary>
+        /// Updates the <see cref="gameDifficultyText"/> based on the value of <see cref="isHardMode"/>.
+        /// </summary>
+        private void UpdateGameDifficultyUI()
+        {
+            // Get the appropriate text and color.
+            string text = isHardMode ? "HARD MODE" : "NORMAL MODE";
+            Color color = isHardMode ? hardDifficultyTextColor : normalDifficultyTextColor;
+
+            // Apply modifications.
+            gameDifficultyText.SetText(text);
+            gameDifficultyText.color = color;
         }
 
         /// <summary>
