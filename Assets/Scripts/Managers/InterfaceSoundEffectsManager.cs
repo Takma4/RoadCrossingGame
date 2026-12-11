@@ -63,9 +63,7 @@ namespace Managers
         /// <summary>
         /// Plays a clip.
         /// </summary>
-        /// <param name="clip">The clip to play.</param>
-        /// <param name="volume">The volume of the clip.</param>
-        /// <param name="pitch">The pitch of the clip.</param>
+        /// <param name="soundEffect">The reference to a <see cref="SoundEffectSO"/> <see cref="ScriptableObject"/>.</param>
         private void PlaySoundEffect(SoundEffectSO soundEffect)
         {
             // Grab random values from the sound effect.
@@ -74,8 +72,9 @@ namespace Managers
             float pitch = soundEffect.Pitch;
             
             // Play at the camera position. Also, play with spatial blend set to 0 for a full 2D sound.
+            // We also don't want any doppler effects in UI sounds, so set that to 0 as well.
             Vector3 position = Camera.main.transform.position;
-            AudioUtils.PlayClipAtPoint(clip, position, volume, pitch, 0f);
+            AudioUtils.PlayClipAtPoint(clip, position, volume, pitch, 0f, 0f);
         }
     }
 }
