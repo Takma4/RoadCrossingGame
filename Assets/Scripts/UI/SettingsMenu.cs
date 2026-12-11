@@ -87,6 +87,8 @@ namespace UI
 
             // The settings menu starts disabled.
             state = SettingsMenuState.Disabled;
+
+            PopulateResolutions();
         }
 
         private void Update()
@@ -369,6 +371,31 @@ namespace UI
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Populates the <see cref="resolutionDropdown"/> options list with the resolutions the user's monitor supports.
+        /// </summary>
+        private void PopulateResolutions()
+        {
+            // Clear any previous options.
+            resolutionDropdown.ClearOptions();
+
+            // Get the resolutions the monitor supports.
+            Resolution[] resolutions = Screen.resolutions;
+
+            // Create a new list of strings.
+            List<string> options = new();
+
+            // Loop through each resolution.
+            foreach (Resolution resolution in resolutions)
+            {
+                // Store the formated resolution in the options list.
+                options.Add($"{resolution.width} x {resolution.height}");
+            }
+
+            // Add every option to the dropdown.
+            resolutionDropdown.AddOptions(options);
         }
 
         /// <summary>
