@@ -90,6 +90,7 @@ namespace UI
             state = SettingsMenuState.Disabled;
 
             PopulateResolutions();
+            InitializeDisplaySettings();
         }
 
         private void Update()
@@ -396,6 +397,69 @@ namespace UI
 
             // Add every option to the dropdown.
             resolutionDropdown.AddOptions(options);
+        }
+
+        /// <summary>
+        /// Initializes the options inside of the display menu with the current display settings.
+        /// </summary>
+        private void InitializeDisplaySettings()
+        {
+            InitializeResolutionSetting();
+            InitializeDisplayMode();
+            InitializeVSync();
+        }
+
+        /// <summary>
+        /// Sets the <see cref="resolutionDropdown"/> to the appropriate value given the current resolution.
+        /// </summary>
+        private void InitializeResolutionSetting()
+        {
+            // Grab the current resolution.
+            Resolution currentResolution = Screen.currentResolution;
+
+            // Grab all supported resolutions.
+            Resolution[] resolutions = Screen.resolutions;
+
+            // Initialize the index of the current resolution.
+            int indexOfCurrentResolution = -1;
+
+            for (int i = 0; i < resolutions.Length; i++)
+            {
+                // Check every supported resolution against the current resolution.
+                if (resolutions[i] == currentResolution)
+                {
+                    // If there's a match, store the current index and exit the loop.
+                    indexOfCurrentResolution = i;
+                    break;
+                }
+            }
+
+            // If we had a match, set the dropdown value.
+            if (indexOfCurrentResolution != -1) resolutionDropdown.SetValueWithoutNotify(indexOfCurrentResolution);
+        }
+
+        /// <summary>
+        /// Initializes the <see cref="displayModeDropdown"/> based on the current fullscreen mode.
+        /// </summary>
+        private void InitializeDisplayMode()
+        {
+            // Grab the current display mode.
+            FullScreenMode currentMode = Screen.fullScreenMode;
+
+            // Set the value based on the enum value (cast as an integer).
+            displayModeDropdown.SetValueWithoutNotify((int)currentMode);
+        }
+
+        /// <summary>
+        /// Initializes the <see cref="vsyncDropdown"/> based on the <see cref="QualitySettings.vSyncCount"/>.
+        /// </summary>
+        private void InitializeVSync()
+        {
+            // Grab the VSync count.
+            int vSyncCount = QualitySettings.vSyncCount;
+
+            // Apply the count to the dropdown.
+            vsyncDropdown.SetValueWithoutNotify(vSyncCount);
         }
 
         /// <summary>

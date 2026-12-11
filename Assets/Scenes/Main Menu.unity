@@ -33572,6 +33572,18 @@ PrefabInstance:
       propertyPath: m_Navigation.m_SelectOnDown
       value: 
       objectReference: {fileID: 325222498}
+    - target: {fileID: 8391331156510211128, guid: 05479c0bc3d1283418ec9867e12ddf22, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[0].m_Text
+      value: Off
+      objectReference: {fileID: 0}
+    - target: {fileID: 8391331156510211128, guid: 05479c0bc3d1283418ec9867e12ddf22, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[1].m_Text
+      value: Full
+      objectReference: {fileID: 0}
+    - target: {fileID: 8391331156510211128, guid: 05479c0bc3d1283418ec9867e12ddf22, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[2].m_Text
+      value: Half
+      objectReference: {fileID: 0}
     - target: {fileID: 8473856079761140037, guid: 05479c0bc3d1283418ec9867e12ddf22, type: 3}
       propertyPath: m_Name
       value: VSync Dropdown
