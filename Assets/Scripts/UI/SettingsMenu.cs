@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Utilities;
 
 namespace UI
 {
@@ -39,16 +40,16 @@ namespace UI
         [SerializeField] private TMP_Dropdown resolutionDropdown;
         [SerializeField] private TMP_Dropdown displayModeDropdown;
         [SerializeField] private TMP_Dropdown vsyncDropdown;
-        [SerializeField] private Slider frameRateLimitSlider;
+        [SerializeField] private BindableSlider frameRateLimitSlider;
         [SerializeField] private TextMeshProUGUI frameRateLimitValueText;
 
         [Header("Audio Settings")]
         [SerializeField] private GameObject audioSettingsPanel;
-        [SerializeField] private Slider masterVolumeSlider;
+        [SerializeField] private BindableSlider masterVolumeSlider;
         [SerializeField] private TextMeshProUGUI masterVolumeValueText;
-        [SerializeField] private Slider musicVolumeSlider;
+        [SerializeField] private BindableSlider musicVolumeSlider;
         [SerializeField] private TextMeshProUGUI musicVolumeValueText;
-        [SerializeField] private Slider soundEffectsVolumeSlider;
+        [SerializeField] private BindableSlider soundEffectsVolumeSlider;
         [SerializeField] private TextMeshProUGUI soundEffectsVolumeValueText;
 
         [Header("Graphics Settings")]
@@ -301,7 +302,7 @@ namespace UI
                 resolutionDropdown.gameObject,
                 displayModeDropdown.gameObject,
                 vsyncDropdown.gameObject,
-                frameRateLimitSlider.gameObject
+                frameRateLimitSlider.slider.gameObject
             };
 
             restrictor.StartRestricting(selectables, selectables[0]);
@@ -314,9 +315,9 @@ namespace UI
         {
             List<GameObject> selectables = new()
             {
-                masterVolumeSlider.gameObject,
-                musicVolumeSlider.gameObject,
-                soundEffectsVolumeSlider.gameObject
+                masterVolumeSlider.slider.gameObject,
+                musicVolumeSlider.slider.gameObject,
+                soundEffectsVolumeSlider.slider.gameObject
             };
 
             restrictor.StartRestricting(selectables, selectables[0]);
@@ -407,6 +408,7 @@ namespace UI
             InitializeResolutionSetting();
             InitializeDisplayMode();
             InitializeVSync();
+            InitializeTargetFrameRate();
         }
 
         /// <summary>
@@ -460,6 +462,13 @@ namespace UI
 
             // Apply the count to the dropdown.
             vsyncDropdown.SetValueWithoutNotify(vSyncCount);
+        }
+
+        private void InitializeTargetFrameRate()
+        {
+            int targetFrameRate = Application.targetFrameRate;
+
+            frameRateLimitSlider.Initialize(targetFrameRate);
         }
 
         /// <summary>

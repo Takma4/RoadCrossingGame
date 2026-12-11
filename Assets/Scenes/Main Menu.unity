@@ -4482,8 +4482,8 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1743187009}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 1
-  m_WholeNumbers: 0
+  m_MaxValue: 360
+  m_WholeNumbers: 1
   m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -14077,14 +14077,30 @@ MonoBehaviour:
   resolutionDropdown: {fileID: 464830119}
   displayModeDropdown: {fileID: 1350988720}
   vsyncDropdown: {fileID: 1176313460}
-  frameRateLimitSlider: {fileID: 325222498}
+  frameRateLimitSlider:
+    slider: {fileID: 325222498}
+    valueText: {fileID: 1341589843}
+    autoUpdateText: 1
+    format: '{0}'
   frameRateLimitValueText: {fileID: 1341589843}
   audioSettingsPanel: {fileID: 1525143765}
-  masterVolumeSlider: {fileID: 621157251}
+  masterVolumeSlider:
+    slider: {fileID: 621157251}
+    valueText: {fileID: 1113670522}
+    autoUpdateText: 1
+    format: '{0}%'
   masterVolumeValueText: {fileID: 1113670522}
-  musicVolumeSlider: {fileID: 312935680}
+  musicVolumeSlider:
+    slider: {fileID: 312935680}
+    valueText: {fileID: 1099163834}
+    autoUpdateText: 1
+    format: '{0}%'
   musicVolumeValueText: {fileID: 1099163834}
-  soundEffectsVolumeSlider: {fileID: 163808248}
+  soundEffectsVolumeSlider:
+    slider: {fileID: 163808248}
+    valueText: {fileID: 1330088998}
+    autoUpdateText: 1
+    format: '{0}%'
   soundEffectsVolumeValueText: {fileID: 1330088998}
   graphicsSettingsPanel: {fileID: 1273870577}
   graphicsPresetDropdown: {fileID: 193598903}

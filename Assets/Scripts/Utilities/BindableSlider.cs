@@ -16,11 +16,16 @@ namespace Utilities
         /// <summary>
         /// Call on startup. Subscribes to the slider's onValueChanged event if <see cref="autoUpdateText"/> is true.
         /// </summary>
-        public void Initialize()
+        public void Initialize(float value)
         {
+            // Skip initialization if we don't want to auto-update the value text.
             if (!autoUpdateText) return;
 
+            // Subscribe to the onValueChanged event.
             slider.onValueChanged.AddListener(OnValueChanged);
+            
+            // Force the method to run.
+            OnValueChanged(value);
         }
 
         /// <summary>
