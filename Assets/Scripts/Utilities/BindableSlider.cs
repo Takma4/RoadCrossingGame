@@ -1,0 +1,42 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Utilities
+{
+    [Serializable]
+    public class BindableSlider
+    {
+        public Slider slider;
+        public TextMeshProUGUI valueText;
+        public bool autoUpdateText;
+        public string format;
+
+        /// <summary>
+        /// Call on startup. Subscribes to the slider's onValueChanged event if <see cref="autoUpdateText"/> is true.
+        /// </summary>
+        public void Initialize()
+        {
+            if (!autoUpdateText) return;
+
+            slider.onValueChanged.AddListener(OnValueChanged);
+        }
+
+        /// <summary>
+        /// Callback for when the value of the slider changes.
+        /// </summary>
+        /// <param name="value">The new value of the slider.</param>
+        private void OnValueChanged(float value)
+        {
+            try
+            {
+                valueText.SetText(string.Format(format, value));
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"Failed to set the text of the bindable slider: {e}");
+            }
+        }
+    }
+}
