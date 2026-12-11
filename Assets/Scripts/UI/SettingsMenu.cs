@@ -151,6 +151,17 @@ namespace UI
 
         private void BackOutFromDisplaySettings()
         {
+            // If there is an open dropdown, close it instead of backing out of the menu.
+            IReadOnlyList<TMP_Dropdown> dropdowns = GetDisplayDropdowns();
+            foreach (TMP_Dropdown dropdown in dropdowns)
+            {
+                if (dropdown.IsExpanded)
+                {
+                    dropdown.Hide();
+                    return;
+                }
+            }
+
             restrictor.StopRestricting();
             displaySettingsPanel.SetActive(false);
             state = SettingsMenuState.Main;
@@ -171,6 +182,17 @@ namespace UI
 
         private void BackOutFromGraphicsSettings()
         {
+            // If there is an open dropdown, close it instead of backing out of the menu.
+            IReadOnlyList<TMP_Dropdown> dropdowns = GetGraphicsDropdowns();
+            foreach (TMP_Dropdown dropdown in dropdowns)
+            {
+                if (dropdown.IsExpanded)
+                {
+                    dropdown.Hide();
+                    return;
+                }
+            }
+
             restrictor.StopRestricting();
             graphicsSettingsPanel.SetActive(false);
             state = SettingsMenuState.Main;
@@ -281,6 +303,36 @@ namespace UI
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Get all the dropdowns inside of the Display sub-menu.
+        /// </summary>
+        /// <returns>All dropdowns the Display sub-menu contains.</returns>
+        private IReadOnlyList<TMP_Dropdown> GetDisplayDropdowns()
+        {
+            return new List<TMP_Dropdown>()
+            {
+                resolutionDropdown,
+                displayModeDropdown,
+                refreshRateDropdown,
+                vsyncDropdown
+            };
+        }
+
+        /// <summary>
+        /// Get all the dropdowns inside of the Graphics sub-menu.
+        /// </summary>
+        /// <returns>All dropdowns the Graphics sub-menu contains.</returns>
+        private IReadOnlyList<TMP_Dropdown> GetGraphicsDropdowns()
+        {
+            return new List<TMP_Dropdown>()
+            {
+                graphicsPresetDropdown,
+                textureQualityDropdown,
+                shadowQualityDropdown,
+                antiAliasingDropdown
+            };
         }
     }
 }
