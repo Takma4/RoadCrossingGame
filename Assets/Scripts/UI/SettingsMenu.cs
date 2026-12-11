@@ -38,7 +38,6 @@ namespace UI
         [SerializeField] private GameObject displaySettingsPanel;
         [SerializeField] private TMP_Dropdown resolutionDropdown;
         [SerializeField] private TMP_Dropdown displayModeDropdown;
-        [SerializeField] private TMP_Dropdown refreshRateDropdown;
         [SerializeField] private TMP_Dropdown vsyncDropdown;
         [SerializeField] private Slider frameRateLimitSlider;
         [SerializeField] private TextMeshProUGUI frameRateLimitValueText;
@@ -61,6 +60,8 @@ namespace UI
 
         private RestrictInterfaceSelection restrictor;
         private SettingsMenuState state;
+
+        private List<RefreshRate> refreshRates = new();
 
         private void Awake()
         {
@@ -298,7 +299,6 @@ namespace UI
             {
                 resolutionDropdown.gameObject,
                 displayModeDropdown.gameObject,
-                refreshRateDropdown.gameObject,
                 vsyncDropdown.gameObject,
                 frameRateLimitSlider.gameObject
             };
@@ -408,7 +408,6 @@ namespace UI
             {
                 resolutionDropdown,
                 displayModeDropdown,
-                refreshRateDropdown,
                 vsyncDropdown
             };
         }
