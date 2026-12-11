@@ -71,7 +71,10 @@ namespace UI
         /// <param name="newSelectable">The selectable that is selected now.</param>
         private void OnSelectionChanged(GameObject oldSelectable, GameObject newSelectable)
         {
-            if (!selectables.Contains(newSelectable))
+            // Not only check if the new selectable is inside our restriction,
+            // but also check if it is a child of any element of the list.
+            // That way, we account for dropdowns as well.
+            if (!selectables.Contains(newSelectable) && !selectables.Any(s => IsSelectableChildOf(newSelectable, s)))
             {
                 EventSystem.current.SetSelectedGameObject(oldSelectable);
                 lastSelectable = oldSelectable;
@@ -80,6 +83,20 @@ namespace UI
             {
                 lastSelectable = newSelectable;
             }
+        }
+
+        /// <summary>
+        /// Checks is <paramref name="selectable"/> is a child of <paramref name="parent"/>.
+        /// </summary>
+        /// <param name="selectable">The selectable to check.</param>
+        /// <param name="parent">The parent to check.</param>
+        /// <returns>True if <paramref name="selectable"/> is a child of <paramref name="parent"/>, false otherwise or if
+        /// either <paramref name="selectable"/> or <paramref name="parent"/> are null.</returns>
+        private bool IsSelectableChildOf(GameObject selectable, GameObject parent)
+        {
+            if (selectable == null || parent == null) return false;
+
+            return selectable.transform.IsChildOf(parent.transform);
         }
     }
 }
