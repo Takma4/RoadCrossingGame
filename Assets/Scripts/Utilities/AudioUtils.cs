@@ -36,7 +36,7 @@ namespace Utilities
         }
 
         /// <summary>
-        /// Similar to <see cref="PlayClipAtPoint(AudioClip, Vector3, float, float, float)"/>, but it also waits 
+        /// Similar to <see cref="PlayClipAtPoint(AudioClip, Vector3, float, float, float, float)"/>, but it also waits 
         /// for <paramref name="delay"/> seconds before playing. Note that if <paramref name="delay"/> is negative (or zero),
         /// the clip will be played immediately.
         /// </summary>
