@@ -68,6 +68,8 @@ namespace UI
             restrictor = new();
 
             AddCallbacks();
+            
+            // Initial state - everything non-interactable and hidden.
             SetMainButtonsInteractable(false);
 
             pendingSettingsSection.alpha = 0f;
@@ -79,6 +81,11 @@ namespace UI
             pendingSettingsSection.blocksRaycasts = false;
             confirmDisplaySettingsSection.blocksRaycasts = false;
 
+            displaySettingsPanel.SetActive(false);
+            audioSettingsPanel.SetActive(false);
+            graphicsSettingsPanel.SetActive(false);
+
+            // The settings menu starts disabled.
             state = SettingsMenuState.Disabled;
         }
 
@@ -122,6 +129,9 @@ namespace UI
             }
         }
 
+        /// <summary>
+        /// Callback for when the user presses the Display button. Opens up the display settings.
+        /// </summary>
         private void OnDisplaySettingsButtonPressed()
         {
             displaySettingsPanel.SetActive(true);
@@ -131,6 +141,9 @@ namespace UI
             state = SettingsMenuState.Display;
         }
 
+        /// <summary>
+        /// Callback for when the user presses the Audio button. Opens up the audio settings.
+        /// </summary>
         private void OnAudioSettingsButtonPressed()
         {
             audioSettingsPanel.SetActive(true);
@@ -140,6 +153,9 @@ namespace UI
             state = SettingsMenuState.Audio;
         }
 
+        /// <summary>
+        /// Callback for when the user presses the Graphics button. Opens up the graphics settings.
+        /// </summary>
         private void OnGraphicsSettingsButtonPressed()
         {
             graphicsSettingsPanel.SetActive(true);
@@ -149,6 +165,9 @@ namespace UI
             state = SettingsMenuState.Graphics;
         }
 
+        /// <summary>
+        /// Backs out of the Display menu if there is no expanded dropdown. If there is, it simply hides the dropdowns.
+        /// </summary>
         private void BackOutFromDisplaySettings()
         {
             // If there is an open dropdown, close it instead of backing out of the menu.
@@ -162,24 +181,46 @@ namespace UI
                 }
             }
 
+            // Stop the restriction.
             restrictor.StopRestricting();
+
+            // Hide the panel.
             displaySettingsPanel.SetActive(false);
-            state = SettingsMenuState.Main;
+
+            // Play a sound.
             InterfaceSoundEffectsManager.Instance.PlayCancelSound();
 
+            // Reset the state to the main menu.
+            state = SettingsMenuState.Main;
+
+            // Start restricting on the main buttons.
             RestrictOnMainButtons();
         }
 
+        /// <summary>
+        /// Closes the Audio settings category and returns to the main settings menu.
+        /// </summary>
         private void BackOutFromAudioSettings()
         {
+            // Stop the restriction.
             restrictor.StopRestricting();
+
+            // Hide the panel.
             audioSettingsPanel.SetActive(false);
-            state = SettingsMenuState.Main;
+
+            // Play a sound.
             InterfaceSoundEffectsManager.Instance.PlayCancelSound();
 
+            // Reset the state to the main menu.
+            state = SettingsMenuState.Main;
+
+            // Start restricting on the main buttons.
             RestrictOnMainButtons(audioSettingsButton.gameObject);
         }
 
+        /// <summary>
+        /// Backs out of the Graphics menu if there is no expanded dropdown. If there is, it simply hides the dropdowns.
+        /// </summary>
         private void BackOutFromGraphicsSettings()
         {
             // If there is an open dropdown, close it instead of backing out of the menu.
@@ -193,11 +234,19 @@ namespace UI
                 }
             }
 
+            // Stop the restriction.
             restrictor.StopRestricting();
-            graphicsSettingsPanel.SetActive(false);
-            state = SettingsMenuState.Main;
-            InterfaceSoundEffectsManager.Instance.PlayCancelSound();
 
+            // Hide the panel.
+            graphicsSettingsPanel.SetActive(false);
+
+            // Play a sound.
+            InterfaceSoundEffectsManager.Instance.PlayCancelSound();
+            
+            // Reset the state to the main menu.
+            state = SettingsMenuState.Main;
+
+            // Start restricting on the main buttons.
             RestrictOnMainButtons(graphicsSettingsButton.gameObject);
         }
 
@@ -212,6 +261,9 @@ namespace UI
             graphicsSettingsButton.interactable = interactable;
         }
 
+        /// <summary>
+        /// Enables control on this menu.
+        /// </summary>
         public void Enable()
         {
             RestrictOnMainButtons();
@@ -219,8 +271,13 @@ namespace UI
             state = SettingsMenuState.Main;
         }
 
+        /// <summary>
+        /// Enforces a restriction on all of the buttons on the main settings menu.
+        /// </summary>
+        /// <param name="defaultButton">The first selected game object.</param>
         private void RestrictOnMainButtons(GameObject defaultButton = null)
         {
+            // Default to the display settings button if there is no default button.
             GameObject startingButton = (defaultButton == null) ? displaySettingsButton.gameObject : defaultButton;
 
             // Enable restriction on the main buttons.
@@ -230,6 +287,9 @@ namespace UI
             SetMainButtonsInteractable(true);
         }
 
+        /// <summary>
+        /// Enforces a restriction on all of the options inside the Display menu.
+        /// </summary>
         private void RestrictOnDisplaySettings()
         {
             List<GameObject> selectables = new()
@@ -244,6 +304,9 @@ namespace UI
             restrictor.StartRestricting(selectables, selectables[0]);
         }
 
+        /// <summary>
+        /// Enforces a restriction on all of the options inside the Audio menu.
+        /// </summary>
         private void RestrictOnAudioSettings()
         {
             List<GameObject> selectables = new()
@@ -256,6 +319,9 @@ namespace UI
             restrictor.StartRestricting(selectables, selectables[0]);
         }
 
+        /// <summary>
+        /// Enforces a restriction on all of the options inside the Graphics menu.
+        /// </summary>
         private void RestrictOnGraphicsSettings()
         {
             List<GameObject> selectables = new()
@@ -272,7 +338,7 @@ namespace UI
         /// <summary>
         /// Goes back one step in the settings menu.
         /// </summary>
-        /// <returns>Whether or not the next step should close the settings menu.</returns>
+        /// <returns>Whether or not this step should close the settings menu.</returns>
         public bool BackOut()
         {
             switch (state)
