@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Audio.SoundEffectSO
   clips:
   - {fileID: 8300000, guid: a7a8bbc32eb46e64f8aa45cab43c2cb7, type: 3}
-  volumeRange: {x: 1, y: 1}
-  pitchRange: {x: 1, y: 1}
+  volumeRange: {x: 0.5, y: 0.5}
+  pitchRange: {x: 0.9, y: 1.1}
