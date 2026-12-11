@@ -1,3 +1,4 @@
+using Managers;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -13,7 +14,7 @@ namespace UI
     {
         public enum SettingsMenuState
         {
-            Disabled, Main, Display, Audio, Graphics
+            Disabled, Main, Display, Audio, Graphics, PendingChanges, ConfirmDisplaySettings
         }
 
         [Header("Category Buttons")]
@@ -125,6 +126,7 @@ namespace UI
         {
             displaySettingsPanel.SetActive(true);
             SetMainButtonsInteractable(false);
+            RestrictOnDisplaySettings();
 
             state = SettingsMenuState.Display;
         }
@@ -133,6 +135,7 @@ namespace UI
         {
             audioSettingsPanel.SetActive(true);
             SetMainButtonsInteractable(false);
+            RestrictOnAudioSettings();
 
             state = SettingsMenuState.Audio;
         }
@@ -141,8 +144,39 @@ namespace UI
         {
             graphicsSettingsPanel.SetActive(true);
             SetMainButtonsInteractable(false);
+            RestrictOnGraphicsSettings();
 
             state = SettingsMenuState.Graphics;
+        }
+
+        private void BackOutFromDisplaySettings()
+        {
+            restrictor.StopRestricting();
+            displaySettingsPanel.SetActive(false);
+            state = SettingsMenuState.Main;
+            InterfaceSoundEffectsManager.Instance.PlayCancelSound();
+
+            RestrictOnMainButtons();
+        }
+
+        private void BackOutFromAudioSettings()
+        {
+            restrictor.StopRestricting();
+            audioSettingsPanel.SetActive(false);
+            state = SettingsMenuState.Main;
+            InterfaceSoundEffectsManager.Instance.PlayCancelSound();
+
+            RestrictOnMainButtons(audioSettingsButton.gameObject);
+        }
+
+        private void BackOutFromGraphicsSettings()
+        {
+            restrictor.StopRestricting();
+            graphicsSettingsPanel.SetActive(false);
+            state = SettingsMenuState.Main;
+            InterfaceSoundEffectsManager.Instance.PlayCancelSound();
+
+            RestrictOnMainButtons(graphicsSettingsButton.gameObject);
         }
 
         /// <summary>
@@ -158,13 +192,95 @@ namespace UI
 
         public void Enable()
         {
-            // Enable restriction on the main buttons.
-            restrictor.StartRestricting(new List<GameObject>() { displaySettingsButton.gameObject, audioSettingsButton.gameObject,
-                graphicsSettingsButton.gameObject }, displaySettingsButton.gameObject);
-
-            SetMainButtonsInteractable(true);
+            RestrictOnMainButtons();
 
             state = SettingsMenuState.Main;
+        }
+
+        private void RestrictOnMainButtons(GameObject defaultButton = null)
+        {
+            GameObject startingButton = (defaultButton == null) ? displaySettingsButton.gameObject : defaultButton;
+
+            // Enable restriction on the main buttons.
+            restrictor.StartRestricting(new List<GameObject>() { displaySettingsButton.gameObject, audioSettingsButton.gameObject,
+                graphicsSettingsButton.gameObject }, startingButton);
+
+            SetMainButtonsInteractable(true);
+        }
+
+        private void RestrictOnDisplaySettings()
+        {
+            List<GameObject> selectables = new()
+            {
+                resolutionDropdown.gameObject,
+                displayModeDropdown.gameObject,
+                refreshRateDropdown.gameObject,
+                vsyncDropdown.gameObject,
+                frameRateLimitSlider.gameObject
+            };
+
+            restrictor.StartRestricting(selectables, selectables[0]);
+        }
+
+        private void RestrictOnAudioSettings()
+        {
+            List<GameObject> selectables = new()
+            {
+                masterVolumeSlider.gameObject,
+                musicVolumeSlider.gameObject,
+                soundEffectsVolumeSlider.gameObject
+            };
+
+            restrictor.StartRestricting(selectables, selectables[0]);
+        }
+
+        private void RestrictOnGraphicsSettings()
+        {
+            List<GameObject> selectables = new()
+            {
+                graphicsPresetDropdown.gameObject,
+                textureQualityDropdown.gameObject,
+                shadowQualityDropdown.gameObject,
+                antiAliasingDropdown.gameObject
+            };
+
+            restrictor.StartRestricting(selectables, selectables[0]);
+        }
+
+        /// <summary>
+        /// Goes back one step in the settings menu.
+        /// </summary>
+        /// <returns>Whether or not the next step should close the settings menu.</returns>
+        public bool BackOut()
+        {
+            switch (state)
+            {
+                case SettingsMenuState.Disabled:
+                    return false;
+                case SettingsMenuState.Main:
+                    restrictor.StopRestricting();
+                    state = SettingsMenuState.Disabled;
+                    InterfaceSoundEffectsManager.Instance.PlayCancelSound();
+
+                    return true;
+                case SettingsMenuState.Display:
+                    BackOutFromDisplaySettings();
+                    return false;
+                case SettingsMenuState.Audio:
+                    BackOutFromAudioSettings();
+                    return false;
+                case SettingsMenuState.Graphics:
+                    BackOutFromGraphicsSettings();
+                    return false;
+                case SettingsMenuState.PendingChanges:
+                case SettingsMenuState.ConfirmDisplaySettings:
+                    restrictor.StopRestricting();
+                    state = SettingsMenuState.Main;
+
+                    return false;
+            }
+
+            return false;
         }
     }
 }

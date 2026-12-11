@@ -22,9 +22,11 @@ namespace UI
         [SerializeField] private GameObject mainCamera;
         [SerializeField] private GameObject characterSelectionCamera;
         [SerializeField] private CharacterSelector characterSelector;
+        [SerializeField] private SettingsMenu settingsMenu;
 
         [SerializeField] private CanvasGroup mainMenuSection;
         [SerializeField] private CanvasGroup characterSelectionSection;
+        [SerializeField] private CanvasGroup settingsSection;
         [SerializeField] private CanvasGroup confirmationMenu;
 
         [Header("Main Menu")]
@@ -57,14 +59,17 @@ namespace UI
             // Make every section invisible and non-interactable by default.
             mainMenuSection.alpha = 0f;
             characterSelectionSection.alpha = 0f;
+            settingsSection.alpha = 0f;
             confirmationMenu.alpha = 0f;
 
             mainMenuSection.interactable = false;
             characterSelectionSection.interactable = false;
+            settingsSection.interactable = false;
             confirmationMenu.interactable = false;
 
             mainMenuSection.blocksRaycasts = false;
             characterSelectionSection.blocksRaycasts = false;
+            settingsSection.blocksRaycasts = false;
             confirmationMenu.blocksRaycasts = false;
 
             // Initialize the state.
@@ -103,6 +108,16 @@ namespace UI
                 {
                     CancelExitGame();
                     InterfaceSoundEffectsManager.Instance.PlayCancelSound();
+                }
+                else if (state == MenuState.Settings)
+                {
+                    if (settingsMenu.BackOut())
+                    {
+                        HideSection(settingsSection);
+                        DisplayMainMenu();
+                        
+                        state = MenuState.MainMenu;
+                    }
                 }
             }
         }
@@ -185,6 +200,19 @@ namespace UI
             });
         }
 
+        private void DisplaySettingsSection()
+        {
+            Tween.Alpha(settingsSection, 1f, SECTION_FADE_DURATION).OnComplete(() =>
+            {
+                restrictor.StopRestricting();
+
+                settingsMenu.Enable();
+
+                settingsSection.interactable = true;
+                settingsSection.blocksRaycasts = true;
+            });
+        }
+
         /// <summary>
         /// Adds the listeners for the onClick events of the buttons.
         /// </summary>
@@ -215,7 +243,10 @@ namespace UI
         /// </summary>
         private void OnSettingsSelected()
         {
-            // TODO: Implement settings menu.
+            HideSection(mainMenuSection);
+            DisplaySettingsSection();
+
+            state = MenuState.Settings;
         }
 
         /// <summary>

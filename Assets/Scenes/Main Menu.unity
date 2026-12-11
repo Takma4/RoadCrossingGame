@@ -2162,9 +2162,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1745904470}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 200, y: -15}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &127697210
@@ -3148,6 +3148,8 @@ GameObject:
   m_Component:
   - component: {fileID: 163808247}
   - component: {fileID: 163808248}
+  - component: {fileID: 163808250}
+  - component: {fileID: 163808249}
   m_Layer: 5
   m_Name: SFX Volume Slider
   m_TagString: Untagged
@@ -3192,11 +3194,11 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 312935680}
+    m_SelectOnDown: {fileID: 621157251}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -3206,10 +3208,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 18a22b7ae6f69d6429b527d0f6caded9, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 46c3b653099e60c49b996b493f3793e0, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 7b02ae0f8482c624b93c29ad4f70b18d, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: a33dd7be271e5344aaddbf4a390e0dde, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -3228,6 +3230,32 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &163808249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163808246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 163808250}
+--- !u!114 &163808250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163808246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1 &168989327
 GameObject:
   m_ObjectHideFlags: 0
@@ -3369,6 +3397,8 @@ GameObject:
   - component: {fileID: 193598906}
   - component: {fileID: 193598905}
   - component: {fileID: 193598903}
+  - component: {fileID: 193598908}
+  - component: {fileID: 193598907}
   m_Layer: 5
   m_Name: Graphics Preset Dropdown
   m_TagString: Untagged
@@ -3500,6 +3530,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 193598902}
   m_CullTransparentMesh: 1
+--- !u!114 &193598907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 193598902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 193598908}
+--- !u!114 &193598908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 193598902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1 &195906673
 GameObject:
   m_ObjectHideFlags: 0
@@ -4989,6 +5045,8 @@ GameObject:
   - component: {fileID: 258633405}
   - component: {fileID: 258633404}
   - component: {fileID: 258633403}
+  - component: {fileID: 258633407}
+  - component: {fileID: 258633406}
   m_Layer: 5
   m_Name: Refresh Rate Dropdown
   m_TagString: Untagged
@@ -5013,9 +5071,9 @@ RectTransform:
   - {fileID: 1017483922}
   m_Father: {fileID: 1745904470}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 350, y: -15}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 170, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &258633403
@@ -5047,9 +5105,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: a949aa4a11825164d9afb514e8744060, type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 5f4f57dbd39ee6443ad903393f1ad04c, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 3caa0921488c4f64fa2597d79eda198b, type: 3}
-    m_SelectedSprite: {fileID: 21300000, guid: a5c67f54fd15fcd4ab42fd3551adb6fa, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: d4604259e93fc704ab277b26f916c32d, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d33a13d7a8dcc4b47b2b9eb32f49c53d, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -5123,6 +5181,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 258633401}
   m_CullTransparentMesh: 1
+--- !u!114 &258633406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 258633401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 258633407}
+--- !u!114 &258633407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 258633401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1 &260828310
 GameObject:
   m_ObjectHideFlags: 0
@@ -5778,6 +5862,8 @@ GameObject:
   m_Component:
   - component: {fileID: 312935679}
   - component: {fileID: 312935680}
+  - component: {fileID: 312935682}
+  - component: {fileID: 312935681}
   m_Layer: 5
   m_Name: Music Volume Slider
   m_TagString: Untagged
@@ -5822,11 +5908,11 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 621157251}
+    m_SelectOnDown: {fileID: 163808248}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -5836,10 +5922,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 18a22b7ae6f69d6429b527d0f6caded9, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 46c3b653099e60c49b996b493f3793e0, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 7b02ae0f8482c624b93c29ad4f70b18d, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: a33dd7be271e5344aaddbf4a390e0dde, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -5858,6 +5944,32 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &312935681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 312935678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 312935682}
+--- !u!114 &312935682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 312935678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1 &316024226
 GameObject:
   m_ObjectHideFlags: 0
@@ -5876,7 +5988,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &316024227
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6042,6 +6154,8 @@ GameObject:
   m_Component:
   - component: {fileID: 325222497}
   - component: {fileID: 325222498}
+  - component: {fileID: 325222500}
+  - component: {fileID: 325222499}
   m_Layer: 5
   m_Name: Frame Rate Limit Slider
   m_TagString: Untagged
@@ -6066,9 +6180,9 @@ RectTransform:
   - {fileID: 69051365}
   m_Father: {fileID: 892717776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 313.3333, y: -15}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &325222498
@@ -6090,7 +6204,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 464830119}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -6100,10 +6214,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 18a22b7ae6f69d6429b527d0f6caded9, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 46c3b653099e60c49b996b493f3793e0, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 7b02ae0f8482c624b93c29ad4f70b18d, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: a33dd7be271e5344aaddbf4a390e0dde, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -6122,6 +6236,32 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &325222499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 325222496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 325222500}
+--- !u!114 &325222500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 325222496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1001 &328519474
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8960,6 +9100,8 @@ GameObject:
   - component: {fileID: 464830121}
   - component: {fileID: 464830120}
   - component: {fileID: 464830119}
+  - component: {fileID: 464830123}
+  - component: {fileID: 464830122}
   m_Layer: 5
   m_Name: Resolution Dropdown
   m_TagString: Untagged
@@ -8984,9 +9126,9 @@ RectTransform:
   - {fileID: 621296486}
   m_Father: {fileID: 624804325}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 350, y: -15}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 170, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &464830119
@@ -9018,9 +9160,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: a949aa4a11825164d9afb514e8744060, type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 5f4f57dbd39ee6443ad903393f1ad04c, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 3caa0921488c4f64fa2597d79eda198b, type: 3}
-    m_SelectedSprite: {fileID: 21300000, guid: a5c67f54fd15fcd4ab42fd3551adb6fa, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: d4604259e93fc704ab277b26f916c32d, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d33a13d7a8dcc4b47b2b9eb32f49c53d, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -9091,6 +9233,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 464830117}
   m_CullTransparentMesh: 1
+--- !u!114 &464830122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464830117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 464830123}
+--- !u!114 &464830123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464830117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1001 &467350628
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11766,9 +11934,9 @@ RectTransform:
   m_Father: {fileID: 316024227}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -17, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &595421056
 MonoBehaviour:
@@ -11981,6 +12149,8 @@ GameObject:
   - component: {fileID: 617974011}
   - component: {fileID: 617974010}
   - component: {fileID: 617974009}
+  - component: {fileID: 617974013}
+  - component: {fileID: 617974012}
   m_Layer: 5
   m_Name: Display Settings Button
   m_TagString: Untagged
@@ -12037,9 +12207,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: a949aa4a11825164d9afb514e8744060, type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 5f4f57dbd39ee6443ad903393f1ad04c, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 3caa0921488c4f64fa2597d79eda198b, type: 3}
-    m_SelectedSprite: {fileID: 21300000, guid: a5c67f54fd15fcd4ab42fd3551adb6fa, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: d4604259e93fc704ab277b26f916c32d, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d33a13d7a8dcc4b47b2b9eb32f49c53d, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -12090,6 +12260,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 617974007}
   m_CullTransparentMesh: 1
+--- !u!114 &617974012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617974007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 617974013}
+--- !u!114 &617974013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617974007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1 &621157249
 GameObject:
   m_ObjectHideFlags: 0
@@ -12100,6 +12296,8 @@ GameObject:
   m_Component:
   - component: {fileID: 621157250}
   - component: {fileID: 621157251}
+  - component: {fileID: 621157253}
+  - component: {fileID: 621157252}
   m_Layer: 5
   m_Name: Master Volume Slider
   m_TagString: Untagged
@@ -12144,11 +12342,11 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 163808248}
+    m_SelectOnDown: {fileID: 312935680}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -12158,10 +12356,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 18a22b7ae6f69d6429b527d0f6caded9, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 46c3b653099e60c49b996b493f3793e0, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 7b02ae0f8482c624b93c29ad4f70b18d, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: a33dd7be271e5344aaddbf4a390e0dde, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -12180,6 +12378,32 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &621157252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621157249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 621157253}
+--- !u!114 &621157253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621157249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1 &621296485
 GameObject:
   m_ObjectHideFlags: 0
@@ -12386,9 +12610,9 @@ RectTransform:
   - {fileID: 464830118}
   m_Father: {fileID: 1306144807}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 291.5, y: -115}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 500, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &624804326
@@ -15816,9 +16040,9 @@ RectTransform:
   - {fileID: 1176313459}
   m_Father: {fileID: 1306144807}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 291.5, y: -355}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 500, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &756505304
@@ -16819,9 +17043,9 @@ RectTransform:
   - {fileID: 1350988719}
   m_Father: {fileID: 1306144807}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 291.5, y: -195}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 500, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &797042184
@@ -17167,9 +17391,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 624804325}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 200, y: -15}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &810124859
@@ -19667,9 +19891,9 @@ RectTransform:
   - {fileID: 1341589842}
   m_Father: {fileID: 1306144807}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 291.5, y: -435}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 500, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &892717777
@@ -21887,9 +22111,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 797042183}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 200, y: -15}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1007940656
@@ -24181,9 +24405,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 756505303}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 200, y: -15}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1087258442
@@ -25813,7 +26037,7 @@ RectTransform:
   m_Father: {fileID: 1420974872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -26124,6 +26348,8 @@ GameObject:
   - component: {fileID: 1176313462}
   - component: {fileID: 1176313461}
   - component: {fileID: 1176313460}
+  - component: {fileID: 1176313464}
+  - component: {fileID: 1176313463}
   m_Layer: 5
   m_Name: VSync Dropdown
   m_TagString: Untagged
@@ -26148,9 +26374,9 @@ RectTransform:
   - {fileID: 754271254}
   m_Father: {fileID: 756505303}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 350, y: -15}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 170, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1176313460
@@ -26182,9 +26408,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: a949aa4a11825164d9afb514e8744060, type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 5f4f57dbd39ee6443ad903393f1ad04c, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 3caa0921488c4f64fa2597d79eda198b, type: 3}
-    m_SelectedSprite: {fileID: 21300000, guid: a5c67f54fd15fcd4ab42fd3551adb6fa, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: d4604259e93fc704ab277b26f916c32d, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d33a13d7a8dcc4b47b2b9eb32f49c53d, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -26255,6 +26481,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1176313458}
   m_CullTransparentMesh: 1
+--- !u!114 &1176313463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1176313458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 1176313464}
+--- !u!114 &1176313464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1176313458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1 &1183276301
 GameObject:
   m_ObjectHideFlags: 0
@@ -26352,9 +26604,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1306144807}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 291.5, y: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 600, y: 50}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1184867061
@@ -29281,7 +29533,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 450}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1306144808
 MonoBehaviour:
@@ -29983,9 +30235,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 892717776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 466.66666, y: -15}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 40, y: 30}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1341589843
@@ -30472,6 +30724,8 @@ GameObject:
   - component: {fileID: 1350988722}
   - component: {fileID: 1350988721}
   - component: {fileID: 1350988720}
+  - component: {fileID: 1350988724}
+  - component: {fileID: 1350988723}
   m_Layer: 5
   m_Name: Display Mode Dropdown
   m_TagString: Untagged
@@ -30496,9 +30750,9 @@ RectTransform:
   - {fileID: 1788281643}
   m_Father: {fileID: 797042183}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 350, y: -15}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 170, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1350988720
@@ -30530,9 +30784,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: a949aa4a11825164d9afb514e8744060, type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 5f4f57dbd39ee6443ad903393f1ad04c, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 3caa0921488c4f64fa2597d79eda198b, type: 3}
-    m_SelectedSprite: {fileID: 21300000, guid: a5c67f54fd15fcd4ab42fd3551adb6fa, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: d4604259e93fc704ab277b26f916c32d, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d33a13d7a8dcc4b47b2b9eb32f49c53d, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -30606,6 +30860,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1350988718}
   m_CullTransparentMesh: 1
+--- !u!114 &1350988723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350988718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 1350988724}
+--- !u!114 &1350988724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350988718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1 &1351852176
 GameObject:
   m_ObjectHideFlags: 0
@@ -33221,6 +33501,8 @@ GameObject:
   - component: {fileID: 1459797926}
   - component: {fileID: 1459797925}
   - component: {fileID: 1459797923}
+  - component: {fileID: 1459797928}
+  - component: {fileID: 1459797927}
   m_Layer: 5
   m_Name: Shadow Quality Dropdown
   m_TagString: Untagged
@@ -33352,6 +33634,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1459797922}
   m_CullTransparentMesh: 1
+--- !u!114 &1459797927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1459797922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 1459797928}
+--- !u!114 &1459797928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1459797922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1001 &1460694939
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36273,7 +36581,7 @@ RectTransform:
   m_Father: {fileID: 710767522}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -38473,8 +38781,10 @@ MonoBehaviour:
   mainCamera: {fileID: 2138019148}
   characterSelectionCamera: {fileID: 997512777}
   characterSelector: {fileID: 195906675}
+  settingsMenu: {fileID: 827126318}
   mainMenuSection: {fileID: 520045018}
   characterSelectionSection: {fileID: 1189823972}
+  settingsSection: {fileID: 794041078}
   confirmationMenu: {fileID: 1272426535}
   startGameButton: {fileID: 1652678139}
   settingsButton: {fileID: 1816724242}
@@ -38787,6 +39097,8 @@ GameObject:
   - component: {fileID: 1692275973}
   - component: {fileID: 1692275972}
   - component: {fileID: 1692275970}
+  - component: {fileID: 1692275975}
+  - component: {fileID: 1692275974}
   m_Layer: 5
   m_Name: Anti Aliasing Dropdown
   m_TagString: Untagged
@@ -38921,6 +39233,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1692275969}
   m_CullTransparentMesh: 1
+--- !u!114 &1692275974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692275969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 1692275975}
+--- !u!114 &1692275975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692275969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1001 &1692417427
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39746,7 +40084,7 @@ RectTransform:
   m_Father: {fileID: 69051365}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -39887,9 +40225,9 @@ RectTransform:
   - {fileID: 258633402}
   m_Father: {fileID: 1306144807}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 291.5, y: -275}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 500, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1745904471
@@ -44063,9 +44401,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 892717776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 200, y: -15}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1949597589
@@ -45199,6 +45537,8 @@ GameObject:
   - component: {fileID: 2019073450}
   - component: {fileID: 2019073449}
   - component: {fileID: 2019073448}
+  - component: {fileID: 2019073452}
+  - component: {fileID: 2019073451}
   m_Layer: 5
   m_Name: Graphics Settings Button
   m_TagString: Untagged
@@ -45255,9 +45595,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: a949aa4a11825164d9afb514e8744060, type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 5f4f57dbd39ee6443ad903393f1ad04c, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 3caa0921488c4f64fa2597d79eda198b, type: 3}
-    m_SelectedSprite: {fileID: 21300000, guid: a5c67f54fd15fcd4ab42fd3551adb6fa, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: d4604259e93fc704ab277b26f916c32d, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d33a13d7a8dcc4b47b2b9eb32f49c53d, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -45308,6 +45648,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2019073446}
   m_CullTransparentMesh: 1
+--- !u!114 &2019073451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019073446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 2019073452}
+--- !u!114 &2019073452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019073446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1001 &2019883891
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46353,6 +46719,8 @@ GameObject:
   - component: {fileID: 2057078358}
   - component: {fileID: 2057078357}
   - component: {fileID: 2057078355}
+  - component: {fileID: 2057078360}
+  - component: {fileID: 2057078359}
   m_Layer: 5
   m_Name: Texture Quality Dropdown
   m_TagString: Untagged
@@ -46484,6 +46852,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2057078354}
   m_CullTransparentMesh: 1
+--- !u!114 &2057078359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2057078354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 2057078360}
+--- !u!114 &2057078360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2057078354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1001 &2059971489
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46781,6 +47175,8 @@ GameObject:
   - component: {fileID: 2076055753}
   - component: {fileID: 2076055752}
   - component: {fileID: 2076055751}
+  - component: {fileID: 2076055755}
+  - component: {fileID: 2076055754}
   m_Layer: 5
   m_Name: Audio Settings Button
   m_TagString: Untagged
@@ -46837,9 +47233,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: a949aa4a11825164d9afb514e8744060, type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 5f4f57dbd39ee6443ad903393f1ad04c, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 3caa0921488c4f64fa2597d79eda198b, type: 3}
-    m_SelectedSprite: {fileID: 21300000, guid: a5c67f54fd15fcd4ab42fd3551adb6fa, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: d4604259e93fc704ab277b26f916c32d, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d33a13d7a8dcc4b47b2b9eb32f49c53d, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -46890,6 +47286,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2076055749}
   m_CullTransparentMesh: 1
+--- !u!114 &2076055754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076055749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5a3572b12bf54498e917f98c48b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
+  eventTrigger: {fileID: 2076055755}
+--- !u!114 &2076055755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076055749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates: []
 --- !u!1 &2077343223
 GameObject:
   m_ObjectHideFlags: 0
