@@ -42,6 +42,7 @@ namespace UI
         [Header("Controls")]
         [SerializeField] private CanvasGroup controlsGroup;
         [SerializeField] private Button restartButton;
+        [SerializeField] private Button backToMainMenuButton;
         [SerializeField] private Button exitButton;
 
         [Header("Score")]
@@ -85,6 +86,7 @@ namespace UI
 
             // Add the listeners to the buttons' onClick events.
             restartButton.onClick.AddListener(OnRestartButtonPressed);
+            backToMainMenuButton.onClick.AddListener(OnBackToMainMenuButtonPressed);
             exitButton.onClick.AddListener(OnExitButtonPressed);
 
             // Set the initial score text.
@@ -130,6 +132,15 @@ namespace UI
         }
 
         /// <summary>
+        /// Callback for when the user clicks on the "Main Menu" button.
+        /// </summary>
+        private void OnBackToMainMenuButtonPressed()
+        {
+            // Return to the main menu scene.
+            SceneManager.LoadScene("Main Menu");
+        }
+
+        /// <summary>
         /// Callback for when the user clicks on the "Exit" button. Exits the application if we're on a build
         /// or exits play mode if we're in the editor.
         /// </summary>
@@ -149,6 +160,7 @@ namespace UI
         private void SetButtonsInteractable(bool interactable)
         {
             restartButton.interactable = interactable;
+            backToMainMenuButton.interactable = interactable;
             exitButton.interactable = interactable;
         }
 
@@ -252,18 +264,16 @@ namespace UI
         /// </summary>
         private void DisplayEndScreen()
         {
-            // Restrict the UI selection so the player cannot select anything other than the two buttons.
-            restrictor.StartRestricting(new List<GameObject>() { restartButton.gameObject, exitButton.gameObject }, 
-                restartButton.gameObject);
-
-            // Set the buttons interactable.
-            SetButtonsInteractable(true);
-
             // Fade in the controls group canvas group (target alpha 1 - duration 0.6).
             Tween.Alpha(controlsGroup, 1f, 0.6f, Ease.InOutCirc).OnComplete(() =>
             {
-                // After the animation is over, set the current selection to the restart button.
-                EventSystem.current.SetSelectedGameObject(restartButton.gameObject);
+                // Set the buttons interactable.
+                SetButtonsInteractable(true);
+
+                // Restrict the UI selection so the player cannot select anything other than the three buttons.
+                // This will automatically select the restart button.
+                restrictor.StartRestricting(new List<GameObject>() { restartButton.gameObject, backToMainMenuButton.gameObject,
+                    exitButton.gameObject }, restartButton.gameObject);
             });
         }
 
