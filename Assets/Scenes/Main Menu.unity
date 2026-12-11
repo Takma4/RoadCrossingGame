@@ -14181,9 +14181,9 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 674201424}
   m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
 --- !u!1 &678384262
 GameObject:
@@ -17528,6 +17528,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e1a4e2819c112c4cbf143e9e457fe00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.SettingsMenu
+  displaySettingsButton: {fileID: 617974009}
+  audioSettingsButton: {fileID: 2076055751}
+  graphicsSettingsButton: {fileID: 2019073448}
+  pendingSettingsSection: {fileID: 674201426}
+  applyPendingSettingsButton: {fileID: 499214051}
+  revertPendingSettingsButton: {fileID: 13994363}
+  cancelPendingSettingsButton: {fileID: 871147998}
+  confirmDisplaySettingsSection: {fileID: 1505552709}
+  timerText: {fileID: 244338775}
+  acceptDisplaySettingsButton: {fileID: 208804715}
+  cancelDisplaySettingsButton: {fileID: 1953276016}
+  displaySettingsPanel: {fileID: 316024226}
+  resolutionDropdown: {fileID: 464830119}
+  displayModeDropdown: {fileID: 1350988720}
+  refreshRateDropdown: {fileID: 258633403}
+  vsyncDropdown: {fileID: 1176313460}
+  frameRateLimitSlider: {fileID: 325222498}
+  frameRateLimitValueText: {fileID: 1341589843}
+  audioSettingsPanel: {fileID: 1525143765}
+  masterVolumeSlider: {fileID: 621157251}
+  masterVolumeValueText: {fileID: 1113670522}
+  musicVolumeSlider: {fileID: 312935680}
+  musicVolumeValueText: {fileID: 1099163834}
+  soundEffectsVolumeSlider: {fileID: 163808248}
+  soundEffectsVolumeValueText: {fileID: 1330088998}
+  graphicsSettingsPanel: {fileID: 1273870577}
+  graphicsPresetDropdown: {fileID: 193598903}
+  textureQualityDropdown: {fileID: 2057078355}
+  shadowQualityDropdown: {fileID: 1459797923}
+  antiAliasingDropdown: {fileID: 1692275970}
 --- !u!1 &832894827
 GameObject:
   m_ObjectHideFlags: 0
@@ -34616,9 +34646,9 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1505552707}
   m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
 --- !u!1 &1507712921
 GameObject:
