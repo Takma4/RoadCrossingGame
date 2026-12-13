@@ -66,6 +66,7 @@ namespace UI
         [SerializeField] private TMP_Dropdown textureQualityDropdown;
         [SerializeField] private TMP_Dropdown shadowQualityDropdown;
         [SerializeField] private TMP_Dropdown antiAliasingDropdown;
+        [SerializeField] private List<int> shadowResolutionOptions = new();
 
         private RestrictInterfaceSelection restrictor;
         private SettingsMenuState state;
@@ -578,11 +579,14 @@ namespace UI
 
         private void InitializeShadowQuality()
         {
-            // Get the shadow resolution. We don't support low resolution (enum value of 0), so subtract 1.
-            int shadowResolution = (int)QualitySettings.shadowResolution - 1;
-            print(shadowResolution);
-            shadowQualityDropdown.value = shadowResolution;
+            // Get the current asset.
+            UniversalRenderPipelineAsset asset = QualitySettings.renderPipeline as UniversalRenderPipelineAsset;
 
+            // Find the index of the shadow resolution value.
+            int index = shadowResolutionOptions.IndexOf(asset.mainLightShadowmapResolution);
+
+            // Apply the value and refresh the label.
+            shadowQualityDropdown.value = index;
             shadowQualityDropdown.RefreshShownValue();
         }
 

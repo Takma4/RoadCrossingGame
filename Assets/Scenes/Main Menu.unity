@@ -14122,6 +14122,7 @@ MonoBehaviour:
   textureQualityDropdown: {fileID: 2057078355}
   shadowQualityDropdown: {fileID: 1459797923}
   antiAliasingDropdown: {fileID: 1692275970}
+  shadowResolutionOptions: 000200000008000000200000i
 --- !u!1001 &835966047
 PrefabInstance:
   m_ObjectHideFlags: 0
