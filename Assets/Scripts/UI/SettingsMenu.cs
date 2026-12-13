@@ -1,5 +1,6 @@
 using Globals;
 using Managers;
+using PrimeTween;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -71,6 +72,16 @@ namespace UI
         private RestrictInterfaceSelection restrictor;
         private SettingsMenuState state;
 
+        // Display Settings Cache
+        private Resolution cachedResolution;
+        private Resolution initialResolution;
+        private FullScreenMode cachedFullScreenMode;
+        private FullScreenMode initialFullScreenMode;
+        private int cachedVSyncCount;
+        private int initialVSyncCount;
+        private int cachedFrameRateLimit;
+        private int initialFrameRateLimit;
+
         private const string MASTER_VOLUME_KEY = "MasterVolume";
         private const string MUSIC_VOLUME_KEY = "MusicVolume";
         private const string SFX_VOLUME_KEY = "SFXVolume";
@@ -126,9 +137,17 @@ namespace UI
         /// </summary>
         private void AddCallbacks()
         {
+            // SETTINGS CATEGORY BUTTONS
+            
             displaySettingsButton.onClick.AddListener(OnDisplaySettingsButtonPressed);
             audioSettingsButton.onClick.AddListener(OnAudioSettingsButtonPressed);
             graphicsSettingsButton.onClick.AddListener(OnGraphicsSettingsButtonPressed);
+
+            // DISPLAY SETTINGS
+            resolutionDropdown.onValueChanged.AddListener(OnResolutionDropdownChanged);
+            displayModeDropdown.onValueChanged.AddListener(OnDisplayModeDropdownChanged);
+            vsyncDropdown.onValueChanged.AddListener(OnVSyncDropdownChanged);
+            frameRateLimitSlider.slider.onValueChanged.AddListener(OnFrameRateSlideChanged);
         }
 
         /// <summary>
@@ -138,7 +157,8 @@ namespace UI
         {
             if (state == SettingsMenuState.Display)
             {
-
+                print($"About to apply:\nResolution: {cachedResolution}\nDisplay Mode: {cachedFullScreenMode}\nV-Sync: {cachedVSyncCount}\nFrame Rate Limit: {cachedFrameRateLimit}");
+                ApplyDisplaySettings();
             }
             else if (state == SettingsMenuState.Audio)
             {
@@ -149,6 +169,51 @@ namespace UI
 
             }
         }
+
+        private void ApplyDisplaySettings()
+        {
+            restrictor.StopRestricting();
+
+            Tween.Alpha(confirmDisplaySettingsSection, 1f, 0.3f);
+
+            restrictor.StartRestricting(new List<GameObject>() { acceptDisplaySettingsButton.gameObject, cancelDisplaySettingsButton.gameObject }, 
+                acceptDisplaySettingsButton.gameObject);
+        }
+
+        private void ConfirmDisplaySettings()
+        {
+
+        }
+
+        private void RevertDisplaySettings()
+        {
+
+        }
+
+        #region Display Settings Callbacks
+
+        private void OnResolutionDropdownChanged(int value)
+        {
+            Resolution[] resolutions = Screen.resolutions;
+            cachedResolution = resolutions[value];
+        }
+
+        private void OnDisplayModeDropdownChanged(int value)
+        {
+            cachedFullScreenMode = (FullScreenMode)value;
+        }
+
+        private void OnVSyncDropdownChanged(int value)
+        {
+            cachedVSyncCount = value;
+        }
+
+        private void OnFrameRateSlideChanged(float value)
+        {
+            cachedFrameRateLimit = (int)value;
+        }
+
+        #endregion
 
         /// <summary>
         /// Callback for when the user presses the Display button. Opens up the display settings.
@@ -477,8 +542,12 @@ namespace UI
                 }
             }
 
-            // If we had a match, set the dropdown value.
-            if (indexOfCurrentResolution != -1) resolutionDropdown.SetValueWithoutNotify(indexOfCurrentResolution);
+            // If we had a match, set the dropdown value and store the resolution.
+            if (indexOfCurrentResolution != -1)
+            {
+                resolutionDropdown.SetValueWithoutNotify(indexOfCurrentResolution);
+                cachedResolution = resolutions[indexOfCurrentResolution];
+            }
         }
 
         /// <summary>
@@ -491,6 +560,9 @@ namespace UI
 
             // Set the value based on the enum value (cast as an integer).
             displayModeDropdown.SetValueWithoutNotify((int)currentMode);
+
+            // Store the full screen mode.
+            cachedFullScreenMode = currentMode;
         }
 
         /// <summary>
@@ -503,6 +575,9 @@ namespace UI
 
             // Apply the count to the dropdown.
             vsyncDropdown.SetValueWithoutNotify(vSyncCount);
+
+            // Store the VSync count.
+            cachedVSyncCount = vSyncCount;
         }
 
         /// <summary>
@@ -513,8 +588,14 @@ namespace UI
             // Grab the target frame rete.
             int targetFrameRate = Application.targetFrameRate;
 
+            // Clamp to positive values if needed.
+            if (targetFrameRate < 0) targetFrameRate = 0;
+
             // Apply it to the slider by initializing with that value.
             frameRateLimitSlider.Initialize(targetFrameRate);
+
+            // Store the frame rate limit.
+            cachedFrameRateLimit = targetFrameRate;
         }
 
         #endregion
