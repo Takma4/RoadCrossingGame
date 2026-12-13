@@ -1,3 +1,4 @@
+using Globals;
 using Managers;
 using System.Collections.Generic;
 using TMPro;
@@ -45,6 +46,12 @@ namespace UI
 
         [Header("Audio Settings")]
         [SerializeField] private GameObject audioSettingsPanel;
+        [Tooltip("Read & Write")]
+        [SerializeField] private GlobalFloat masterVolumeVar;
+        [Tooltip("Read & Write")]
+        [SerializeField] private GlobalFloat musicVolumeVar;
+        [Tooltip("Read & Write")]
+        [SerializeField] private GlobalFloat soundEffectsVolumeVar;
         [SerializeField] private BindableSlider masterVolumeSlider;
         [SerializeField] private TextMeshProUGUI masterVolumeValueText;
         [SerializeField] private BindableSlider musicVolumeSlider;
@@ -62,10 +69,15 @@ namespace UI
         private RestrictInterfaceSelection restrictor;
         private SettingsMenuState state;
 
-        private List<RefreshRate> refreshRates = new();
+        private const string MASTER_VOLUME_KEY = "MasterVolume";
+        private const string MUSIC_VOLUME_KEY = "MusicVolume";
+        private const string SFX_VOLUME_KEY = "SFXVolume";
 
         private void Awake()
         {
+            // Load user settings. Will initialize the required variables.
+            LoadPrefs();
+
             // Create a new interface restrictor instance.
             restrictor = new();
 
@@ -91,7 +103,10 @@ namespace UI
             state = SettingsMenuState.Disabled;
 
             PopulateResolutions();
+            
+            // Initialize the settings.
             InitializeDisplaySettings();
+            InitializeAudioSettings();
         }
 
         private void Update()
@@ -376,6 +391,27 @@ namespace UI
         }
 
         /// <summary>
+        /// Loads any saved PlayerPrefs and applies them. Should be called before any initialization logic.
+        /// </summary>
+        private void LoadPrefs()
+        {
+            // Grab the master volume, if there is one.
+            // Default master volume is 1 (max).
+            if (PlayerPrefs.HasKey(MASTER_VOLUME_KEY)) masterVolumeVar.value = PlayerPrefs.GetFloat(MASTER_VOLUME_KEY);
+            else masterVolumeVar.value = 1f;
+
+            // Grab the music volume, if there is one.
+            // Default music volume is 1 (max).
+            if (PlayerPrefs.HasKey(MUSIC_VOLUME_KEY)) musicVolumeVar.value = PlayerPrefs.GetFloat(MUSIC_VOLUME_KEY);
+            else musicVolumeVar.value = 1f;
+
+            // Grab the SFX volume, if there is one.
+            // Default SFX volume is 1 (max).
+            if (PlayerPrefs.HasKey(SFX_VOLUME_KEY)) soundEffectsVolumeVar.value = PlayerPrefs.GetFloat(SFX_VOLUME_KEY);
+            else soundEffectsVolumeVar.value = 1f;
+        }
+
+        /// <summary>
         /// Populates the <see cref="resolutionDropdown"/> options list with the resolutions the user's monitor supports.
         /// </summary>
         private void PopulateResolutions()
@@ -464,11 +500,50 @@ namespace UI
             vsyncDropdown.SetValueWithoutNotify(vSyncCount);
         }
 
+        /// <summary>
+        /// Initializes the <see cref="frameRateLimitSlider"/> based on the <see cref="Application.targetFrameRate"/>.
+        /// </summary>
         private void InitializeTargetFrameRate()
         {
+            // Grab the target frame rete.
             int targetFrameRate = Application.targetFrameRate;
 
+            // Apply it to the slider by initializing with that value.
             frameRateLimitSlider.Initialize(targetFrameRate);
+        }
+
+        /// <summary>
+        /// Initializes all setting controls inside of the Audio sub-menu.
+        /// </summary>
+        private void InitializeAudioSettings()
+        {
+            InitializeMasterVolume();
+            InitializeMusicVolume();
+            InitializeSoundEffectsVolume();
+        }
+
+        /// <summary>
+        /// Initializes the <see cref="masterVolumeSlider"/> based on <see cref="masterVolumeVar"/>.
+        /// </summary>
+        private void InitializeMasterVolume()
+        {
+            masterVolumeSlider.Initialize(masterVolumeVar.value);
+        }
+
+        /// <summary>
+        /// Initializes the <see cref="musicVolumeSlider"/> based on <see cref="musicVolumeVar"/>.
+        /// </summary>
+        private void InitializeMusicVolume()
+        {
+            musicVolumeSlider.Initialize(musicVolumeVar.value);
+        }
+
+        /// <summary>
+        /// Initializes the <see cref="soundEffectsVolumeSlider"/> based on <see cref="soundEffectsVolumeVar"/>.
+        /// </summary>
+        private void InitializeSoundEffectsVolume()
+        {
+            soundEffectsVolumeSlider.Initialize(soundEffectsVolumeVar.value);
         }
 
         /// <summary>

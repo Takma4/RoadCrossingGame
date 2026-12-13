@@ -23,8 +23,12 @@ namespace Utilities
 
             // Subscribe to the onValueChanged event.
             slider.onValueChanged.AddListener(OnValueChanged);
+
+            // Set the initial slider value.
+            slider.value = value;
             
-            // Force the method to run.
+            // Force the method to run. Otherwise, this might not be executed
+            // if the current slider value is equal to the value parameter.
             OnValueChanged(value);
         }
 
