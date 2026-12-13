@@ -211,6 +211,7 @@ GameObject:
   - component: {fileID: 2362178852344536139}
   - component: {fileID: 3876969779469316834}
   - component: {fileID: 5258635264153675810}
+  - component: {fileID: 451692147605681363}
   m_Layer: 5
   m_Name: Item
   m_TagString: Untagged
@@ -314,6 +315,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Events.SelectableEventListener
   eventTrigger: {fileID: 3876969779469316834}
+--- !u!114 &451692147605681363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3337473963480887235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2004d2f5da01bb243bed2b1a9f22d543, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Utilities.DropdownElement
+  scrollRect: {fileID: 7612054149755967986}
 --- !u!1 &3475214010315561177
 GameObject:
   m_ObjectHideFlags: 0
