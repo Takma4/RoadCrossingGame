@@ -103,8 +103,6 @@ namespace UI
 
             // The settings menu starts disabled.
             state = SettingsMenuState.Disabled;
-
-            PopulateResolutions();
             
             // Initialize the settings.
             InitializeDisplaySettings();
@@ -444,6 +442,8 @@ namespace UI
         /// </summary>
         private void InitializeDisplaySettings()
         {
+            PopulateResolutions();
+
             InitializeResolutionSetting();
             InitializeDisplayMode();
             InitializeVSync();
@@ -549,6 +549,9 @@ namespace UI
             soundEffectsVolumeSlider.Initialize(soundEffectsVolumeVar.value);
         }
 
+        /// <summary>
+        /// Initializes all setting controls inside of the Graphics sub-menu.
+        /// </summary>
         private void InitializeGraphicsSettings()
         {
             InitializeGraphicsPreset();
@@ -557,6 +560,9 @@ namespace UI
             InitializeAntiAliasing();
         }
 
+        /// <summary>
+        /// Initializes the <see cref="graphicsPresetDropdown"/> based on <see cref="QualitySettings.GetQualityLevel"/>.
+        /// </summary>
         private void InitializeGraphicsPreset()
         {
             PopulateGraphicsPresets();
@@ -566,6 +572,9 @@ namespace UI
             graphicsPresetDropdown.RefreshShownValue();
         }
 
+        /// <summary>
+        /// Initializes the <see cref="textureQualityDropdown"/> based on <see cref="QualitySettings.globalTextureMipmapLimit"/>.
+        /// </summary>
         private void InitializeTextureQuality()
         {
             // We only support three texture quality levels: High, Normal, Low.
@@ -577,6 +586,9 @@ namespace UI
             textureQualityDropdown.RefreshShownValue();
         }
 
+        /// <summary>
+        /// Initializes the <see cref="shadowQualityDropdown"/> based on <see cref="UniversalRenderPipelineAsset.mainLightShadowmapResolution"/>.
+        /// </summary>
         private void InitializeShadowQuality()
         {
             // Get the current asset.
@@ -590,6 +602,9 @@ namespace UI
             shadowQualityDropdown.RefreshShownValue();
         }
 
+        /// <summary>
+        /// Initializes <see cref="antiAliasingDropdown"/> based on <see cref="QualitySettings.antiAliasing"/>.
+        /// </summary>
         private void InitializeAntiAliasing()
         {
             int antiAliasing = QualitySettings.antiAliasing;
@@ -604,6 +619,9 @@ namespace UI
             antiAliasingDropdown.RefreshShownValue();
         }
 
+        /// <summary>
+        /// Creates the options for the <see cref="graphicsPresetDropdown"/> based on all the available quality levels.
+        /// </summary>
         private void PopulateGraphicsPresets()
         {
             // Clear any previous options.
