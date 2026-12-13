@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 74617229222343960}
   - component: {fileID: 2987471651972321222}
   - component: {fileID: 7612054149755967986}
+  - component: {fileID: 5928166546431208134}
   m_Layer: 5
   m_Name: Template
   m_TagString: Untagged
@@ -97,7 +98,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 1
+  m_ScrollSensitivity: 10
   m_Viewport: {fileID: 101002494369377644}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 8107543344749036034}
@@ -108,6 +109,21 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5928166546431208134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849610478297579584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5807b54a1bf8a04abb53701e3cc0544, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Utilities.AutoScrollRect
+  scrollRect: {fileID: 7612054149755967986}
+  exclusions:
+  - {fileID: 8107543344749036034}
 --- !u!1 &2345952789523290112
 GameObject:
   m_ObjectHideFlags: 0
