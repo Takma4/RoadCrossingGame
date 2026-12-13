@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 using Utilities;
 
@@ -107,6 +108,7 @@ namespace UI
             // Initialize the settings.
             InitializeDisplaySettings();
             InitializeAudioSettings();
+            InitializeGraphicsSettings();
         }
 
         private void Update()
@@ -544,6 +546,73 @@ namespace UI
         private void InitializeSoundEffectsVolume()
         {
             soundEffectsVolumeSlider.Initialize(soundEffectsVolumeVar.value);
+        }
+
+        private void InitializeGraphicsSettings()
+        {
+            InitializeGraphicsPreset();
+            InitializeTextureQuality();
+            InitializeShadowQuality();
+            InitializeAntiAliasing();
+        }
+
+        private void InitializeGraphicsPreset()
+        {
+            PopulateGraphicsPresets();
+
+            // Set the dropdown value based on the current quality level.
+            graphicsPresetDropdown.value = QualitySettings.GetQualityLevel();
+            graphicsPresetDropdown.RefreshShownValue();
+        }
+
+        private void InitializeTextureQuality()
+        {
+            // We only support three texture quality levels: High, Normal, Low.
+            // But, a mipmap level of 0 indicates full resolution textures.
+            // So, we subtract the mipmap level from 2 (0-index based) to invert the order.
+            int textureLevel = QualitySettings.globalTextureMipmapLimit;
+            textureQualityDropdown.value = 2 - textureLevel;
+
+            textureQualityDropdown.RefreshShownValue();
+        }
+
+        private void InitializeShadowQuality()
+        {
+            // Get the shadow resolution. We don't support low resolution (enum value of 0), so subtract 1.
+            int shadowResolution = (int)QualitySettings.shadowResolution - 1;
+            print(shadowResolution);
+            shadowQualityDropdown.value = shadowResolution;
+
+            shadowQualityDropdown.RefreshShownValue();
+        }
+
+        private void InitializeAntiAliasing()
+        {
+            int antiAliasing = QualitySettings.antiAliasing;
+
+            // Get the corresponding level of the anti-aliasing setting.
+            // Dividing by two gives us the correct level for every option except for 8x.
+            // So, we handle that explicitly by overriding the level to 3 (that would be the highest level).
+            int level = antiAliasing / 2;
+            if (antiAliasing == 8) level = 3;
+
+            antiAliasingDropdown.value = level;
+            antiAliasingDropdown.RefreshShownValue();
+        }
+
+        private void PopulateGraphicsPresets()
+        {
+            // Clear any previous options.
+            graphicsPresetDropdown.ClearOptions();
+
+            // Create a list of options.
+            List<string> options = new();
+
+            // Populate the options with the name of each quality level.
+            QualitySettings.ForEach((index, name) => options.Add(name));
+
+            // Add the options to the dropdown.
+            graphicsPresetDropdown.AddOptions(options);
         }
 
         /// <summary>
