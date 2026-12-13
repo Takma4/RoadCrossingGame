@@ -412,6 +412,8 @@ namespace UI
             else soundEffectsVolumeVar.value = 1f;
         }
 
+        #region Initialization - Display
+
         /// <summary>
         /// Populates the <see cref="resolutionDropdown"/> options list with the resolutions the user's monitor supports.
         /// </summary>
@@ -515,6 +517,10 @@ namespace UI
             frameRateLimitSlider.Initialize(targetFrameRate);
         }
 
+        #endregion
+
+        #region Initialization - Audio
+
         /// <summary>
         /// Initializes all setting controls inside of the Audio sub-menu.
         /// </summary>
@@ -548,6 +554,10 @@ namespace UI
         {
             soundEffectsVolumeSlider.Initialize(soundEffectsVolumeVar.value);
         }
+
+        #endregion
+
+        #region Initialization - Graphics
 
         /// <summary>
         /// Initializes all setting controls inside of the Graphics sub-menu.
@@ -636,6 +646,8 @@ namespace UI
             // Add the options to the dropdown.
             graphicsPresetDropdown.AddOptions(options);
         }
+
+        #endregion
 
         /// <summary>
         /// Get all the dropdowns inside of the Display sub-menu.
