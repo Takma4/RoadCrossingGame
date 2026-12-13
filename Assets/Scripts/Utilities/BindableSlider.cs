@@ -12,6 +12,7 @@ namespace Utilities
         public TextMeshProUGUI valueText;
         public bool autoUpdateText;
         public string format;
+        public SliderValueOperation operation;
 
         /// <summary>
         /// Call on startup. Subscribes to the slider's onValueChanged event if <see cref="autoUpdateText"/> is true.
@@ -40,7 +41,9 @@ namespace Utilities
         {
             try
             {
-                valueText.SetText(string.Format(format, value));
+                float result = operation.Calculate(value);
+
+                valueText.SetText(string.Format(format, result));
             }
             catch (Exception e)
             {

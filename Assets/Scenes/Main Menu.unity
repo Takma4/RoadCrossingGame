@@ -14082,6 +14082,9 @@ MonoBehaviour:
     valueText: {fileID: 1341589843}
     autoUpdateText: 1
     format: '{0}'
+    operation:
+      operation: -1
+      operand: 0
   frameRateLimitValueText: {fileID: 1341589843}
   audioSettingsPanel: {fileID: 1525143765}
   masterVolumeVar: {fileID: 11400000, guid: 4600d8447b08b2d4fad05b2f6c019777, type: 2}
@@ -14091,19 +14094,28 @@ MonoBehaviour:
     slider: {fileID: 621157251}
     valueText: {fileID: 1113670522}
     autoUpdateText: 1
-    format: '{0}%'
+    format: '{0:0}%'
+    operation:
+      operation: 2
+      operand: 100
   masterVolumeValueText: {fileID: 1113670522}
   musicVolumeSlider:
     slider: {fileID: 312935680}
     valueText: {fileID: 1099163834}
     autoUpdateText: 1
-    format: '{0}%'
+    format: '{0:0}%'
+    operation:
+      operation: 2
+      operand: 100
   musicVolumeValueText: {fileID: 1099163834}
   soundEffectsVolumeSlider:
     slider: {fileID: 163808248}
     valueText: {fileID: 1330088998}
     autoUpdateText: 1
-    format: '{0}%'
+    format: '{0:0}%'
+    operation:
+      operation: 2
+      operand: 100
   soundEffectsVolumeValueText: {fileID: 1330088998}
   graphicsSettingsPanel: {fileID: 1273870577}
   graphicsPresetDropdown: {fileID: 193598903}
