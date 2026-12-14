@@ -88,6 +88,8 @@ namespace UI
         private const string MUSIC_VOLUME_KEY = "MusicVolume";
         private const string SFX_VOLUME_KEY = "SFXVolume";
 
+        private const float SECTION_FADE_TIME = 0.3f;
+
         private void Awake()
         {
             // Load user settings. Will initialize the required variables.
@@ -227,7 +229,7 @@ namespace UI
             confirmDisplaySettingsSection.blocksRaycasts = true;
 
             // Display the confirmation menu.
-            Tween.Alpha(confirmDisplaySettingsSection, 1f, 0.3f);
+            Tween.Alpha(confirmDisplaySettingsSection, 1f, SECTION_FADE_TIME);
 
             // Restrict the selection to the two buttons.
             restrictor.StartRestricting(new List<GameObject>() { acceptDisplaySettingsButton.gameObject, cancelDisplaySettingsButton.gameObject }, 
@@ -270,8 +272,8 @@ namespace UI
         {
             restrictor.StopRestricting();
 
-            // Hide the menu in 0.3 seconds.
-            Tween.Alpha(confirmDisplaySettingsSection, 0f, 0.3f).OnComplete(() =>
+            // Hide the menu.
+            Tween.Alpha(confirmDisplaySettingsSection, 0f, SECTION_FADE_TIME).OnComplete(() =>
             {
                 // Stop blocking interactions.
                 confirmDisplaySettingsSection.interactable = false;
