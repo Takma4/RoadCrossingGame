@@ -540,8 +540,7 @@ namespace UI
                     return false;
                 case SettingsMenuState.PendingChanges:
                 case SettingsMenuState.ConfirmDisplaySettings:
-                    restrictor.StopRestricting();
-                    state = SettingsMenuState.Main;
+                    RevertDisplaySettings();
 
                     return false;
             }
