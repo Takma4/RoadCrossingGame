@@ -175,6 +175,11 @@ namespace UI
             displayModeDropdown.onValueChanged.AddListener(OnDisplayModeDropdownChanged);
             vsyncDropdown.onValueChanged.AddListener(OnVSyncDropdownChanged);
             frameRateLimitSlider.slider.onValueChanged.AddListener(OnFrameRateSlideChanged);
+
+            // AUDIO SETTINGS
+            masterVolumeSlider.slider.onValueChanged.AddListener(OnMasterAudioVolumeChanged);
+            musicVolumeSlider.slider.onValueChanged.AddListener(OnMusicVolumeChanged);
+            soundEffectsVolumeSlider.slider.onValueChanged.AddListener(OnSoundEffectsVolumeChanged);
         }
 
         /// <summary>
@@ -328,6 +333,25 @@ namespace UI
         private void OnFrameRateSlideChanged(float value)
         {
             cachedFrameRateLimit = (int)value;
+        }
+
+        #endregion
+
+        #region Audio Settings Callbacks
+
+        private void OnMasterAudioVolumeChanged(float volume)
+        {
+            masterVolumeVar.value = volume;
+        }
+
+        private void OnMusicVolumeChanged(float volume)
+        {
+            musicVolumeVar.value = volume;
+        }
+
+        private void OnSoundEffectsVolumeChanged(float volume)
+        {
+            soundEffectsVolumeVar.value = volume;
         }
 
         #endregion
