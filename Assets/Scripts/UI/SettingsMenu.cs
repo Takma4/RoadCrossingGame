@@ -71,6 +71,7 @@ namespace UI
 
         private RestrictInterfaceSelection restrictor;
         private SettingsMenuState state;
+        private SettingsMenuState lastPendingSubmenu;
 
         // Display Settings Cache
         private Resolution cachedResolution;
@@ -164,6 +165,11 @@ namespace UI
             acceptDisplaySettingsButton.onClick.AddListener(ConfirmDisplaySettings);
             cancelDisplaySettingsButton.onClick.AddListener(RevertDisplaySettings);
 
+            // PENDING CHANGES
+            applyPendingSettingsButton.onClick.AddListener(OnApplyPendingChanges);
+            revertPendingSettingsButton.onClick.AddListener(OnRevertPendingChanges);
+            cancelPendingSettingsButton.onClick.AddListener(OnCancelPendingChanges);
+
             // DISPLAY SETTINGS
             resolutionDropdown.onValueChanged.AddListener(OnResolutionDropdownChanged);
             displayModeDropdown.onValueChanged.AddListener(OnDisplayModeDropdownChanged);
@@ -191,6 +197,12 @@ namespace UI
             }
         }
 
+        /// <summary>
+        /// Applies the selected display settings if they differ from the existing ones.
+        /// Then, it displays a confirmation screen to ensure that all settings are correct.
+        /// If the user accepts that confirmation within 10 seconds, the applied settings remain.
+        /// If they cancel or the time runs out, the settings return to what they were before applying.
+        /// </summary>
         private void ApplyDisplaySettings()
         {
             // Get the current settings.
@@ -242,6 +254,11 @@ namespace UI
             revertDisplaySettingsTimer = 10f;
         }
 
+        /// <summary>
+        /// Confirms the applied display settings. 
+        /// Hides the menu and sets the <see cref="state"/> to <see cref="SettingsMenuState.Display"/>.
+        /// The settings are already applied by this point, so we don't need to do anything else.
+        /// </summary>
         private void ConfirmDisplaySettings()
         {
             // The settings are already applied.
@@ -251,6 +268,10 @@ namespace UI
             state = SettingsMenuState.Display;
         }
 
+        /// <summary>
+        /// Reverts the display settings to what they were when <see cref="ApplyDisplaySettings"/> was called.
+        /// Hides the confirmation menu and sets the <see cref="state"/> to <see cref="SettingsMenuState.Display"/>.
+        /// </summary>
         private void RevertDisplaySettings()
         {
             HideConfirmationMenu();
@@ -268,6 +289,9 @@ namespace UI
             state = SettingsMenuState.Display;
         }
 
+        /// <summary>
+        /// Hides the <see cref="confirmDisplaySettingsSection"/> and restricts selection to the display settings afterwards.
+        /// </summary>
         private void HideConfirmationMenu()
         {
             restrictor.StopRestricting();
@@ -318,6 +342,7 @@ namespace UI
             RestrictOnDisplaySettings();
 
             state = SettingsMenuState.Display;
+            lastPendingSubmenu = SettingsMenuState.Display;
         }
 
         /// <summary>
@@ -330,6 +355,7 @@ namespace UI
             RestrictOnAudioSettings();
 
             state = SettingsMenuState.Audio;
+            lastPendingSubmenu = SettingsMenuState.Audio;
         }
 
         /// <summary>
@@ -342,10 +368,12 @@ namespace UI
             RestrictOnGraphicsSettings();
 
             state = SettingsMenuState.Graphics;
+            lastPendingSubmenu = SettingsMenuState.Graphics;
         }
 
         /// <summary>
         /// Backs out of the Display menu if there is no expanded dropdown. If there is, it simply hides the dropdowns.
+        /// If there are pending changes (cached settings different from current settings), it displays the pending changes menu instead.
         /// </summary>
         private void BackOutFromDisplaySettings()
         {
@@ -358,6 +386,31 @@ namespace UI
                     dropdown.Hide();
                     return;
                 }
+            }
+
+            // Get the current settings.
+            Resolution currentResolution = Screen.currentResolution;
+            FullScreenMode currentFullScreenMode = Screen.fullScreenMode;
+            int currentVSyncCount = QualitySettings.vSyncCount;
+            int currentFrameRateLimit = Application.targetFrameRate;
+
+            // Clamp to positive values. We'll handle turning off the frame rate limit by just checking if it's 0.
+            if (currentFrameRateLimit < 0) currentFrameRateLimit = 0;
+
+            // If we have pending changes.
+            if (cachedResolution != currentResolution || cachedFullScreenMode != currentFullScreenMode ||
+                cachedVSyncCount != currentVSyncCount || cachedFrameRateLimit != currentFrameRateLimit)
+            {
+                // Store the initial values so we can revert back to them if needed.
+                initialResolution = currentResolution;
+                initialFullScreenMode = currentFullScreenMode;
+                initialVSyncCount = currentVSyncCount;
+                initialFrameRateLimit = currentFrameRateLimit;
+
+                // Display the pending changes menu instead.
+                DisplayPendingSettingsMenu();
+
+                return;
             }
 
             // Stop the restriction.
@@ -374,6 +427,110 @@ namespace UI
 
             // Start restricting on the main buttons.
             RestrictOnMainButtons();
+        }
+
+        /// <summary>
+        /// Displays the pending changes menu and restricts the selection to the three buttons.
+        /// </summary>
+        private void DisplayPendingSettingsMenu()
+        {
+            restrictor.StopRestricting();
+
+            // Block interactions behind the pending settings menu.
+            pendingSettingsSection.interactable = true;
+            pendingSettingsSection.blocksRaycasts = true;
+
+            // Fade in the section.
+            Tween.Alpha(pendingSettingsSection, 1f, SECTION_FADE_TIME);
+
+            // Start the restriction on the three buttons.
+            restrictor.StartRestricting(new List<GameObject>() { applyPendingSettingsButton.gameObject,
+                    revertPendingSettingsButton.gameObject, cancelPendingSettingsButton.gameObject },
+                applyPendingSettingsButton.gameObject);
+
+            state = SettingsMenuState.PendingChanges;
+        }
+
+        /// <summary>
+        /// Hides the pending changes menu and reverts to a <paramref name="destination"/>.
+        /// </summary>
+        /// <param name="destination">The target sub-menu to divert control. Valid options are: 
+        /// <list type="bullet">
+        /// <item><see cref="SettingsMenuState.Main"/></item>
+        /// <item><see cref="SettingsMenuState.Display"/></item>
+        /// <item><see cref="SettingsMenuState.Audio"/></item>
+        /// <item><see cref="SettingsMenuState.Graphics"/></item>
+        /// </list>
+        /// </param>
+        private void HidePendingChangesMenu(SettingsMenuState destination = SettingsMenuState.Main)
+        {
+            // Invalid destination - do nothing.
+            if (destination == SettingsMenuState.Disabled || destination == SettingsMenuState.PendingChanges || 
+                destination == SettingsMenuState.ConfirmDisplaySettings) return;
+
+            // Stop any on-going restrictions.
+            restrictor.StopRestricting();
+
+            // Fade out the menu.
+            Tween.Alpha(pendingSettingsSection, 0f, SECTION_FADE_TIME).OnComplete(() =>
+            {
+                // Stop blocking interactions behind the pending settings menu.
+                pendingSettingsSection.interactable = false;
+                pendingSettingsSection.blocksRaycasts = false;
+
+                // Start restricting on the appropriate menu.
+                if (destination == SettingsMenuState.Display) RestrictOnDisplaySettings();
+                else if (destination == SettingsMenuState.Audio) RestrictOnAudioSettings();
+                else if (destination == SettingsMenuState.Graphics) RestrictOnGraphicsSettings();
+                else if (destination == SettingsMenuState.Main)
+                {
+                    // Pre-caution. Close any open sub-menu.
+                    displaySettingsPanel.SetActive(false);
+                    audioSettingsPanel.SetActive(false);
+                    graphicsSettingsPanel.SetActive(false);
+
+                    RestrictOnMainButtons();
+                }
+
+                state = destination;
+            });
+        }
+
+        /// <summary>
+        /// Hides the pending changes menu and applies any pending changes.
+        /// </summary>
+        private void OnApplyPendingChanges()
+        {
+            HidePendingChangesMenu();
+
+            // Apply resolution and full screen mode.
+            Screen.SetResolution(cachedResolution.width, cachedResolution.height, cachedFullScreenMode, cachedResolution.refreshRateRatio);
+
+            // Apply V-Sync count.
+            QualitySettings.vSyncCount = cachedVSyncCount;
+
+            // Apply target frame rate (-1 bypasses it)
+            Application.targetFrameRate = (cachedFrameRateLimit <= 0) ? -1 : cachedFrameRateLimit;
+        }
+
+        /// <summary>
+        /// Hides the pending changes menu and reverts the setting inputs for the last menu we entered.
+        /// </summary>
+        private void OnRevertPendingChanges()
+        {
+            HidePendingChangesMenu();
+            
+            if (lastPendingSubmenu == SettingsMenuState.Display) InitializeDisplaySettings();
+            else if (lastPendingSubmenu == SettingsMenuState.Audio) InitializeAudioSettings();
+            else if (lastPendingSubmenu == SettingsMenuState.Graphics) InitializeGraphicsSettings();
+        }
+
+        /// <summary>
+        /// Reverts control back to the <see cref="lastPendingSubmenu"/>.
+        /// </summary>
+        private void OnCancelPendingChanges()
+        {
+            HidePendingChangesMenu(lastPendingSubmenu);
         }
 
         /// <summary>
@@ -539,6 +696,10 @@ namespace UI
                     BackOutFromGraphicsSettings();
                     return false;
                 case SettingsMenuState.PendingChanges:
+                    // Going back on the pending changes menu is equivalent to pressing the "cancel" button.
+                    OnCancelPendingChanges();
+                    
+                    return false;
                 case SettingsMenuState.ConfirmDisplaySettings:
                     RevertDisplaySettings();
 
