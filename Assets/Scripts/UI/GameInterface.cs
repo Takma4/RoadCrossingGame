@@ -9,6 +9,7 @@ using UnityEngine.EventSystems;
 using Globals;
 using Utilities;
 using System.Collections.Generic;
+using UnityEngine.Audio;
 
 namespace UI
 {
@@ -53,6 +54,7 @@ namespace UI
         [SerializeField] private AudioClip slapSoundEffect;
         [SerializeField, Range(0f, 1f)] private float slapVolume = 0.5f;
         [SerializeField] private float slapDelay = 0.1f;
+        [SerializeField] private AudioMixerGroup audioMixer;
 
         [Header("Darkening Effects")]
         [SerializeField] private CanvasGroup playerHitDarkeningEffect;
@@ -199,7 +201,10 @@ namespace UI
             Tween.Delay(delayBeforeTextAnimation, () =>
             {
                 // Play a slap sound.
-                AudioUtils.PlayClipAtPointDelayed(slapSoundEffect, transform.position, slapDelay, slapVolume, 1f, 0f);
+                // Play with a pitch of 1.
+                // Spatial Blend of 0 (2D sound).
+                // Doppler Effect of 0 (not affected by relative velocity of the listener).
+                AudioUtils.PlayClipAtPointDelayed(slapSoundEffect, transform.position, slapDelay, slapVolume, 1f, 0f, 0f, audioMixer);
             
                 // Play the animation for the text.
                 // 0.3 duration for the scale.
@@ -239,7 +244,10 @@ namespace UI
                 Tween.Alpha(playerHitHeaderText, 1f, 0.133f);
 
                 // Play a slap sound.
-                AudioUtils.PlayClipAtPointDelayed(slapSoundEffect, transform.position, slapDelay, slapVolume, 1f, 0f);
+                // Play with a pitch of 1.
+                // Spatial Blend of 0 (2D sound).
+                // Doppler Effect of 0 (not affected by relative velocity of the listener).
+                AudioUtils.PlayClipAtPointDelayed(slapSoundEffect, transform.position, slapDelay, slapVolume, 1f, 0f, 0f, audioMixer);
 
                 // Wait 0.4 seconds before playing body animation.
                 Tween.Delay(0.4f, () =>
@@ -251,7 +259,10 @@ namespace UI
                     Tween.Alpha(playerHitBodyText, 1f, 0.133f);
 
                     // Play a slap sound.
-                    AudioUtils.PlayClipAtPointDelayed(slapSoundEffect, transform.position, slapDelay, slapVolume, 1f, 0f);
+                    // Play with a pitch of 1.
+                    // Spatial Blend of 0 (2D sound).
+                    // Doppler Effect of 0 (not affected by relative velocity of the listener).
+                    AudioUtils.PlayClipAtPointDelayed(slapSoundEffect, transform.position, slapDelay, slapVolume, 1f, 0f, 0f, audioMixer);
                 });
             });
 
@@ -320,7 +331,10 @@ namespace UI
                 return;
             }
 
-            AudioUtils.PlayClipAtPoint(countdownSoundEffect, transform.position, countdownSoundEffectVolume, 1f, 0f);
+            // Play with a pitch of 1.
+            // Spatial Blend of 0 (2D sound).
+            // Doppler Effect of 0 (not affected by relative velocity of the listener).
+            AudioUtils.PlayClipAtPoint(countdownSoundEffect, transform.position, countdownSoundEffectVolume, 1f, 0f, 0f, audioMixer);
 
             // Wait one second then update the text, play a bounce animation and wait for the next second.
             Tween.Delay(1f, () =>

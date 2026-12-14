@@ -4,6 +4,7 @@ using Managers;
 using PrimeTween;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 using Utilities;
 
@@ -41,6 +42,7 @@ namespace Player
         [SerializeField] private List<AudioClip> footstepSounds = new();
         [SerializeField, Range(0f, 1f)] private float foostepVolume = 0.3f;
         [SerializeField] private float footstepPitch = 1f;
+        [SerializeField] private AudioMixerGroup audioMixer;
 
         [Header("Global Variables - Write")]
         [SerializeField] private GlobalFloat currentStaminaVar;
@@ -352,7 +354,11 @@ namespace Player
                 AudioClip clip = GetRandomFromList(footstepSounds);
 
                 // Play the random footstep sound if there is one.
-                if (clip) AudioUtils.PlayClipAtPoint(clip, transform.position, foostepVolume, footstepPitch);
+                if (clip)
+                {
+                    // Spatial blend of 1 to make it 3D and doppler level of 0.
+                    AudioUtils.PlayClipAtPoint(clip, transform.position, foostepVolume, footstepPitch, 1f, 0f, audioMixer);
+                }
             }
         }
 

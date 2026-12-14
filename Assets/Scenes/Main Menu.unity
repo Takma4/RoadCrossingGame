@@ -12971,6 +12971,7 @@ MonoBehaviour:
   confirmSoundEffect: {fileID: 11400000, guid: 258c28f74e6d6854aac847d4c7335329, type: 2}
   cancelSoundEffect: {fileID: 11400000, guid: 0b365bba9aa3b3f488c6743c4e7756f8, type: 2}
   navigateSoundEffect: {fileID: 11400000, guid: be4df7395b71f0b45ba9aed10335b59a, type: 2}
+  audioMixer: {fileID: 1842032925448139274, guid: d8423ada33dd8284192095e1ec776b5c, type: 2}
 --- !u!1 &782779167
 GameObject:
   m_ObjectHideFlags: 0
@@ -34461,7 +34462,7 @@ AudioSource:
   m_GameObject: {fileID: 1819464687}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 1842032925448139274, guid: d8423ada33dd8284192095e1ec776b5c, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: e57ac1e20b84b1247851aaa618abd135, type: 3}
   m_PlayOnAwake: 1

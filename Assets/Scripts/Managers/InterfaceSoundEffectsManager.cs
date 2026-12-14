@@ -1,5 +1,6 @@
 using Audio;
 using UnityEngine;
+using UnityEngine.Audio;
 using Utilities;
 
 namespace Managers
@@ -15,6 +16,9 @@ namespace Managers
         [SerializeField] private SoundEffectSO confirmSoundEffect;
         [SerializeField] private SoundEffectSO cancelSoundEffect;
         [SerializeField] private SoundEffectSO navigateSoundEffect;
+
+        [Tooltip("The mixer responsible for all sound effects produced by this object.")]
+        [SerializeField] private AudioMixerGroup audioMixer;
 
         private void Awake()
         {
@@ -74,7 +78,7 @@ namespace Managers
             // Play at the camera position. Also, play with spatial blend set to 0 for a full 2D sound.
             // We also don't want any doppler effects in UI sounds, so set that to 0 as well.
             Vector3 position = Camera.main.transform.position;
-            AudioUtils.PlayClipAtPoint(clip, position, volume, pitch, 0f, 0f);
+            AudioUtils.PlayClipAtPoint(clip, position, volume, pitch, 0f, 0f, audioMixer);
         }
     }
 }
