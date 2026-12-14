@@ -4,6 +4,7 @@ using PrimeTween;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
@@ -54,6 +55,7 @@ namespace UI
         [SerializeField] private GlobalFloat musicVolumeVar;
         [Tooltip("Read & Write")]
         [SerializeField] private GlobalFloat soundEffectsVolumeVar;
+        [SerializeField] private AudioMixer masterMixer;
         [SerializeField] private BindableSlider masterVolumeSlider;
         [SerializeField] private TextMeshProUGUI masterVolumeValueText;
         [SerializeField] private BindableSlider musicVolumeSlider;
@@ -342,16 +344,19 @@ namespace UI
         private void OnMasterAudioVolumeChanged(float volume)
         {
             masterVolumeVar.value = volume;
+            masterMixer.SetFloat(MASTER_VOLUME_KEY, volume);
         }
 
         private void OnMusicVolumeChanged(float volume)
         {
             musicVolumeVar.value = volume;
+            masterMixer.SetFloat(MUSIC_VOLUME_KEY, volume);
         }
 
         private void OnSoundEffectsVolumeChanged(float volume)
         {
             soundEffectsVolumeVar.value = volume;
+            masterMixer.SetFloat(SFX_VOLUME_KEY, volume);
         }
 
         #endregion

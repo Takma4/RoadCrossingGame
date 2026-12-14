@@ -14091,6 +14091,7 @@ MonoBehaviour:
   masterVolumeVar: {fileID: 11400000, guid: 4600d8447b08b2d4fad05b2f6c019777, type: 2}
   musicVolumeVar: {fileID: 11400000, guid: fa74353804998e9469d959a6fcc567df, type: 2}
   soundEffectsVolumeVar: {fileID: 11400000, guid: a90d4028cf640c34c9473e4d6701266c, type: 2}
+  masterMixer: {fileID: 24100000, guid: d8423ada33dd8284192095e1ec776b5c, type: 2}
   masterVolumeSlider:
     slider: {fileID: 621157251}
     valueText: {fileID: 1113670522}
