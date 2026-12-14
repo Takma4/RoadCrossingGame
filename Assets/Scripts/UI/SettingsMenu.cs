@@ -91,6 +91,9 @@ namespace UI
         private const string MUSIC_VOLUME_KEY = "MusicVolume";
         private const string SFX_VOLUME_KEY = "SFXVolume";
 
+        private const float MIXER_MIN_VOLUME = -50f;
+        private const float MIXER_MAX_VOLUME = 0f;
+
         private const float SECTION_FADE_TIME = 0.3f;
 
         private void Awake()
@@ -344,19 +347,34 @@ namespace UI
         private void OnMasterAudioVolumeChanged(float volume)
         {
             masterVolumeVar.value = volume;
-            masterMixer.SetFloat(MASTER_VOLUME_KEY, volume);
+
+            float remappedValue;
+            if (volume == 0f) remappedValue = -80f;
+            else remappedValue = Remap.RemapValue(volume, 0f, 1f, MIXER_MIN_VOLUME, MIXER_MAX_VOLUME);
+
+            masterMixer.SetFloat(MASTER_VOLUME_KEY, remappedValue);
         }
 
         private void OnMusicVolumeChanged(float volume)
         {
             musicVolumeVar.value = volume;
-            masterMixer.SetFloat(MUSIC_VOLUME_KEY, volume);
+
+            float remappedValue;
+            if (volume == 0f) remappedValue = -80f;
+            else remappedValue = Remap.RemapValue(volume, 0f, 1f, MIXER_MIN_VOLUME, MIXER_MAX_VOLUME);
+
+            masterMixer.SetFloat(MUSIC_VOLUME_KEY, remappedValue);
         }
 
         private void OnSoundEffectsVolumeChanged(float volume)
         {
             soundEffectsVolumeVar.value = volume;
-            masterMixer.SetFloat(SFX_VOLUME_KEY, volume);
+
+            float remappedValue;
+            if (volume == 0f) remappedValue = -80f;
+            else remappedValue = Remap.RemapValue(volume, 0f, 1f, MIXER_MIN_VOLUME, MIXER_MAX_VOLUME);
+
+            masterMixer.SetFloat(SFX_VOLUME_KEY, remappedValue);
         }
 
         #endregion
