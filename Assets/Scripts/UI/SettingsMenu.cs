@@ -82,6 +82,8 @@ namespace UI
         private int cachedFrameRateLimit;
         private int initialFrameRateLimit;
 
+        private float revertDisplaySettingsTimer = 0f;
+
         private const string MASTER_VOLUME_KEY = "MasterVolume";
         private const string MUSIC_VOLUME_KEY = "MusicVolume";
         private const string SFX_VOLUME_KEY = "SFXVolume";
@@ -130,6 +132,20 @@ namespace UI
             {
                 OnApply();
             }
+
+            // Tick the timer while we're in the confirming the display settings state.
+            if (state == SettingsMenuState.ConfirmDisplaySettings)
+            {
+                revertDisplaySettingsTimer -= Time.deltaTime;
+
+                // Update the timer text - Display as an integer.
+                timerText.text = $"{revertDisplaySettingsTimer:0}";
+
+                if (revertDisplaySettingsTimer < 0f)
+                {
+                    RevertDisplaySettings();
+                }
+            }
         }
 
         /// <summary>
@@ -138,10 +154,13 @@ namespace UI
         private void AddCallbacks()
         {
             // SETTINGS CATEGORY BUTTONS
-            
             displaySettingsButton.onClick.AddListener(OnDisplaySettingsButtonPressed);
             audioSettingsButton.onClick.AddListener(OnAudioSettingsButtonPressed);
             graphicsSettingsButton.onClick.AddListener(OnGraphicsSettingsButtonPressed);
+
+            // DISPLAY SETTINGS CONFIRMATION
+            acceptDisplaySettingsButton.onClick.AddListener(ConfirmDisplaySettings);
+            cancelDisplaySettingsButton.onClick.AddListener(RevertDisplaySettings);
 
             // DISPLAY SETTINGS
             resolutionDropdown.onValueChanged.AddListener(OnResolutionDropdownChanged);
@@ -172,22 +191,94 @@ namespace UI
 
         private void ApplyDisplaySettings()
         {
+            // Get the current settings.
+            Resolution currentResolution = Screen.currentResolution;
+            FullScreenMode currentFullScreenMode = Screen.fullScreenMode;
+            int currentVSyncCount = QualitySettings.vSyncCount;
+            int currentFrameRateLimit = Application.targetFrameRate;
+
+            // Clamp to positive values. We'll handle turning off the frame rate limit by just checking if it's 0.
+            if (currentFrameRateLimit < 0) currentFrameRateLimit = 0;
+
+            // Don't do anything if nothing changed.
+            if (currentResolution == cachedResolution && currentFullScreenMode == cachedFullScreenMode &&
+                currentVSyncCount == cachedVSyncCount && currentFrameRateLimit == cachedFrameRateLimit) return;
+
+            // Store the initial values so we can revert back to them if needed.
+            initialResolution = currentResolution;
+            initialFullScreenMode = currentFullScreenMode;
+            initialVSyncCount = currentVSyncCount;
+            initialFrameRateLimit = currentFrameRateLimit;
+
+            // Apply resolution and full screen mode.
+            Screen.SetResolution(cachedResolution.width, cachedResolution.height, cachedFullScreenMode, cachedResolution.refreshRateRatio);
+            
+            // Apply V-Sync count.
+            QualitySettings.vSyncCount = cachedVSyncCount;
+
+            // Apply target frame rate (-1 bypasses it)
+            Application.targetFrameRate = (cachedFrameRateLimit <= 0) ? -1 : cachedFrameRateLimit;
+            
+            // Stop any on-going restrictions.
             restrictor.StopRestricting();
 
+            // Block any interactions behind the confirmation menu.
+            confirmDisplaySettingsSection.interactable = true;
+            confirmDisplaySettingsSection.blocksRaycasts = true;
+
+            // Display the confirmation menu.
             Tween.Alpha(confirmDisplaySettingsSection, 1f, 0.3f);
 
+            // Restrict the selection to the two buttons.
             restrictor.StartRestricting(new List<GameObject>() { acceptDisplaySettingsButton.gameObject, cancelDisplaySettingsButton.gameObject }, 
                 acceptDisplaySettingsButton.gameObject);
+
+            // Update the state of the menu.
+            state = SettingsMenuState.ConfirmDisplaySettings;
+
+            // Reset the timer - will automatically start counting down when the state is set to ConfirmDisplaySettings.
+            revertDisplaySettingsTimer = 10f;
         }
 
         private void ConfirmDisplaySettings()
         {
+            // The settings are already applied.
+            // Just hide the confirmation menu.
+            HideConfirmationMenu();
 
+            state = SettingsMenuState.Display;
         }
 
         private void RevertDisplaySettings()
         {
+            HideConfirmationMenu();
 
+            // Revert resolution and full screen mode.
+            Screen.SetResolution(initialResolution.width, initialResolution.height, initialFullScreenMode, 
+                initialResolution.refreshRateRatio);
+
+            // Revert the V-Sync count.
+            QualitySettings.vSyncCount = initialVSyncCount;
+
+            // Revert the target frame rate.
+            Application.targetFrameRate = (initialFrameRateLimit == 0) ? -1 : initialFrameRateLimit;
+
+            state = SettingsMenuState.Display;
+        }
+
+        private void HideConfirmationMenu()
+        {
+            restrictor.StopRestricting();
+
+            // Hide the menu in 0.3 seconds.
+            Tween.Alpha(confirmDisplaySettingsSection, 0f, 0.3f).OnComplete(() =>
+            {
+                // Stop blocking interactions.
+                confirmDisplaySettingsSection.interactable = false;
+                confirmDisplaySettingsSection.blocksRaycasts = false;
+
+                RestrictOnDisplaySettings();
+            });
         }
 
         #region Display Settings Callbacks
