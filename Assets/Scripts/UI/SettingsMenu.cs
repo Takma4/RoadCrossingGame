@@ -511,10 +511,6 @@ namespace UI
         /// </param>
         private void HidePendingChangesMenu(SettingsMenuState destination = SettingsMenuState.Main)
         {
-            // Invalid destination - do nothing.
-            if (destination == SettingsMenuState.Disabled || destination == SettingsMenuState.PendingChanges || 
-                destination == SettingsMenuState.ConfirmDisplaySettings) return;
-
             // Stop any on-going restrictions.
             restrictor.StopRestricting();
 
@@ -524,6 +520,10 @@ namespace UI
                 // Stop blocking interactions behind the pending settings menu.
                 pendingSettingsSection.interactable = false;
                 pendingSettingsSection.blocksRaycasts = false;
+
+                // Invalid destination - don't move into new state.
+                if (destination == SettingsMenuState.Disabled || destination == SettingsMenuState.PendingChanges ||
+                    destination == SettingsMenuState.ConfirmDisplaySettings) return;
 
                 // Start restricting on the appropriate menu.
                 if (destination == SettingsMenuState.Display) RestrictOnDisplaySettings();
@@ -548,16 +548,15 @@ namespace UI
         /// </summary>
         private void OnApplyPendingChanges()
         {
-            HidePendingChangesMenu();
-
-            // Apply resolution and full screen mode.
-            Screen.SetResolution(cachedResolution.width, cachedResolution.height, cachedFullScreenMode, cachedResolution.refreshRateRatio);
-
-            // Apply V-Sync count.
-            QualitySettings.vSyncCount = cachedVSyncCount;
-
-            // Apply target frame rate (-1 bypasses it)
-            Application.targetFrameRate = (cachedFrameRateLimit <= 0) ? -1 : cachedFrameRateLimit;
+            // Apply the display settings - will show the dialog to confirm said settings.
+            // Keeps the behaviour consistent when applying display settings.
+            if (lastPendingSubmenu == SettingsMenuState.Display)
+            {
+                // Attempt to divert control to an invalid state. That will skip the new state from applying.
+                HidePendingChangesMenu(SettingsMenuState.Disabled);
+                
+                ApplyDisplaySettings();
+            }
         }
 
         /// <summary>
