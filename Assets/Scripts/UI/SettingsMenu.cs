@@ -2,6 +2,7 @@ using Globals;
 using Managers;
 using PrimeTween;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -391,20 +392,30 @@ namespace UI
         {
             // We also want to apply the expensive changes, so set the second argument to true.
             QualitySettings.SetQualityLevel(value, true);
+
+            UpdateGraphicsSettings(new List<TMP_Dropdown>() { graphicsPresetDropdown });
         }
 
         private void OnTextureQualityChanged(int value)
         {
+            // Automatically switch to Custom level when changing any setting that isn't the graphics preset.
+            SwitchToCustomGraphicsPreset();
+
             // We only support three texture quality levels: High, Normal, Low.
             // But, a mipmap level of 0 indicates full resolution textures.
             // So, we subtract the mipmap level from 2 (0-index based) to invert the order.
             int level = 2 - value;
 
             QualitySettings.globalTextureMipmapLimit = level;
+
+            UpdateGraphicsSettings(new List<TMP_Dropdown>() { graphicsPresetDropdown, textureQualityDropdown });
         }
 
         private void OnShadowQualityChanged(int value)
         {
+            // Automatically switch to Custom level when changing any setting that isn't the graphics preset.
+            SwitchToCustomGraphicsPreset();
+
             // Get the current asset.
             UniversalRenderPipelineAsset asset = QualitySettings.renderPipeline as UniversalRenderPipelineAsset;
 
@@ -413,10 +424,15 @@ namespace UI
 
             asset.mainLightShadowmapResolution = resolution;
             asset.additionalLightsShadowmapResolution = resolution;
+
+            UpdateGraphicsSettings(new List<TMP_Dropdown>() { graphicsPresetDropdown, shadowQualityDropdown });
         }
 
         private void OnAntiAliasingChanged(int value)
         {
+            // Automatically switch to Custom level when changing any setting that isn't the graphics preset.
+            SwitchToCustomGraphicsPreset();
+
             // Map the anti-aliasing to the dropdown indexes.
             int antiAliasing = value switch
             {
@@ -429,6 +445,40 @@ namespace UI
 
             // Apply the anti-aliasing.
             QualitySettings.antiAliasing = antiAliasing;
+
+            UpdateGraphicsSettings(new List<TMP_Dropdown>() { graphicsPresetDropdown, antiAliasingDropdown });
+        }
+
+        /// <summary>
+        /// Changes the current quality level to the one that exists at the 3rd index.
+        /// </summary>
+        private void SwitchToCustomGraphicsPreset()
+        {
+            graphicsPresetDropdown.SetValueWithoutNotify(3);
+            QualitySettings.SetQualityLevel(3);
+        }
+
+        /// <summary>
+        /// Updates the dropdowns for the graphics settings.
+        /// </summary>
+        /// <param name="exceptFor">What elements are excluded from the update.</param>
+        private void UpdateGraphicsSettings(IReadOnlyList<TMP_Dropdown> exceptFor = null)
+        {
+            if (exceptFor == null)
+            {
+                graphicsPresetDropdown.SetValueWithoutNotify(QualitySettings.GetQualityLevel());
+                InitializeTextureQuality();
+                InitializeShadowQuality();
+                InitializeAntiAliasing();
+            }
+            else
+            {
+                if (!exceptFor.Contains(graphicsPresetDropdown)) 
+                    graphicsPresetDropdown.SetValueWithoutNotify(QualitySettings.GetQualityLevel());
+                if (!exceptFor.Contains(textureQualityDropdown)) InitializeTextureQuality();
+                if (!exceptFor.Contains(shadowQualityDropdown)) InitializeShadowQuality();
+                if (!exceptFor.Contains(antiAliasingDropdown)) InitializeAntiAliasing();
+            }
         }
 
         #endregion
@@ -1012,7 +1062,7 @@ namespace UI
             PopulateGraphicsPresets();
 
             // Set the dropdown value based on the current quality level.
-            graphicsPresetDropdown.value = QualitySettings.GetQualityLevel();
+            graphicsPresetDropdown.SetValueWithoutNotify(QualitySettings.GetQualityLevel());
             graphicsPresetDropdown.RefreshShownValue();
         }
 
@@ -1025,7 +1075,7 @@ namespace UI
             // But, a mipmap level of 0 indicates full resolution textures.
             // So, we subtract the mipmap level from 2 (0-index based) to invert the order.
             int textureLevel = QualitySettings.globalTextureMipmapLimit;
-            textureQualityDropdown.value = 2 - textureLevel;
+            textureQualityDropdown.SetValueWithoutNotify(2 - textureLevel);
 
             textureQualityDropdown.RefreshShownValue();
         }
@@ -1042,7 +1092,7 @@ namespace UI
             int index = shadowResolutionOptions.IndexOf(asset.mainLightShadowmapResolution);
 
             // Apply the value and refresh the label.
-            shadowQualityDropdown.value = index;
+            shadowQualityDropdown.SetValueWithoutNotify(index);
             shadowQualityDropdown.RefreshShownValue();
         }
 
@@ -1059,7 +1109,7 @@ namespace UI
             int level = antiAliasing / 2;
             if (antiAliasing == 8) level = 3;
 
-            antiAliasingDropdown.value = level;
+            antiAliasingDropdown.SetValueWithoutNotify(level);
             antiAliasingDropdown.RefreshShownValue();
         }
 
