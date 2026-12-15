@@ -185,6 +185,12 @@ namespace UI
             masterVolumeSlider.slider.onValueChanged.AddListener(OnMasterAudioVolumeChanged);
             musicVolumeSlider.slider.onValueChanged.AddListener(OnMusicVolumeChanged);
             soundEffectsVolumeSlider.slider.onValueChanged.AddListener(OnSoundEffectsVolumeChanged);
+
+            // GRAPHICS SETTINGS
+            graphicsPresetDropdown.onValueChanged.AddListener(OnGraphicsPresetChanged);
+            textureQualityDropdown.onValueChanged.AddListener(OnTextureQualityChanged);
+            shadowQualityDropdown.onValueChanged.AddListener(OnShadowQualityChanged);
+            antiAliasingDropdown.onValueChanged.AddListener(OnAntiAliasingChanged);
         }
 
         /// <summary>
@@ -375,6 +381,54 @@ namespace UI
             else remappedValue = Remap.RemapValue(volume, 0f, 1f, MIXER_MIN_VOLUME, MIXER_MAX_VOLUME);
 
             masterMixer.SetFloat(SFX_VOLUME_KEY, remappedValue);
+        }
+
+        #endregion
+
+        #region Graphics Settings Callbacks
+
+        private void OnGraphicsPresetChanged(int value)
+        {
+            // We also want to apply the expensive changes, so set the second argument to true.
+            QualitySettings.SetQualityLevel(value, true);
+        }
+
+        private void OnTextureQualityChanged(int value)
+        {
+            // We only support three texture quality levels: High, Normal, Low.
+            // But, a mipmap level of 0 indicates full resolution textures.
+            // So, we subtract the mipmap level from 2 (0-index based) to invert the order.
+            int level = 2 - value;
+
+            QualitySettings.globalTextureMipmapLimit = level;
+        }
+
+        private void OnShadowQualityChanged(int value)
+        {
+            // Get the current asset.
+            UniversalRenderPipelineAsset asset = QualitySettings.renderPipeline as UniversalRenderPipelineAsset;
+
+            // Find the shadow resolution at the given index.
+            int resolution = shadowResolutionOptions[value];
+
+            asset.mainLightShadowmapResolution = resolution;
+            asset.additionalLightsShadowmapResolution = resolution;
+        }
+
+        private void OnAntiAliasingChanged(int value)
+        {
+            // Map the anti-aliasing to the dropdown indexes.
+            int antiAliasing = value switch
+            {
+                0 => 0,
+                1 => 2,
+                2 => 4,
+                3 => 8,
+                _ => 0,
+            };
+
+            // Apply the anti-aliasing.
+            QualitySettings.antiAliasing = antiAliasing;
         }
 
         #endregion
