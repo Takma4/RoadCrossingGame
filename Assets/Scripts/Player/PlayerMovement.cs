@@ -1,11 +1,11 @@
 using Events;
 using Globals;
+using InputHandling;
 using Managers;
 using PrimeTween;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
-using UnityEngine.InputSystem;
 using Utilities;
 
 namespace Player
@@ -132,7 +132,7 @@ namespace Player
         /// </summary>
         private void GetInput()
         {
-            isSprinting = Keyboard.current.shiftKey.isPressed;
+            isSprinting = InputHandler.Instance.Sprint.IsHeld;
         }
 
         /// <summary>
@@ -255,10 +255,10 @@ namespace Player
             // No movement allowd when paused.
             if (movementPaused) return Vector2.zero;
 
-            Vector2 move = Vector2.zero;
+            Vector2 move = InputHandler.Instance.Move.Value;
 
-            if (Keyboard.current.aKey.isPressed) move = new(-1f, 0);
-            if (Keyboard.current.dKey.isPressed) move = new(1f, 0);
+            // Zero out the vertical movement.
+            move.y = 0f;
 
             return move;
         }

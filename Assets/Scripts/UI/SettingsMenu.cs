@@ -1,4 +1,5 @@
 using Globals;
+using InputHandling;
 using Managers;
 using PrimeTween;
 using System.Collections.Generic;
@@ -6,7 +7,6 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
-using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 using Utilities;
@@ -137,7 +137,7 @@ namespace UI
             // Enforce any active restrictions.
             restrictor.CheckConstraint();
 
-            if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            if (InputHandler.Instance.Options.WasPressed)
             {
                 OnApply();
             }

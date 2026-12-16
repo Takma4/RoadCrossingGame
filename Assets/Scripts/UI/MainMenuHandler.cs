@@ -1,9 +1,9 @@
+using InputHandling;
 using Managers;
 using PrimeTween;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace UI
@@ -83,7 +83,7 @@ namespace UI
             // Enforce any restrictions.
             restrictor.CheckConstraint();
 
-            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (InputHandler.Instance.Back.WasPressed)
             {
                 if (state == MenuState.MainMenu)
                 {

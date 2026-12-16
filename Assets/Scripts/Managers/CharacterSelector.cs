@@ -1,9 +1,9 @@
 using Globals;
+using InputHandling;
 using Player;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace Managers
@@ -56,10 +56,10 @@ namespace Managers
             // Skip update if the character selector is not enabled.
             if (!isEnabled) return;
 
-            if (Keyboard.current.aKey.wasPressedThisFrame) SelectPrevious();
-            if (Keyboard.current.dKey.wasPressedThisFrame) SelectNext();
-            if (Keyboard.current.enterKey.wasPressedThisFrame) ConfirmCharacter();
-            if (Keyboard.current.spaceKey.wasPressedThisFrame) ToggleHardMode();
+            if (InputHandler.Instance.NavigatePrevious.WasPressed) SelectPrevious();
+            if (InputHandler.Instance.NavigateNext.WasPressed) SelectNext();
+            if (InputHandler.Instance.Select.WasPressed) ConfirmCharacter();
+            if (InputHandler.Instance.Options.WasPressed) ToggleHardMode();
         }
 
         /// <summary>
