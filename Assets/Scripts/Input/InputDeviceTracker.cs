@@ -49,7 +49,7 @@ namespace InputHandling
 
             input.onActionTriggered += ctx =>
             {
-                if (LastDevice != ctx.control.device) OnDeviceChanged?.Invoke(LastDevice);
+                if (LastDevice != ctx.control.device) OnDeviceChanged?.Invoke(ctx.control.device);
                 LastDevice = ctx.control.device;
             };
 
@@ -64,6 +64,8 @@ namespace InputHandling
 
                 OnControlsChanged?.Invoke();
             };
+
+            LastDevice = GetLastUpdatedInputDevice(input);
         }
 
         private InputDevice GetLastUpdatedInputDevice(PlayerInput input)

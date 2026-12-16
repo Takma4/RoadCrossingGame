@@ -62,18 +62,6 @@ namespace InputHandling
             DontDestroyOnLoad(gameObject);
 
             InitializeStates();
-
-            SceneManager.sceneLoaded += OnSceneLoaded;
-        }
-
-        /// <summary>
-        /// Callback for when a scene gets loaded.
-        /// </summary>
-        /// <param name="scene">The scene that got loaded.</param>
-        /// <param name="mode">How the scene was loaded.</param>
-        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-        {
-            SetCursorLockState(true);
         }
 
         private void OnEnable()
@@ -261,7 +249,6 @@ namespace InputHandling
             else EnableActionMaps();
 
             IsInputPaused = paused;
-            SetCursorLockState(false);
         }
 
         /// <summary>
