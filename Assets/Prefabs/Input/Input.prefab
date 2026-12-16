@@ -116,7 +116,7 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: 
+  m_DefaultControlScheme: Keyboard & Mouse
+  m_DefaultActionMap: 37331e04-d4ae-4149-998f-cbfd284b0e5b
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
