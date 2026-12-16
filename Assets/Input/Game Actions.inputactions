@@ -143,7 +143,7 @@
                     "id": "237e1ff6-85e4-42c1-a2ca-5d07cf1006b9",
                     "path": "2DVector",
                     "interactions": "",
-                    "processors": "",
+                    "processors": "StickDeadzone",
                     "groups": "",
                     "action": "Move",
                     "isComposite": true,
