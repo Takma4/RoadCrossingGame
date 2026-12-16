@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 854e602034d30f24bb4df48f26e2025e, type: 3}
+  m_Name: Keyboard
+  m_EditorClassIdentifier: Assembly-CSharp::InputHandling.Prompts.InputPromptDevice
+  map:
+  - key: WSAD
+    value: {fileID: 21300000, guid: 3f37b2bf30de73047b05089415ff9814, type: 3}
+  - key: <Keyboard>/leftShift
+    value: {fileID: 21300000, guid: 5314a46af74c6bd4aada23972bb4b6ff, type: 3}
+  - key: <Keyboard>/enter
+    value: {fileID: 21300000, guid: 1c68764d8b147b74d8dd60b2c456b04f, type: 3}
+  - key: <Keyboard>/escape
+    value: {fileID: 21300000, guid: 44ed8bf6e7b05b246962f051ad48412e, type: 3}
+  - key: <Keyboard>/a
+    value: {fileID: 21300000, guid: 69109de557b54c748bb73de9dd575efd, type: 3}
+  - key: <Keyboard>/d
+    value: {fileID: 21300000, guid: f905e02d7ad80524eb55313fccd032a1, type: 3}
+  - key: <Keyboard>/space
+    value: {fileID: 21300000, guid: 8acf9a67b7a52944fa0f56c2686387ca, type: 3}

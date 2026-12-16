@@ -79,9 +79,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 888eb6e402eb8b84cb96beb846412332, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputHandling.Prompts.InputPromptsManager
-  devices: []
-  fallbackDevice: {fileID: 0}
-  unknownSprite: {fileID: 0}
+  devices:
+  - key: Keyboard
+    value: {fileID: 11400000, guid: 3dd230a9d90e7cd4082b415f6acc23b3, type: 2}
+  - key: PS
+    value: {fileID: 11400000, guid: 2c7ffe19b874bb041a02ce0b71ee2c3c, type: 2}
+  - key: XInput
+    value: {fileID: 11400000, guid: d7afa10e805bc284da04ec6a6452169e, type: 2}
+  - key: Gamepad
+    value: {fileID: 11400000, guid: d7afa10e805bc284da04ec6a6452169e, type: 2}
+  fallbackDevice: {fileID: 11400000, guid: 3dd230a9d90e7cd4082b415f6acc23b3, type: 2}
+  unknownSprite: {fileID: 21300000, guid: a8d3302087ab17245b68d79d5e5555b5, type: 3}
 --- !u!114 &54449948721430385
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -29,7 +29,7 @@
             ],
             "bindings": [
                 {
-                    "name": "2D Vector",
+                    "name": "WSAD",
                     "id": "2655c0b4-f8c4-4335-ade5-598b33e83700",
                     "path": "2DVector",
                     "interactions": "",
@@ -84,7 +84,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "2D Vector",
+                    "name": "Arrows",
                     "id": "6a790000-eeb6-44fe-9d34-1a435c0cbb58",
                     "path": "2DVector",
                     "interactions": "",
@@ -139,7 +139,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "2D Vector",
+                    "name": "Left Stick",
                     "id": "237e1ff6-85e4-42c1-a2ca-5d07cf1006b9",
                     "path": "2DVector",
                     "interactions": "",
@@ -194,7 +194,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "2D Vector",
+                    "name": "DPad",
                     "id": "c27825a9-9fda-4828-ae92-7123487d08a5",
                     "path": "2DVector",
                     "interactions": "",
@@ -332,6 +332,17 @@
                     "name": "",
                     "id": "476cf031-581b-421c-a7c5-58797f9f3af3",
                     "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Select",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "18763e5c-9e4d-404f-b22d-6ddfb0c0c9c8",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

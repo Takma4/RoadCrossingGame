@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 854e602034d30f24bb4df48f26e2025e, type: 3}
+  m_Name: PlayStation
+  m_EditorClassIdentifier: Assembly-CSharp::InputHandling.Prompts.InputPromptDevice
+  map:
+  - key: Left Stick
+    value: {fileID: 21300000, guid: b716a6c96eba9e343acd11fc7e5a1e75, type: 3}
+  - key: <Gamepad>/rightTrigger
+    value: {fileID: 21300000, guid: 4bb0b7c2e96788d4fbc83e9524849f37, type: 3}
+  - key: <Gamepad>/buttonSouth
+    value: {fileID: 21300000, guid: 32f271433b2093749ac657bfdcc94abe, type: 3}
+  - key: <Gamepad>/dpad/right
+    value: {fileID: 21300000, guid: 10feedb9d95433f4d8a0e40273e8901a, type: 3}
+  - key: <Gamepad>/dpad/left
+    value: {fileID: 21300000, guid: eeb0bf96e87631946871ee14b898d7fe, type: 3}
+  - key: <Gamepad>/buttonWest
+    value: {fileID: 21300000, guid: 27241d87da65b8a4dabd8c32b383e473, type: 3}
+  - key: <Gamepad>/buttonEast
+    value: {fileID: 21300000, guid: cbc85617810022d41ab9908740f9d6ab, type: 3}
