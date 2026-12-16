@@ -33,7 +33,6 @@ namespace InputHandling
         [SerializeField] private InputActionReference navigatePreviousReference;
         [SerializeField] private InputActionReference optionsReference;
         [SerializeField] private InputActionReference backReference;
-        [SerializeField] private InputActionReference escapeReference;
 
         // Movement
         public InputState<Vector2> Move { get; private set; } = new();
@@ -45,7 +44,6 @@ namespace InputHandling
         public InputState<float> NavigatePrevious { get; private set; } = new();
         public InputState<float> Options { get; private set; } = new();
         public InputState<float> Back { get; private set; } = new();
-        public InputState<float> Escape { get; private set; } = new();
 
         public bool IsInputPaused { get; private set; }
 
@@ -82,8 +80,6 @@ namespace InputHandling
         {
             if (Instance != this) return;
 
-            InputDeviceTracker.OnDeviceChanged += OnDeviceChanged;
-
             RegisterCallbacks();
             EnableActionMaps();
         }
@@ -92,19 +88,8 @@ namespace InputHandling
         {
             if (Instance != this) return;
 
-            InputDeviceTracker.OnDeviceChanged -= OnDeviceChanged;
-
             UnregisterCallbacks();
             DisableActionMaps();
-        }
-
-        /// <summary>
-        /// Callback for when the input device changes.
-        /// </summary>
-        /// <param name="device">The current device.</param>
-        private void OnDeviceChanged(InputDevice device)
-        {
-            Cursor.visible = InputDeviceTracker.IsCurrentDeviceMouse;
         }
 
         /// <summary>
@@ -120,7 +105,6 @@ namespace InputHandling
             NavigatePrevious = new();
             Options = new();
             Back = new();
-            Escape = new();
         }
 
         /// <summary>
@@ -136,7 +120,6 @@ namespace InputHandling
             RegisterButtonAction(navigatePreviousReference, NavigatePrevious);
             RegisterButtonAction(optionsReference, Options);
             RegisterButtonAction(backReference, Back);
-            RegisterButtonAction(escapeReference, Escape);
         }
 
         /// <summary>
@@ -152,7 +135,6 @@ namespace InputHandling
             UnregisterButtonAction(navigatePreviousReference, NavigatePrevious);
             UnregisterButtonAction(optionsReference, Options);
             UnregisterButtonAction(backReference, Back);
-            UnregisterButtonAction(escapeReference, Escape);
         }
 
         /// <summary>
@@ -233,7 +215,6 @@ namespace InputHandling
             EnableActionMap(navigatePreviousReference);
             EnableActionMap(optionsReference);
             EnableActionMap(backReference);
-            EnableActionMap(escapeReference);
         }
 
         /// <summary>
@@ -246,7 +227,6 @@ namespace InputHandling
             DisableActionMap(navigatePreviousReference);
             DisableActionMap(optionsReference);
             DisableActionMap(backReference);
-            DisableActionMap(escapeReference);
         }
 
         /// <summary>
