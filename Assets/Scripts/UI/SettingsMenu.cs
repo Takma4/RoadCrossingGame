@@ -2,6 +2,7 @@ using Globals;
 using InputHandling;
 using Managers;
 using PrimeTween;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -50,12 +51,6 @@ namespace UI
 
         [Header("Audio Settings")]
         [SerializeField] private GameObject audioSettingsPanel;
-        [Tooltip("Read & Write")]
-        [SerializeField] private GlobalFloat masterVolumeVar;
-        [Tooltip("Read & Write")]
-        [SerializeField] private GlobalFloat musicVolumeVar;
-        [Tooltip("Read & Write")]
-        [SerializeField] private GlobalFloat soundEffectsVolumeVar;
         [SerializeField] private AudioMixer masterMixer;
         [SerializeField] private BindableSlider masterVolumeSlider;
         [SerializeField] private TextMeshProUGUI masterVolumeValueText;
@@ -91,6 +86,14 @@ namespace UI
         private const string MASTER_VOLUME_KEY = "MasterVolume";
         private const string MUSIC_VOLUME_KEY = "MusicVolume";
         private const string SFX_VOLUME_KEY = "SFXVolume";
+
+        private const string FPS_LIMIT_KEY = "FrameRateLimit";
+        private const string V_SYNC_KEY = "VSync";
+        
+        private const string GRAPHICS_PRESET_KEY = "GraphicsPreset";
+        private const string TEXTURE_QUALITY_KEY = "TextureQuality";
+        private const string SHADOW_QUALITY_KEY = "ShadowQuality";
+        private const string ANTI_ALIASING_KEY = "AntiAliasing";
 
         private const float MIXER_MIN_VOLUME = -50f;
         private const float MIXER_MAX_VOLUME = 0f;
@@ -128,7 +131,6 @@ namespace UI
             
             // Initialize the settings.
             InitializeDisplaySettings();
-            InitializeAudioSettings();
             InitializeGraphicsSettings();
         }
 
@@ -353,8 +355,6 @@ namespace UI
 
         private void OnMasterAudioVolumeChanged(float volume)
         {
-            masterVolumeVar.value = volume;
-
             float remappedValue;
             if (volume == 0f) remappedValue = -80f;
             else remappedValue = Remap.RemapValue(volume, 0f, 1f, MIXER_MIN_VOLUME, MIXER_MAX_VOLUME);
@@ -364,8 +364,6 @@ namespace UI
 
         private void OnMusicVolumeChanged(float volume)
         {
-            musicVolumeVar.value = volume;
-
             float remappedValue;
             if (volume == 0f) remappedValue = -80f;
             else remappedValue = Remap.RemapValue(volume, 0f, 1f, MIXER_MIN_VOLUME, MIXER_MAX_VOLUME);
@@ -375,8 +373,6 @@ namespace UI
 
         private void OnSoundEffectsVolumeChanged(float volume)
         {
-            soundEffectsVolumeVar.value = volume;
-
             float remappedValue;
             if (volume == 0f) remappedValue = -80f;
             else remappedValue = Remap.RemapValue(volume, 0f, 1f, MIXER_MIN_VOLUME, MIXER_MAX_VOLUME);
@@ -671,8 +667,9 @@ namespace UI
             HidePendingChangesMenu();
             
             if (lastPendingSubmenu == SettingsMenuState.Display) InitializeDisplaySettings();
-            else if (lastPendingSubmenu == SettingsMenuState.Audio) InitializeAudioSettings();
             else if (lastPendingSubmenu == SettingsMenuState.Graphics) InitializeGraphicsSettings();
+
+            SavePrefs();
         }
 
         /// <summary>
@@ -835,6 +832,8 @@ namespace UI
                     state = SettingsMenuState.Disabled;
                     InterfaceSoundEffectsManager.Instance.PlayCancelSound();
 
+                    // Save the user settings every time we close the settings menu.
+                    SavePrefs();
                     return true;
                 case SettingsMenuState.Display:
                     BackOutFromDisplaySettings();
@@ -844,11 +843,12 @@ namespace UI
                     return false;
                 case SettingsMenuState.Graphics:
                     BackOutFromGraphicsSettings();
+
                     return false;
                 case SettingsMenuState.PendingChanges:
                     // Going back on the pending changes menu is equivalent to pressing the "cancel" button.
                     OnCancelPendingChanges();
-                    
+
                     return false;
                 case SettingsMenuState.ConfirmDisplaySettings:
                     RevertDisplaySettings();
@@ -864,20 +864,79 @@ namespace UI
         /// </summary>
         private void LoadPrefs()
         {
-            // Grab the master volume, if there is one.
-            // Default master volume is 1 (max).
-            if (PlayerPrefs.HasKey(MASTER_VOLUME_KEY)) masterVolumeVar.value = PlayerPrefs.GetFloat(MASTER_VOLUME_KEY);
-            else masterVolumeVar.value = 1f;
+            // The mixer must have an initial state of MIXER_MAX_VOLUME.
+            masterMixer.SetFloat(MASTER_VOLUME_KEY, MIXER_MAX_VOLUME);
+            masterMixer.SetFloat(MUSIC_VOLUME_KEY, MIXER_MAX_VOLUME);
+            masterMixer.SetFloat(SFX_VOLUME_KEY, MIXER_MAX_VOLUME);
 
-            // Grab the music volume, if there is one.
-            // Default music volume is 1 (max).
-            if (PlayerPrefs.HasKey(MUSIC_VOLUME_KEY)) musicVolumeVar.value = PlayerPrefs.GetFloat(MUSIC_VOLUME_KEY);
-            else musicVolumeVar.value = 1f;
+            LoadPrefsForAudioKey(MASTER_VOLUME_KEY, OnMasterAudioVolumeChanged, masterVolumeSlider);
+            LoadPrefsForAudioKey(MUSIC_VOLUME_KEY, OnMusicVolumeChanged, musicVolumeSlider);
+            LoadPrefsForAudioKey(SFX_VOLUME_KEY, OnSoundEffectsVolumeChanged, soundEffectsVolumeSlider);
 
-            // Grab the SFX volume, if there is one.
-            // Default SFX volume is 1 (max).
-            if (PlayerPrefs.HasKey(SFX_VOLUME_KEY)) soundEffectsVolumeVar.value = PlayerPrefs.GetFloat(SFX_VOLUME_KEY);
-            else soundEffectsVolumeVar.value = 1f;
+            // Grab the frame rate limit, if there is one.
+            // Default Frame Rate Limit is -1 (off).
+            if (PlayerPrefs.HasKey(FPS_LIMIT_KEY)) Application.targetFrameRate = PlayerPrefs.GetInt(FPS_LIMIT_KEY);
+
+            if (PlayerPrefs.HasKey(GRAPHICS_PRESET_KEY)) OnGraphicsPresetChanged(PlayerPrefs.GetInt(GRAPHICS_PRESET_KEY));
+
+            // Check for a value of 3 on the graphics preset dropdown, because we only want to apply player prefs if using the custom preset.
+            if (PlayerPrefs.HasKey(TEXTURE_QUALITY_KEY) && graphicsPresetDropdown.value == 3) 
+                OnTextureQualityChanged(PlayerPrefs.GetInt(TEXTURE_QUALITY_KEY));
+
+            if (PlayerPrefs.HasKey(SHADOW_QUALITY_KEY) && graphicsPresetDropdown.value == 3)
+                OnShadowQualityChanged(PlayerPrefs.GetInt(SHADOW_QUALITY_KEY));
+
+            if (PlayerPrefs.HasKey(ANTI_ALIASING_KEY) && graphicsPresetDropdown.value == 3)
+                OnAntiAliasingChanged(PlayerPrefs.GetInt(ANTI_ALIASING_KEY));
+
+            // Apply vSync last since it depends on the QualityLevel.
+            if (PlayerPrefs.HasKey(V_SYNC_KEY)) QualitySettings.vSyncCount = PlayerPrefs.GetInt(V_SYNC_KEY);
+        }
+
+        /// <summary>
+        /// Updates all PlayerPrefs options and saves.
+        /// </summary>
+        private void SavePrefs()
+        {
+            masterMixer.GetFloat(MASTER_VOLUME_KEY, out float masterVolume);
+            masterMixer.GetFloat(MUSIC_VOLUME_KEY, out float musicVolume);
+            masterMixer.GetFloat(SFX_VOLUME_KEY, out float soundEffectsVolume);
+
+            int frameRateLimit = (int)frameRateLimitSlider.slider.value;
+
+            int graphicsPreset = graphicsPresetDropdown.value;
+            int textureQuality = textureQualityDropdown.value;
+            int shadowQuality = shadowQualityDropdown.value;
+            int antiAliasing = antiAliasingDropdown.value;
+
+            PlayerPrefs.SetFloat(MASTER_VOLUME_KEY, masterVolume);
+            PlayerPrefs.SetFloat(MUSIC_VOLUME_KEY, musicVolume);
+            PlayerPrefs.SetFloat(SFX_VOLUME_KEY, soundEffectsVolume);
+
+            PlayerPrefs.SetInt(FPS_LIMIT_KEY, frameRateLimit);
+
+            PlayerPrefs.SetInt(GRAPHICS_PRESET_KEY, graphicsPreset);
+            PlayerPrefs.SetInt(TEXTURE_QUALITY_KEY, textureQuality);
+            PlayerPrefs.SetInt(SHADOW_QUALITY_KEY, shadowQuality);
+            PlayerPrefs.SetInt(ANTI_ALIASING_KEY, antiAliasing);
+
+            PlayerPrefs.Save();
+        }
+
+        private void LoadPrefsForAudioKey(string key, Action<float> callback, BindableSlider slider)
+        {
+            if (PlayerPrefs.HasKey(key))
+            {
+                float value = PlayerPrefs.GetFloat(key);
+                float remappedValue = Remap.RemapValue(value, MIXER_MIN_VOLUME, MIXER_MAX_VOLUME, 0f, 1f);
+
+                slider.Initialize(remappedValue);
+                callback.Invoke(remappedValue);
+            }
+            else
+            {
+                slider.Initialize(1f);
+            }
         }
 
         #region Initialization - Display
@@ -1003,44 +1062,6 @@ namespace UI
 
         #endregion
 
-        #region Initialization - Audio
-
-        /// <summary>
-        /// Initializes all setting controls inside of the Audio sub-menu.
-        /// </summary>
-        private void InitializeAudioSettings()
-        {
-            InitializeMasterVolume();
-            InitializeMusicVolume();
-            InitializeSoundEffectsVolume();
-        }
-
-        /// <summary>
-        /// Initializes the <see cref="masterVolumeSlider"/> based on <see cref="masterVolumeVar"/>.
-        /// </summary>
-        private void InitializeMasterVolume()
-        {
-            masterVolumeSlider.Initialize(masterVolumeVar.value);
-        }
-
-        /// <summary>
-        /// Initializes the <see cref="musicVolumeSlider"/> based on <see cref="musicVolumeVar"/>.
-        /// </summary>
-        private void InitializeMusicVolume()
-        {
-            musicVolumeSlider.Initialize(musicVolumeVar.value);
-        }
-
-        /// <summary>
-        /// Initializes the <see cref="soundEffectsVolumeSlider"/> based on <see cref="soundEffectsVolumeVar"/>.
-        /// </summary>
-        private void InitializeSoundEffectsVolume()
-        {
-            soundEffectsVolumeSlider.Initialize(soundEffectsVolumeVar.value);
-        }
-
-        #endregion
-
         #region Initialization - Graphics
 
         /// <summary>
@@ -1160,6 +1181,16 @@ namespace UI
                 shadowQualityDropdown,
                 antiAliasingDropdown
             };
+        }
+
+        /// <summary>
+        /// Utility method. Clears all settings from PlayerPrefs.
+        /// </summary>
+        [ContextMenu("Clear Prefs (use with caution)")]
+        private void ClearPrefs()
+        {
+            PlayerPrefs.DeleteAll();
+            PlayerPrefs.Save();
         }
     }
 }
