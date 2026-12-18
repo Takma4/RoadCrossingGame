@@ -89,3 +89,9 @@
 - Author: Kenney
 - Source: [Kenney's website](https://kenney.nl/assets/input-prompts)
 - License: CC0
+
+## Wasteland Clouds (Pure Sky) HDRI
+
+- Authors: [Sergej Majboroda](https://polyhaven.com/all?a=Sergej%20Majboroda), [Jarod Guest](https://polyhaven.com/all?a=Jarod%20Guest)
+- Source: [Poly Haven](https://polyhaven.com/a/wasteland_clouds_puresky)
+- License: [CC0](https://polyhaven.com/license)
