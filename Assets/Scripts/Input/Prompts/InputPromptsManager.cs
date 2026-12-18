@@ -37,6 +37,15 @@ namespace InputHandling.Prompts
             DontDestroyOnLoad(gameObject);
         }
 
+        private void OnDestroy()
+        {
+            // Reset the static instance.
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
         /// <summary>
         /// Get a <see cref="Sprite"/> for a button name.
         /// </summary>

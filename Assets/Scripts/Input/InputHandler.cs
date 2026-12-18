@@ -80,6 +80,15 @@ namespace InputHandling
             DisableActionMaps();
         }
 
+        private void OnDestroy()
+        {
+            // Reset the static instance.
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
         /// <summary>
         /// Initializes all input states.
         /// </summary>

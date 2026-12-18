@@ -68,6 +68,15 @@ namespace InputHandling
             LastDevice = GetLastUpdatedInputDevice(input);
         }
 
+        private void OnDestroy()
+        {
+            // Reset the static instance.
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
         private InputDevice GetLastUpdatedInputDevice(PlayerInput input)
         {
             double latestTime = -1f;
