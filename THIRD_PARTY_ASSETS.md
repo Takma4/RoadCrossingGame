@@ -95,3 +95,9 @@
 - Authors: [Sergej Majboroda](https://polyhaven.com/all?a=Sergej%20Majboroda), [Jarod Guest](https://polyhaven.com/all?a=Jarod%20Guest)
 - Source: [Poly Haven](https://polyhaven.com/a/wasteland_clouds_puresky)
 - License: [CC0](https://polyhaven.com/license)
+
+## Pop Sound
+
+- Author: [SoundReality](https://pixabay.com/users/soundreality-31074404/)
+- Source: [Pixabay](https://pixabay.com/sound-effects/film-special-effects-pop-sound-423716/)
+- License: [Pixabay License](https://pixabay.com/service/license-summary/)
