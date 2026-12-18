@@ -30113,6 +30113,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerLaneTracker
   player: {fileID: 159194790}
+  popSoundEffect: {fileID: 11400000, guid: acd53e04ce92d7e49bd3ddb846c27c89, type: 2}
+  soundEffectsMixerGroup: {fileID: 1842032925448139274, guid: d8423ada33dd8284192095e1ec776b5c, type: 2}
   log: 
 --- !u!1 &1875087020
 GameObject:

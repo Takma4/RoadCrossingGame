@@ -1,8 +1,11 @@
+using Audio;
 using Events;
 using Helpers;
 using Managers;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
+using Utilities;
 
 namespace Player
 {
@@ -15,6 +18,8 @@ namespace Player
     {
         [Header("References")]
         [SerializeField] private Transform player;
+        [SerializeField] private SoundEffectSO popSoundEffect;
+        [SerializeField] private AudioMixerGroup soundEffectsMixerGroup;
 
         [Header("Debug")]
         [TextArea(3, 6)]
@@ -84,6 +89,13 @@ namespace Player
         private void IncreaseLaneCount()
         {
             lastLane++;
+
+            // Play a pop sound effect at the camera position, if there is one.
+            // Keep spatial blend and doppler level to 0.
+            Vector3 cameraPosition = Camera.main.transform.position;
+            if (popSoundEffect) 
+                AudioUtils.PlayClipAtPoint(popSoundEffect.Clip, cameraPosition, popSoundEffect.Volume, 
+                    popSoundEffect.Pitch, 0f, 0f, soundEffectsMixerGroup);
 
             EventBus.Publish(new LaneCrossedEvent(lanes[lastLane]));
         }
