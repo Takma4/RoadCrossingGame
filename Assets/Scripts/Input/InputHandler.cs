@@ -49,6 +49,7 @@ namespace InputHandling
 
         private void Awake()
         {
+            // Destroy any other instances.
             if (Instance != null)
             {
                 Debug.LogWarning($"Found another instance of the InputHandler class ({name}). Destroying the newest one.");
@@ -57,6 +58,8 @@ namespace InputHandling
                 return;
             }
 
+            // DontDestroyOnLoad requires the game object to be at the root of the hierarchy, so remove the parent by setting
+            // it to null.
             Instance = this;
             transform.parent = null;
             DontDestroyOnLoad(gameObject);
@@ -66,6 +69,7 @@ namespace InputHandling
 
         private void OnEnable()
         {
+            // Safeguard to avoid subsequent instances from running the methods below.
             if (Instance != this) return;
 
             RegisterCallbacks();
@@ -74,6 +78,7 @@ namespace InputHandling
 
         private void OnDisable()
         {
+            // Safeguard to avoid subsequent instances from running the methods below.
             if (Instance != this) return;
 
             UnregisterCallbacks();
@@ -284,7 +289,7 @@ namespace InputHandling
         /// A locked cursor stays at the center of the screen and gets hidden.
         /// Note that the cursor might be hidden regardless if the last device used is a <see cref="Gamepad"/>.
         /// </summary>
-        /// <param name="locked">Whether to lock the cursor at the center of the screen or not</param>
+        /// <param name="locked">Whether to lock the cursor at the center of the screen or not.</param>
         public void SetCursorLockState(bool locked)
         {
             Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
