@@ -84,7 +84,7 @@ MonoBehaviour:
   m_SupportScreenSpaceLensFlare: 1
   m_GPUResidentDrawerMode: 1
   m_SmallMeshScreenPercentage: 1
-  m_ShadowSmallMeshScreenPercentages: {x: 0, y: 0, z: 0, w: 0}
+  m_ShadowSmallMeshScreenPercentages: {x: 5, y: 10, z: 15, w: 20}
   m_GPUResidentDrawerEnableOcclusionCullingInCameras: 0
   m_ShadowType: 1
   m_LocalShadowsSupported: 0
