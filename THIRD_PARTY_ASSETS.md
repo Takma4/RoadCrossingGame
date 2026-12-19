@@ -107,3 +107,9 @@
 - Author: Kenney
 - Source: [Kenney's website](https://kenney.nl/assets/city-kit-commercial)
 - License: CC0
+
+## Kenney City Kit Suburban
+
+- Author: Kenney
+- Source: [Kenney's website](https://kenney.nl/assets/city-kit-suburban)
+- License: CC0
