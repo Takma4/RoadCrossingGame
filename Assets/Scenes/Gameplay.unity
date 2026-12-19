@@ -3173,7 +3173,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 439d460178e8d2744b2657cbcce024d3, type: 3}
   foostepVolume: 0.092
   footstepPitch: 1.53
-  audioMixer: {fileID: 0}
+  audioMixer: {fileID: 1842032925448139274, guid: d8423ada33dd8284192095e1ec776b5c, type: 2}
   currentStaminaVar: {fileID: 11400000, guid: 7ff5bdf87b5ed9047b07c794cd5f6133, type: 2}
 --- !u!1001 &162703766
 PrefabInstance:
